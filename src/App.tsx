@@ -23,6 +23,9 @@ function Icon({ name, size = 20 }: IconProps) {
     dots: <><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></>,
     bowl: <><path d="M3 11h18c0 5-4 9-9 9s-9-4-9-9Z"/><path d="M7 7c1-1 1-2 0-3M12 7c1-1 1-2 0-3M17 7c1-1 1-2 0-3"/></>,
     close: <path d="m6 6 12 12M18 6 6 18"/>,
+    search: <><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></>,
+    wand: <><path d="m15 4 5 5L7 22l-5-5Z"/><path d="m13 6 5 5M6 3v3M4.5 4.5h3M19 16v4M17 18h4"/></>,
+    heart: <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>,
   }
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
@@ -41,6 +44,15 @@ const baseMeals = [
   { type: 'Bữa tối', time: '18:30', name: 'Gà nướng rau củ', detail: 'Ức gà, bí ngòi, cà rốt, khoai lang', kcal: 535, protein: 48, carb: 51, fat: 17, image: mealImage, status: 'warn' },
 ]
 
+const libraryMeals = [
+  { name: 'Bún gạo lứt ức gà', tags: ['Bữa trưa', 'Giàu đạm'], kcal: 480, time: 25, image: bowlImage, safe: true },
+  { name: 'Cá hồi áp chảo', tags: ['Bữa tối', 'Omega-3'], kcal: 520, time: 30, image: mealImage, safe: true },
+  { name: 'Salad quinoa bơ', tags: ['Bữa trưa', 'Thuần chay'], kcal: 395, time: 15, image: 'https://images.unsplash.com/photo-1604259597308-5321e8e4789c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: true },
+  { name: 'Sữa chua trái cây', tags: ['Bữa phụ', 'Ít calo'], kcal: 210, time: 8, image: 'https://images.unsplash.com/photo-1631215060641-b9e8e55859a8?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: true },
+  { name: 'Mì soba rau củ', tags: ['Bữa tối', 'Nhiều chất xơ'], kcal: 445, time: 20, image: 'https://images.unsplash.com/photo-1604259596863-57153177d40b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: false },
+  { name: 'Trứng nướng rau bina', tags: ['Bữa sáng', 'Giàu đạm'], kcal: 345, time: 18, image: bowlImage, safe: true },
+]
+
 function App() {
   const [activeDay, setActiveDay] = useState(0)
   const [activeNav, setActiveNav] = useState('Thực đơn')
@@ -48,6 +60,10 @@ function App() {
   const [chat, setChat] = useState<string[]>([])
   const [toast, setToast] = useState('')
   const [showGoal, setShowGoal] = useState(false)
+  const [showLibrary, setShowLibrary] = useState(false)
+  const [foodQuery, setFoodQuery] = useState('')
+  const [foodCategory, setFoodCategory] = useState('Tất cả')
+  const [addedMeals, setAddedMeals] = useState<string[]>([])
   const [goal, setGoal] = useState('Giảm cân')
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
@@ -64,6 +80,17 @@ function App() {
     if (!message.trim()) return
     setChat((items) => [...items, message.trim()])
     setMessage('')
+  }
+
+  const filteredMeals = libraryMeals.filter((meal) => {
+    const matchesQuery = meal.name.toLowerCase().includes(foodQuery.toLowerCase())
+    const matchesCategory = foodCategory === 'Tất cả' || meal.tags.includes(foodCategory)
+    return matchesQuery && matchesCategory
+  })
+
+  const addMeal = (name: string) => {
+    setAddedMeals((items) => [...items, name])
+    notify(`Đã thêm ${name} vào ${days[activeDay].label}`)
   }
 
   const quickAsk = (text: string) => {
@@ -156,7 +183,10 @@ function App() {
         <div className="planner-panel">
           <div className="planner-head">
             <div><p className="eyebrow">THỰC ĐƠN TUẦN NÀY</p><h2>16 – 22 tháng 6</h2></div>
-            <button className="primary-button" onClick={() => notify('Đã mở thư viện 120+ món ăn')}><Icon name="plus" size={17} /> Thêm món ăn</button>
+            <div className="planner-actions">
+              <button className="magic-button" onClick={() => notify('Nutri đang tạo thực đơn phù hợp hồ sơ của bạn')}><Icon name="wand" size={16} /> Tạo tự động</button>
+              <button className="primary-button" onClick={() => setShowLibrary(true)}><Icon name="plus" size={17} /> Thêm món ăn</button>
+            </div>
           </div>
           <div className="day-tabs">
             {days.map((day, index) => (
@@ -188,6 +218,61 @@ function App() {
           <div className="medical-note"><Icon name="check" size={17} /><span><strong>Đối soát y khoa hoàn tất</strong>Không phát hiện món ăn xung đột với hồ sơ dị ứng và bệnh lý của bạn.</span><button onClick={() => notify('Hồ sơ y khoa chỉ được lưu trên thiết bị')}>Xem chi tiết</button></div>
         </div>
       </section>
+
+      {showLibrary && (
+        <div className="library-backdrop" onMouseDown={() => setShowLibrary(false)}>
+          <section className="food-library" onMouseDown={(e) => e.stopPropagation()}>
+            <header className="library-head">
+              <div>
+                <p className="eyebrow">THƯ VIỆN MÓN ĂN</p>
+                <h2>Thêm món cho {days[activeDay].label}, {days[activeDay].date}/06</h2>
+                <p>Gợi ý được cá nhân hóa theo mục tiêu và hồ sơ sức khỏe của bạn.</p>
+              </div>
+              <button className="modal-close" onClick={() => setShowLibrary(false)} aria-label="Đóng"><Icon name="close" /></button>
+            </header>
+            <div className="library-tools">
+              <label className="food-search"><Icon name="search" size={18} /><input autoFocus value={foodQuery} onChange={(e) => setFoodQuery(e.target.value)} placeholder="Tìm món ăn, nguyên liệu..." /></label>
+              <button className="filter-button"><Icon name="settings" size={16} /> Bộ lọc <span>2</span></button>
+            </div>
+            <div className="category-pills">
+              {['Tất cả', 'Bữa sáng', 'Bữa trưa', 'Bữa tối', 'Bữa phụ'].map((category) => (
+                <button className={foodCategory === category ? 'active' : ''} onClick={() => setFoodCategory(category)} key={category}>{category}</button>
+              ))}
+            </div>
+            <div className="library-summary">
+              <span><strong>{filteredMeals.length} món</strong> phù hợp</span>
+              <span><Icon name="check" size={14} /> Đã kiểm tra dị ứng & bệnh lý</span>
+            </div>
+            <div className="food-grid">
+              {filteredMeals.map((meal) => {
+                const isAdded = addedMeals.includes(meal.name)
+                return (
+                  <article className="food-card" key={meal.name}>
+                    <div className="food-photo">
+                      <img src={meal.image} alt={meal.name} />
+                      <button aria-label={`Yêu thích ${meal.name}`}><Icon name="heart" size={16} /></button>
+                      <span className={meal.safe ? 'food-safe' : 'food-caution'}>{meal.safe ? <><Icon name="check" size={11} /> Phù hợp</> : <><Icon name="warn" size={11} /> Natri cao</>}</span>
+                    </div>
+                    <div className="food-info">
+                      <h3>{meal.name}</h3>
+                      <div className="food-tags">{meal.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                      <div className="food-meta"><strong>{meal.kcal} kcal</strong><span><Icon name="clock" size={13} /> {meal.time} phút</span></div>
+                      <button disabled={isAdded} className={isAdded ? 'added-button' : 'add-food-button'} onClick={() => addMeal(meal.name)}>
+                        <Icon name={isAdded ? 'check' : 'plus'} size={15} /> {isAdded ? 'Đã thêm' : 'Thêm vào thực đơn'}
+                      </button>
+                    </div>
+                  </article>
+                )
+              })}
+              {filteredMeals.length === 0 && <div className="empty-food"><Icon name="bowl" size={30} /><strong>Không tìm thấy món phù hợp</strong><span>Thử từ khóa hoặc nhóm bữa ăn khác.</span></div>}
+            </div>
+            <footer className="library-foot">
+              <span><Icon name="bowl" size={17} /> {addedMeals.length} món đã chọn</span>
+              <button className="primary-button" onClick={() => { setShowLibrary(false); notify(`Đã cập nhật thực đơn với ${addedMeals.length} món mới`) }}>Hoàn tất</button>
+            </footer>
+          </section>
+        </div>
+      )}
 
       {showGoal && (
         <div className="modal-backdrop" onMouseDown={() => setShowGoal(false)}>
