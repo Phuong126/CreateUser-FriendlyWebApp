@@ -81,6 +81,10 @@ function App() {
     height: '162', weight: '62.4', activity: 'Vận động vừa', goal: 'Giảm cân',
     targetWeight: '59', medicine: 'Không sử dụng', pregnancy: 'Không áp dụng', pregnancyTime: '20',
   })
+  const [catalogQuery, setCatalogQuery] = useState('')
+  const [catalogCategory, setCatalogCategory] = useState('Tất cả')
+  const [catalogSort, setCatalogSort] = useState('Phù hợp nhất')
+  const [favoriteFoods, setFavoriteFoods] = useState<string[]>(['Cá hồi áp chảo'])
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
@@ -113,6 +117,10 @@ function App() {
     const matchesQuery = meal.name.toLowerCase().includes(dragQuery.toLowerCase())
     return matchesQuery && (dragFilter === 'Tất cả' || meal.tags.includes(dragFilter))
   })
+
+  const catalogMeals = libraryMeals
+    .filter((meal) => meal.name.toLowerCase().includes(catalogQuery.toLowerCase()) && (catalogCategory === 'Tất cả' || meal.tags.includes(catalogCategory)))
+    .sort((a, b) => catalogSort === 'Calo thấp nhất' ? a.kcal - b.kcal : catalogSort === 'Nhanh nhất' ? a.time - b.time : Number(b.safe) - Number(a.safe))
 
   const handleMealDrop = (event: DragEvent, slot: string, label: string) => {
     event.preventDefault()
@@ -158,7 +166,7 @@ function App() {
         </div>
         <nav className="main-nav" aria-label="Điều hướng chính">
           {[
-            ['home', 'Tổng quan'], ['calendar', 'Thực đơn'], ['chart', 'Tiến độ'], ['user', 'Hồ sơ'],
+            ['home', 'Tổng quan'], ['calendar', 'Thực đơn'], ['bowl', 'Món ăn'], ['chart', 'Tiến độ'], ['user', 'Hồ sơ'],
           ].map(([icon, label]) => (
             <button className={activeNav === label ? 'nav-link active' : 'nav-link'} onClick={() => setActiveNav(label)} key={label}>
               <Icon name={icon} size={18} /> {label}
@@ -304,6 +312,54 @@ function App() {
               </div>
               <button className="browse-all" onClick={() => setShowLibrary(true)}><Icon name="bowl" size={16} /> Xem tất cả món ăn <Icon name="chevron" size={14} /></button>
             </aside>
+          </section>
+        </div>
+      )}
+
+      {activeNav === 'Món ăn' && (
+        <div className="catalog-page">
+          <section className="catalog-page-head">
+            <div><p className="eyebrow">THƯ VIỆN DINH DƯỠNG</p><h1>Danh sách món ăn</h1><p>Khám phá các món đã được phân loại và kiểm tra theo hồ sơ sức khỏe của bạn.</p></div>
+            <div className="catalog-head-actions"><button className="secondary-button" onClick={() => setCatalogCategory('Tất cả')}><Icon name="heart" size={16} /> Món yêu thích</button><button className="primary-button" onClick={() => notify('Tính năng tạo món cá nhân đã sẵn sàng')}><Icon name="plus" size={16} /> Tạo món mới</button></div>
+          </section>
+
+          <label className="catalog-search"><Icon name="search" size={21} /><input value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="Tìm theo tên món, nguyên liệu hoặc nhóm dinh dưỡng..." /><span><Icon name="spark" size={14} /> Gợi ý thông minh</span></label>
+
+          <section className="catalog-categories">
+            {[
+              ['Tất cả', 'bowl', '120+ món', 'all'],
+              ['Bữa sáng', 'flame', '28 món', 'breakfast'],
+              ['Bữa trưa', 'calendar', '34 món', 'lunch'],
+              ['Bữa tối', 'clock', '31 món', 'dinner'],
+              ['Bữa phụ', 'spark', '27 món', 'snack'],
+            ].map(([label, icon, count, tone]) => <button className={`${catalogCategory === label ? 'active' : ''} ${tone}`} onClick={() => setCatalogCategory(label)} key={label}><span><Icon name={icon} size={19} /></span><div><strong>{label}</strong><small>{count}</small></div><Icon name="chevron" size={14} /></button>)}
+          </section>
+
+          <section className="catalog-body">
+            <aside className="catalog-filters">
+              <div className="filter-title"><h2>Phân loại món</h2><button onClick={() => setCatalogCategory('Tất cả')}>Đặt lại</button></div>
+              <div className="filter-section"><strong>Theo bữa ăn</strong>{['Bữa sáng', 'Bữa trưa', 'Bữa tối', 'Bữa phụ'].map((item) => <button className={catalogCategory === item ? 'selected' : ''} onClick={() => setCatalogCategory(item)} key={item}><span>{catalogCategory === item && <Icon name="check" size={11} />}</span>{item}<small>{item === 'Bữa sáng' ? 28 : item === 'Bữa trưa' ? 34 : item === 'Bữa tối' ? 31 : 27}</small></button>)}</div>
+              <div className="filter-section"><strong>Theo dinh dưỡng</strong>{['Giàu đạm', 'Ít calo', 'Nhiều chất xơ', 'Thuần chay'].map((item) => <button className={catalogCategory === item ? 'selected' : ''} onClick={() => setCatalogCategory(item)} key={item}><span>{catalogCategory === item && <Icon name="check" size={11} />}</span>{item}</button>)}</div>
+              <div className="safe-filter"><span><Icon name="check" size={16} /></span><div><strong>An toàn với hồ sơ</strong><small>Ẩn món xung đột dị ứng</small></div><i /></div>
+              <div className="catalog-health-note"><Icon name="user" size={17} /><p><strong>Đang áp dụng hồ sơ</strong><span>Cao huyết áp · 2 dị ứng</span></p></div>
+            </aside>
+
+            <div className="catalog-results">
+              <div className="results-toolbar">
+                <div><strong>{catalogMeals.length} món phù hợp</strong><span>Được kiểm tra dựa trên hồ sơ của bạn</span></div>
+                <div className="active-filter">{catalogCategory !== 'Tất cả' && <span>{catalogCategory}<button onClick={() => setCatalogCategory('Tất cả')}><Icon name="close" size={11} /></button></span>}<select value={catalogSort} onChange={(event) => setCatalogSort(event.target.value)}><option>Phù hợp nhất</option><option>Calo thấp nhất</option><option>Nhanh nhất</option></select></div>
+              </div>
+              <div className="catalog-grid">
+                {catalogMeals.map((meal) => {
+                  const favorite = favoriteFoods.includes(meal.name)
+                  return <article className="catalog-card" key={meal.name}>
+                    <div className="catalog-photo"><img src={meal.image} alt={meal.name} /><button className={favorite ? 'favorite' : ''} onClick={() => setFavoriteFoods((items) => favorite ? items.filter((item) => item !== meal.name) : [...items, meal.name])} aria-label={`Yêu thích ${meal.name}`}><Icon name="heart" size={17} /></button><span className={meal.safe ? 'safe' : 'caution'}><Icon name={meal.safe ? 'check' : 'warn'} size={11} /> {meal.safe ? 'Phù hợp hồ sơ' : 'Lưu ý natri'}</span></div>
+                    <div className="catalog-card-body"><div className="catalog-card-title"><h3>{meal.name}</h3><span><Icon name="clock" size={12} /> {meal.time} phút</span></div><div className="catalog-tags">{meal.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="catalog-nutrition"><div><strong>{meal.kcal}</strong><small>kcal</small></div><div><strong>{Math.round(meal.kcal * .075)}g</strong><small>Đạm</small></div><div><strong>{Math.round(meal.kcal * .11)}g</strong><small>Carb</small></div><div><strong>{Math.round(meal.kcal * .035)}g</strong><small>Béo</small></div></div><button onClick={() => { quickScheduleMeal(meal.name); setActiveNav('Thực đơn') }}><Icon name="plus" size={15} /> Thêm vào thực đơn</button></div>
+                  </article>
+                })}
+                {catalogMeals.length === 0 && <div className="catalog-empty"><Icon name="bowl" size={34} /><h3>Chưa tìm thấy món phù hợp</h3><p>Thử một từ khóa hoặc nhóm phân loại khác.</p><button onClick={() => { setCatalogQuery(''); setCatalogCategory('Tất cả') }}>Xem tất cả món</button></div>}
+              </div>
+            </div>
           </section>
         </div>
       )}
