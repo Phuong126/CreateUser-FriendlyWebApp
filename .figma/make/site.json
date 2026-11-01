@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A user-focused web app tailored to the provided file, making its information and features easy to access and use.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
