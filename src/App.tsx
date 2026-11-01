@@ -72,6 +72,15 @@ function App() {
   const [dropTarget, setDropTarget] = useState('')
   const [scheduledDrops, setScheduledDrops] = useState<Record<string, string>>({})
   const [progressRange, setProgressRange] = useState('30 ngày')
+  const [profileTab, setProfileTab] = useState('Sức khỏe')
+  const [profileEditing, setProfileEditing] = useState(false)
+  const [conditions, setConditions] = useState(['Cao huyết áp'])
+  const [allergies, setAllergies] = useState(['Đậu phộng', 'Hải sản'])
+  const [profileData, setProfileData] = useState({
+    name: 'Ngọc Anh', birth: '1997-08-18', gender: 'Nữ', phone: '0912 345 678',
+    height: '162', weight: '62.4', activity: 'Vận động vừa', goal: 'Giảm cân',
+    targetWeight: '59', medicine: 'Không sử dụng',
+  })
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
@@ -120,6 +129,18 @@ function App() {
     const slot = firstEmptySnack || 'snack-0'
     setScheduledDrops((current) => ({ ...current, [`${activeDay}-${slot}`]: mealName }))
     notify(`Đã thêm nhanh ${mealName} vào bữa phụ`)
+  }
+
+  const saveProfile = () => {
+    localStorage.setItem('nutrimate-profile', JSON.stringify({ ...profileData, conditions, allergies }))
+    setProfileEditing(false)
+    notify('Đã lưu hồ sơ an toàn trên thiết bị')
+  }
+
+  const toggleHealthItem = (item: string, type: 'condition' | 'allergy') => {
+    const values = type === 'condition' ? conditions : allergies
+    const setter = type === 'condition' ? setConditions : setAllergies
+    setter(values.includes(item) ? values.filter((value) => value !== item) : [...values, item])
   }
 
   const quickAsk = (text: string) => {
@@ -383,6 +404,73 @@ function App() {
               <button onClick={() => notify('Đã chia sẻ thành tích của bạn')}><Icon name="share" size={15} /> Chia sẻ</button>
             </article>
           </section>
+        </div>
+      )}
+
+      {activeNav === 'Hồ sơ' && (
+        <div className="profile-page">
+          <section className="profile-page-head">
+            <div><p className="eyebrow">HỒ SƠ CÁ NHÂN</p><h1>Thông tin của bạn</h1><p>Giúp NutriMate đưa ra gợi ý chính xác và an toàn hơn cho sức khỏe.</p></div>
+            <div className="profile-head-actions">
+              <span><Icon name="check" size={15} /> Lưu cục bộ trên thiết bị</span>
+              {profileEditing ? <><button className="secondary-button" onClick={() => setProfileEditing(false)}>Hủy</button><button className="primary-button" onClick={saveProfile}><Icon name="check" size={16} /> Lưu thay đổi</button></> : <button className="primary-button" onClick={() => setProfileEditing(true)}><Icon name="settings" size={16} /> Chỉnh sửa hồ sơ</button>}
+            </div>
+          </section>
+
+          <section className="profile-hero">
+            <div className="large-avatar">NA<span><Icon name="settings" size={13} /></span></div>
+            <div className="profile-identity"><h2>{profileData.name}</h2><p>Nữ · 28 tuổi · Thành viên từ tháng 5/2025</p><div><span><Icon name="check" size={12} /> Hồ sơ đã xác minh</span><span>Gói cá nhân</span></div></div>
+            <div className="profile-score"><div className="completion-ring"><span><strong>92%</strong><small>hoàn thiện</small></span></div><p>Hoàn thành hồ sơ để nhận gợi ý chính xác hơn.</p></div>
+          </section>
+
+          <div className="profile-tabs">{['Sức khỏe', 'Thông tin cá nhân', 'Bảo mật dữ liệu'].map((tab) => <button className={profileTab === tab ? 'active' : ''} onClick={() => setProfileTab(tab)} key={tab}>{tab}</button>)}</div>
+
+          {profileTab === 'Sức khỏe' && (
+            <section className="profile-layout">
+              <div className="profile-main">
+                <article className="profile-section">
+                  <header><div><span className="section-icon"><Icon name="chart" size={18} /></span><div><h2>Chỉ số cơ thể</h2><p>Dùng để tính BMI và nhu cầu năng lượng hằng ngày.</p></div></div><span className="updated-label">Cập nhật hôm nay</span></header>
+                  <div className="body-metrics">
+                    <label>Chiều cao<div><input disabled={!profileEditing} value={profileData.height} onChange={(e) => setProfileData({ ...profileData, height: e.target.value })} /><span>cm</span></div></label>
+                    <label>Cân nặng<div><input disabled={!profileEditing} value={profileData.weight} onChange={(e) => setProfileData({ ...profileData, weight: e.target.value })} /><span>kg</span></div></label>
+                    <div className="bmi-result"><span>BMI hiện tại</span><strong>23,8</strong><b>Bình thường</b></div>
+                  </div>
+                  <div className="bmi-scale"><span className="bmi-pointer" /><div><i /><i /><i /><i /></div><p><span>Thiếu cân</span><span>Bình thường</span><span>Thừa cân</span><span>Béo phì</span></p></div>
+                </article>
+
+                <article className="profile-section">
+                  <header><div><span className="section-icon activity"><Icon name="flame" size={18} /></span><div><h2>Mục tiêu & vận động</h2><p>Cơ sở để tính lượng calo khuyến nghị.</p></div></div></header>
+                  <div className="profile-fields three">
+                    <label>Mục tiêu<select disabled={!profileEditing} value={profileData.goal} onChange={(e) => setProfileData({ ...profileData, goal: e.target.value })}><option>Giảm cân</option><option>Giữ cân</option><option>Tăng cân</option></select></label>
+                    <label>Cân nặng mục tiêu<div className="unit-input"><input disabled={!profileEditing} value={profileData.targetWeight} onChange={(e) => setProfileData({ ...profileData, targetWeight: e.target.value })} /><span>kg</span></div></label>
+                    <label>Mức độ vận động<select disabled={!profileEditing} value={profileData.activity} onChange={(e) => setProfileData({ ...profileData, activity: e.target.value })}><option>Ít vận động</option><option>Vận động nhẹ</option><option>Vận động vừa</option><option>Vận động nhiều</option></select></label>
+                  </div>
+                  <div className="calorie-recommend"><Icon name="spark" size={17} /><div><strong>Mức calo đề xuất</strong><p>Dựa trên công thức Mifflin-St Jeor và mục tiêu hiện tại</p></div><b>1.850 <small>kcal/ngày</small></b></div>
+                </article>
+
+                <article className="profile-section">
+                  <header><div><span className="section-icon medical"><Icon name="check" size={18} /></span><div><h2>Hồ sơ y khoa</h2><p>Đối soát món ăn và cảnh báo tương tác tự động.</p></div></div><span className="private-badge">Riêng tư</span></header>
+                  <div className="health-group"><div className="health-group-head"><strong>Bệnh lý nền</strong><span>Chọn tình trạng đang theo dõi</span></div><div className="health-options">{['Đái tháo đường', 'Cao huyết áp', 'Gout', 'Suy thận', 'Viêm dạ dày', 'Mỡ máu cao'].map((item) => <button disabled={!profileEditing} className={conditions.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'condition')} key={item}><span>{conditions.includes(item) && <Icon name="check" size={11} />}</span>{item}</button>)}</div></div>
+                  <div className="health-group"><div className="health-group-head"><strong>Dị ứng thực phẩm</strong><span>Nhóm dị nguyên FDA/WHO</span></div><div className="health-options">{['Đậu phộng', 'Hải sản', 'Sữa', 'Trứng', 'Đậu nành', 'Gluten', 'Hạt cây'].map((item) => <button disabled={!profileEditing} className={allergies.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'allergy')} key={item}><span>{allergies.includes(item) && <Icon name="check" size={11} />}</span>{item}</button>)}</div></div>
+                  <label className="medicine-field">Thuốc đang sử dụng<input disabled={!profileEditing} value={profileData.medicine} onChange={(e) => setProfileData({ ...profileData, medicine: e.target.value })} placeholder="Ví dụ: Metformin, Statin..." /></label>
+                </article>
+              </div>
+
+              <aside className="profile-aside">
+                <article className="health-summary">
+                  <p className="eyebrow">TỔNG QUAN SỨC KHỎE</p><h2>Hồ sơ đang hoạt động</h2>
+                  <div className="summary-score"><span><Icon name="check" size={22} /></span><div><strong>An toàn</strong><small>Quy tắc y khoa đã bật</small></div></div>
+                  <ul><li><span><Icon name="check" size={12} /></span><div><strong>{conditions.length} bệnh lý</strong><small>Đang được theo dõi</small></div></li><li><span><Icon name="check" size={12} /></span><div><strong>{allergies.length} nhóm dị ứng</strong><small>Tự động loại khỏi gợi ý</small></div></li><li><span><Icon name="check" size={12} /></span><div><strong>1.850 kcal/ngày</strong><small>Mục tiêu năng lượng</small></div></li></ul>
+                  <button onClick={() => notify('Đã chạy lại kiểm tra hồ sơ y khoa')}><Icon name="spark" size={15} /> Kiểm tra lại hồ sơ</button>
+                </article>
+                <article className="privacy-card"><span><Icon name="user" size={19} /></span><div><h3>Dữ liệu thuộc về bạn</h3><p>Thông tin sức khỏe chỉ được lưu trên thiết bị, không gửi lên máy chủ.</p><button onClick={() => setProfileTab('Bảo mật dữ liệu')}>Tìm hiểu thêm <Icon name="chevron" size={12} /></button></div></article>
+              </aside>
+            </section>
+          )}
+
+          {profileTab === 'Thông tin cá nhân' && <section className="personal-panel profile-section"><header><div><span className="section-icon"><Icon name="user" size={18} /></span><div><h2>Thông tin cơ bản</h2><p>Dùng để cá nhân hóa trải nghiệm NutriMate.</p></div></div></header><div className="profile-fields two"><label>Họ và tên<input disabled={!profileEditing} value={profileData.name} onChange={(e) => setProfileData({ ...profileData, name: e.target.value })} /></label><label>Ngày sinh<input type="date" disabled={!profileEditing} value={profileData.birth} onChange={(e) => setProfileData({ ...profileData, birth: e.target.value })} /></label><label>Giới tính<select disabled={!profileEditing} value={profileData.gender} onChange={(e) => setProfileData({ ...profileData, gender: e.target.value })}><option>Nữ</option><option>Nam</option><option>Khác</option></select></label><label>Số điện thoại<input disabled={!profileEditing} value={profileData.phone} onChange={(e) => setProfileData({ ...profileData, phone: e.target.value })} /></label></div></section>}
+
+          {profileTab === 'Bảo mật dữ liệu' && <section className="privacy-panel"><div className="privacy-illustration"><Icon name="user" size={30} /><span><Icon name="check" size={16} /></span></div><p className="eyebrow">QUYỀN RIÊNG TƯ THEO THIẾT KẾ</p><h2>Thông tin sức khỏe luôn ở bên bạn</h2><p>NutriMate xử lý hồ sơ bệnh lý, dị ứng và quy tắc đối soát ngay trên trình duyệt. Dữ liệu không được tải lên máy chủ.</p><div><span><Icon name="check" size={15} /> Lưu trữ cục bộ</span><span><Icon name="check" size={15} /> Không chia sẻ bên thứ ba</span><span><Icon name="check" size={15} /> Bạn có toàn quyền xóa</span></div><button className="secondary-button" onClick={() => { localStorage.removeItem('nutrimate-profile'); notify('Đã xóa dữ liệu hồ sơ cục bộ') }}>Xóa dữ liệu trên thiết bị</button></section>}
         </div>
       )}
 
