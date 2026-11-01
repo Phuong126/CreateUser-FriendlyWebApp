@@ -126,7 +126,7 @@ function App() {
       <section className="page-head">
         <div>
           <p className="eyebrow">KẾ HOẠCH DINH DƯỠNG</p>
-          <h1>Chào buổi sáng, Ngọc Anh</h1>
+          <h1>Chào buổi sáng,&nbsp;&nbsp;An</h1>
           <p>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
         </div>
         <div className="head-actions">
