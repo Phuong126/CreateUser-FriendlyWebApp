@@ -71,6 +71,7 @@ function App() {
   const [draggedMeal, setDraggedMeal] = useState('')
   const [dropTarget, setDropTarget] = useState('')
   const [scheduledDrops, setScheduledDrops] = useState<Record<string, string>>({})
+  const [progressRange, setProgressRange] = useState('30 ngày')
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
@@ -286,7 +287,106 @@ function App() {
         </div>
       )}
 
-      <div className={activeNav === 'Thực đơn' ? 'route-hidden' : ''}>
+      {activeNav === 'Tiến độ' && (
+        <div className="progress-page">
+          <section className="progress-page-head">
+            <div>
+              <p className="eyebrow">HÀNH TRÌNH CỦA BẠN</p>
+              <h1>Tiến độ & sức khỏe</h1>
+              <p>Theo dõi những thay đổi nhỏ đang tạo nên kết quả lớn.</p>
+            </div>
+            <div className="progress-actions">
+              <div className="range-switch">
+                {['7 ngày', '30 ngày', '90 ngày'].map((range) => <button className={progressRange === range ? 'active' : ''} onClick={() => setProgressRange(range)} key={range}>{range}</button>)}
+              </div>
+              <button className="secondary-button" onClick={() => window.print()}><Icon name="download" size={16} /> Xuất báo cáo</button>
+            </div>
+          </section>
+
+          <section className="progress-stats">
+            <article>
+              <span className="stat-icon weight"><Icon name="chart" size={20} /></span>
+              <div><small>CÂN NẶNG HIỆN TẠI</small><strong>62,4 <em>kg</em></strong><p><b>↓ 1,8 kg</b> trong {progressRange}</p></div>
+              <div className="tiny-spark"><i /><i /><i /><i /><i /><i /><i /></div>
+            </article>
+            <article>
+              <span className="stat-icon calorie"><Icon name="flame" size={20} /></span>
+              <div><small>CALO TRUNG BÌNH</small><strong>1.764 <em>kcal</em></strong><p><b>95%</b> mục tiêu ngày</p></div>
+              <div className="stat-ring"><span>95</span></div>
+            </article>
+            <article>
+              <span className="stat-icon streak"><Icon name="spark" size={20} /></span>
+              <div><small>CHUỖI HIỆN TẠI</small><strong>12 <em>ngày</em></strong><p><b>Kỷ lục mới</b> · tiếp tục nhé!</p></div>
+              <div className="streak-days"><i /><i /><i /><i /><i /><i /><i /></div>
+            </article>
+            <article>
+              <span className="stat-icon score"><Icon name="check" size={20} /></span>
+              <div><small>ĐỘ BÁM KẾ HOẠCH</small><strong>91<em>%</em></strong><p><b>+6%</b> so với kỳ trước</p></div>
+              <div className="score-badge">A</div>
+            </article>
+          </section>
+
+          <section className="progress-grid">
+            <article className="progress-card weight-card">
+              <header className="card-heading">
+                <div><h2>Xu hướng cân nặng</h2><p>Mục tiêu 59 kg · còn 3,4 kg</p></div>
+                <span className="trend-positive">↓ 2,8%</span>
+              </header>
+              <div className="weight-chart">
+                <div className="chart-y"><span>65</span><span>64</span><span>63</span><span>62</span><span>61</span></div>
+                <div className="line-chart">
+                  <div className="goal-line"><span>Mục tiêu 59 kg</span></div>
+                  <svg viewBox="0 0 700 220" preserveAspectRatio="none" aria-label="Biểu đồ cân nặng giảm dần">
+                    <defs><linearGradient id="weightArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4b9a72" stopOpacity=".24"/><stop offset="100%" stopColor="#4b9a72" stopOpacity="0"/></linearGradient></defs>
+                    <path d="M10 35 C80 45 95 55 150 60 S245 82 300 93 S390 120 440 125 S525 145 580 157 S650 175 690 180 L690 220 L10 220 Z" fill="url(#weightArea)" />
+                    <path d="M10 35 C80 45 95 55 150 60 S245 82 300 93 S390 120 440 125 S525 145 580 157 S650 175 690 180" fill="none" stroke="#3c8e65" strokeWidth="4" strokeLinecap="round" />
+                    {[['10','35'],['150','60'],['300','93'],['440','125'],['580','157'],['690','180']].map(([cx,cy], index) => <circle key={cx} cx={cx} cy={cy} r={index === 5 ? 7 : 4} fill="white" stroke="#3c8e65" strokeWidth="3" />)}
+                  </svg>
+                  <div className="chart-x"><span>20/05</span><span>27/05</span><span>03/06</span><span>10/06</span><span>16/06</span></div>
+                  <div className="current-weight">62,4 kg</div>
+                </div>
+              </div>
+              <footer className="chart-insight"><Icon name="spark" size={16} /><span><strong>Bạn đang đi đúng hướng</strong>Với tốc độ hiện tại, bạn có thể đạt mục tiêu vào khoảng 28/07.</span></footer>
+            </article>
+
+            <article className="progress-card calorie-card">
+              <header className="card-heading"><div><h2>Calo nạp vào</h2><p>So với mục tiêu 1.850 kcal/ngày</p></div><button><Icon name="dots" size={18} /></button></header>
+              <div className="calorie-bars">
+                {[82,96,89,102,91,87,95].map((value,index) => <div key={index}><span className={value > 100 ? 'over' : ''} style={{ height: `${value}%` }}><b>{Math.round(1850 * value / 100)}</b></span><small>{days[index].label}</small></div>)}
+                <i className="calorie-target">Mục tiêu</i>
+              </div>
+              <div className="bar-legend"><span><i /> Trong mục tiêu</span><span><i /> Vượt mục tiêu</span></div>
+            </article>
+
+            <article className="progress-card macro-progress">
+              <header className="card-heading"><div><h2>Cân bằng dinh dưỡng</h2><p>Trung bình trong {progressRange}</p></div><span className="quality-pill">Rất tốt</span></header>
+              <div className="macro-progress-body">
+                <div className="macro-donut"><div><strong>92</strong><span>điểm</span></div></div>
+                <div className="macro-list">
+                  <div><span><i className="dot-protein" />Protein</span><strong>108g <small>/ 120g</small></strong><em><b style={{ width: '90%' }} /></em></div>
+                  <div><span><i className="dot-carb" />Tinh bột</span><strong>187g <small>/ 210g</small></strong><em><b style={{ width: '89%' }} /></em></div>
+                  <div><span><i className="dot-fat" />Chất béo</span><strong>53g <small>/ 62g</small></strong><em><b style={{ width: '85%' }} /></em></div>
+                </div>
+              </div>
+            </article>
+
+            <article className="progress-card habits-card">
+              <header className="card-heading"><div><h2>Thói quen tuần này</h2><p>5 trên 6 mục tiêu hoàn thành</p></div><strong>83%</strong></header>
+              <div className="habit-list">
+                {[['Ghi nhận đủ 3 bữa','7/7 ngày',true],['Uống đủ 2 lít nước','6/7 ngày',true],['Không bỏ bữa sáng','7/7 ngày',true],['Rau xanh mỗi ngày','5/7 ngày',true],['Calo trong giới hạn','6/7 ngày',true],['Hạn chế natri','4/7 ngày',false]].map(([name,detail,done]) => <div key={String(name)}><span className={done ? 'done' : ''}><Icon name={done ? 'check' : 'warn'} size={13} /></span><strong>{name}</strong><small>{detail}</small></div>)}
+              </div>
+            </article>
+
+            <article className="progress-card milestone-card">
+              <div className="milestone-icon"><Icon name="spark" size={23} /></div>
+              <div><p className="eyebrow">CỘT MỐC MỚI</p><h2>12 ngày liên tiếp!</h2><p>Bạn đã theo sát kế hoạch gần hai tuần. Đây là chuỗi dài nhất của bạn.</p><div className="milestone-progress"><span /></div><small>Thêm 2 ngày để mở huy hiệu “Bền bỉ 2 tuần”</small></div>
+              <button onClick={() => notify('Đã chia sẻ thành tích của bạn')}><Icon name="share" size={15} /> Chia sẻ</button>
+            </article>
+          </section>
+        </div>
+      )}
+
+      <div className={activeNav === 'Tổng quan' ? '' : 'route-hidden'}>
       <section className="page-head">
         <div>
           <p className="eyebrow">KẾ HOẠCH DINH DƯỠNG</p>
