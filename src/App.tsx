@@ -45,12 +45,12 @@ const baseMeals = [
 ]
 
 const libraryMeals = [
-  { name: 'Bún gạo lứt ức gà', tags: ['Bữa trưa', 'Giàu đạm'], kcal: 480, time: 25, image: bowlImage, safe: true },
-  { name: 'Cá hồi áp chảo', tags: ['Bữa tối', 'Omega-3'], kcal: 520, time: 30, image: mealImage, safe: true },
-  { name: 'Salad quinoa bơ', tags: ['Bữa trưa', 'Thuần chay'], kcal: 395, time: 15, image: 'https://images.unsplash.com/photo-1604259597308-5321e8e4789c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: true },
-  { name: 'Sữa chua trái cây', tags: ['Bữa phụ', 'Ít calo'], kcal: 210, time: 8, image: 'https://images.unsplash.com/photo-1631215060641-b9e8e55859a8?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: true },
-  { name: 'Mì soba rau củ', tags: ['Bữa tối', 'Nhiều chất xơ'], kcal: 445, time: 20, image: 'https://images.unsplash.com/photo-1604259596863-57153177d40b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: false },
-  { name: 'Trứng nướng rau bina', tags: ['Bữa sáng', 'Giàu đạm'], kcal: 345, time: 18, image: bowlImage, safe: true },
+  { name: 'Bún gạo lứt ức gà', tags: ['Bữa trưa', 'Giàu đạm'], ingredients: ['Thịt gà', 'Ngũ cốc'], kcal: 480, time: 25, image: bowlImage, safe: true },
+  { name: 'Cá hồi áp chảo', tags: ['Bữa tối', 'Omega-3'], ingredients: ['Cá & hải sản', 'Rau củ'], kcal: 520, time: 30, image: mealImage, safe: true },
+  { name: 'Salad quinoa bơ', tags: ['Bữa trưa', 'Thuần chay'], ingredients: ['Rau củ', 'Ngũ cốc'], kcal: 395, time: 15, image: 'https://images.unsplash.com/photo-1604259597308-5321e8e4789c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: true },
+  { name: 'Sữa chua trái cây', tags: ['Bữa phụ', 'Ít calo'], ingredients: ['Trứng & sữa', 'Trái cây'], kcal: 210, time: 8, image: 'https://images.unsplash.com/photo-1631215060641-b9e8e55859a8?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: true },
+  { name: 'Mì soba rau củ', tags: ['Bữa tối', 'Nhiều chất xơ'], ingredients: ['Rau củ', 'Ngũ cốc'], kcal: 445, time: 20, image: 'https://images.unsplash.com/photo-1604259596863-57153177d40b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: false },
+  { name: 'Trứng nướng rau bina', tags: ['Bữa sáng', 'Giàu đạm'], ingredients: ['Trứng & sữa', 'Rau củ'], kcal: 345, time: 18, image: bowlImage, safe: true },
 ]
 
 function App() {
@@ -119,7 +119,11 @@ function App() {
   })
 
   const catalogMeals = libraryMeals
-    .filter((meal) => meal.name.toLowerCase().includes(catalogQuery.toLowerCase()) && (catalogCategory === 'Tất cả' || meal.tags.includes(catalogCategory)))
+    .filter((meal) => {
+      const query = catalogQuery.toLowerCase()
+      const matchesQuery = meal.name.toLowerCase().includes(query) || meal.ingredients.some((ingredient) => ingredient.toLowerCase().includes(query))
+      return matchesQuery && (catalogCategory === 'Tất cả' || meal.ingredients.includes(catalogCategory) || meal.tags.includes(catalogCategory))
+    })
     .sort((a, b) => catalogSort === 'Calo thấp nhất' ? a.kcal - b.kcal : catalogSort === 'Nhanh nhất' ? a.time - b.time : Number(b.safe) - Number(a.safe))
 
   const handleMealDrop = (event: DragEvent, slot: string, label: string) => {
@@ -328,17 +332,18 @@ function App() {
           <section className="catalog-categories">
             {[
               ['Tất cả', 'bowl', '120+ món', 'all'],
-              ['Bữa sáng', 'flame', '28 món', 'breakfast'],
-              ['Bữa trưa', 'calendar', '34 món', 'lunch'],
-              ['Bữa tối', 'clock', '31 món', 'dinner'],
-              ['Bữa phụ', 'spark', '27 món', 'snack'],
+              ['Thịt gà', 'flame', '26 món', 'chicken'],
+              ['Cá & hải sản', 'spark', '24 món', 'seafood'],
+              ['Trứng & sữa', 'bowl', '18 món', 'dairy'],
+              ['Rau củ', 'leaf', '35 món', 'vegetable'],
+              ['Ngũ cốc', 'calendar', '22 món', 'grain'],
             ].map(([label, icon, count, tone]) => <button className={`${catalogCategory === label ? 'active' : ''} ${tone}`} onClick={() => setCatalogCategory(label)} key={label}><span><Icon name={icon} size={19} /></span><div><strong>{label}</strong><small>{count}</small></div><Icon name="chevron" size={14} /></button>)}
           </section>
 
           <section className="catalog-body">
             <aside className="catalog-filters">
               <div className="filter-title"><h2>Phân loại món</h2><button onClick={() => setCatalogCategory('Tất cả')}>Đặt lại</button></div>
-              <div className="filter-section"><strong>Theo bữa ăn</strong>{['Bữa sáng', 'Bữa trưa', 'Bữa tối', 'Bữa phụ'].map((item) => <button className={catalogCategory === item ? 'selected' : ''} onClick={() => setCatalogCategory(item)} key={item}><span>{catalogCategory === item && <Icon name="check" size={11} />}</span>{item}<small>{item === 'Bữa sáng' ? 28 : item === 'Bữa trưa' ? 34 : item === 'Bữa tối' ? 31 : 27}</small></button>)}</div>
+              <div className="filter-section"><strong>Theo nguyên liệu</strong>{[['Thịt gà', 26], ['Cá & hải sản', 24], ['Trứng & sữa', 18], ['Rau củ', 35], ['Ngũ cốc', 22], ['Trái cây', 16]].map(([item, count]) => <button className={catalogCategory === item ? 'selected' : ''} onClick={() => setCatalogCategory(String(item))} key={item}><span>{catalogCategory === item && <Icon name="check" size={11} />}</span>{item}<small>{count}</small></button>)}</div>
               <div className="filter-section"><strong>Theo dinh dưỡng</strong>{['Giàu đạm', 'Ít calo', 'Nhiều chất xơ', 'Thuần chay'].map((item) => <button className={catalogCategory === item ? 'selected' : ''} onClick={() => setCatalogCategory(item)} key={item}><span>{catalogCategory === item && <Icon name="check" size={11} />}</span>{item}</button>)}</div>
               <div className="safe-filter"><span><Icon name="check" size={16} /></span><div><strong>An toàn với hồ sơ</strong><small>Ẩn món xung đột dị ứng</small></div><i /></div>
               <div className="catalog-health-note"><Icon name="user" size={17} /><p><strong>Đang áp dụng hồ sơ</strong><span>Cao huyết áp · 2 dị ứng</span></p></div>
@@ -354,7 +359,7 @@ function App() {
                   const favorite = favoriteFoods.includes(meal.name)
                   return <article className="catalog-card" key={meal.name}>
                     <div className="catalog-photo"><img src={meal.image} alt={meal.name} /><button className={favorite ? 'favorite' : ''} onClick={() => setFavoriteFoods((items) => favorite ? items.filter((item) => item !== meal.name) : [...items, meal.name])} aria-label={`Yêu thích ${meal.name}`}><Icon name="heart" size={17} /></button><span className={meal.safe ? 'safe' : 'caution'}><Icon name={meal.safe ? 'check' : 'warn'} size={11} /> {meal.safe ? 'Phù hợp hồ sơ' : 'Lưu ý natri'}</span></div>
-                    <div className="catalog-card-body"><div className="catalog-card-title"><h3>{meal.name}</h3><span><Icon name="clock" size={12} /> {meal.time} phút</span></div><div className="catalog-tags">{meal.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="catalog-nutrition"><div><strong>{meal.kcal}</strong><small>kcal</small></div><div><strong>{Math.round(meal.kcal * .075)}g</strong><small>Đạm</small></div><div><strong>{Math.round(meal.kcal * .11)}g</strong><small>Carb</small></div><div><strong>{Math.round(meal.kcal * .035)}g</strong><small>Béo</small></div></div><button onClick={() => { quickScheduleMeal(meal.name); setActiveNav('Thực đơn') }}><Icon name="plus" size={15} /> Thêm vào thực đơn</button></div>
+                    <div className="catalog-card-body"><div className="catalog-card-title"><h3>{meal.name}</h3><span><Icon name="clock" size={12} /> {meal.time} phút</span></div><div className="catalog-tags">{meal.ingredients.map((ingredient) => <span key={ingredient}>{ingredient}</span>)}</div><div className="catalog-nutrition"><div><strong>{meal.kcal}</strong><small>kcal</small></div><div><strong>{Math.round(meal.kcal * .075)}g</strong><small>Đạm</small></div><div><strong>{Math.round(meal.kcal * .11)}g</strong><small>Carb</small></div><div><strong>{Math.round(meal.kcal * .035)}g</strong><small>Béo</small></div></div><button onClick={() => { quickScheduleMeal(meal.name); setActiveNav('Thực đơn') }}><Icon name="plus" size={15} /> Thêm vào thực đơn</button></div>
                   </article>
                 })}
                 {catalogMeals.length === 0 && <div className="catalog-empty"><Icon name="bowl" size={34} /><h3>Chưa tìm thấy món phù hợp</h3><p>Thử một từ khóa hoặc nhóm phân loại khác.</p><button onClick={() => { setCatalogQuery(''); setCatalogCategory('Tất cả') }}>Xem tất cả món</button></div>}
