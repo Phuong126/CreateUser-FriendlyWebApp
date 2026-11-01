@@ -79,7 +79,7 @@ function App() {
   const [profileData, setProfileData] = useState({
     name: 'Ngọc Anh', birth: '1997-08-18', gender: 'Nữ', phone: '0912 345 678',
     height: '162', weight: '62.4', activity: 'Vận động vừa', goal: 'Giảm cân',
-    targetWeight: '59', medicine: 'Không sử dụng',
+    targetWeight: '59', medicine: 'Không sử dụng', pregnancy: 'Không áp dụng', pregnancyTime: '20',
   })
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
@@ -452,6 +452,13 @@ function App() {
                   <header><div><span className="section-icon medical"><Icon name="check" size={18} /></span><div><h2>Hồ sơ y khoa</h2><p>Đối soát món ăn và cảnh báo tương tác tự động.</p></div></div><span className="private-badge">Riêng tư</span></header>
                   <div className="health-group"><div className="health-group-head"><strong>Bệnh lý nền</strong><span>Chọn tình trạng đang theo dõi</span></div><div className="health-options">{['Đái tháo đường', 'Cao huyết áp', 'Gout', 'Suy thận', 'Viêm dạ dày', 'Mỡ máu cao'].map((item) => <button disabled={!profileEditing} className={conditions.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'condition')} key={item}><span>{conditions.includes(item) && <Icon name="check" size={11} />}</span>{item}</button>)}</div></div>
                   <div className="health-group"><div className="health-group-head"><strong>Dị ứng thực phẩm</strong><span>Nhóm dị nguyên FDA/WHO</span></div><div className="health-options">{['Đậu phộng', 'Hải sản', 'Sữa', 'Trứng', 'Đậu nành', 'Gluten', 'Hạt cây'].map((item) => <button disabled={!profileEditing} className={allergies.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'allergy')} key={item}><span>{allergies.includes(item) && <Icon name="check" size={11} />}</span>{item}</button>)}</div></div>
+                  <div className="pregnancy-section">
+                    <div className="pregnancy-heading"><div><span><Icon name="user" size={16} /></span><div><strong>Thai kỳ & hậu sản</strong><small>Điều chỉnh nhu cầu năng lượng và cảnh báo thực phẩm phù hợp.</small></div></div>{profileData.pregnancy !== 'Không áp dụng' && <b>Đang áp dụng</b>}</div>
+                    <div className="pregnancy-options">
+                      {['Không áp dụng', 'Đang mang thai', 'Sau sinh / Cho con bú'].map((item) => <button disabled={!profileEditing} className={profileData.pregnancy === item ? 'selected' : ''} onClick={() => setProfileData({ ...profileData, pregnancy: item })} key={item}><span>{profileData.pregnancy === item && <Icon name="check" size={11} />}</span>{item}</button>)}
+                    </div>
+                    {profileData.pregnancy !== 'Không áp dụng' && <div className="pregnancy-detail"><label>{profileData.pregnancy === 'Đang mang thai' ? 'Tuần thai hiện tại' : 'Thời gian sau sinh'}<div><input type="number" min="1" max={profileData.pregnancy === 'Đang mang thai' ? '42' : '36'} disabled={!profileEditing} value={profileData.pregnancyTime} onChange={(e) => setProfileData({ ...profileData, pregnancyTime: e.target.value })} /><span>{profileData.pregnancy === 'Đang mang thai' ? 'tuần' : 'tháng'}</span></div></label><p><Icon name="spark" size={14} /> {profileData.pregnancy === 'Đang mang thai' ? 'NutriMate sẽ bổ sung nhu cầu vi chất và loại trừ món không phù hợp thai kỳ.' : 'Khuyến nghị sẽ ưu tiên phục hồi và dinh dưỡng hỗ trợ cho con bú.'}</p></div>}
+                  </div>
                   <label className="medicine-field">Thuốc đang sử dụng<input disabled={!profileEditing} value={profileData.medicine} onChange={(e) => setProfileData({ ...profileData, medicine: e.target.value })} placeholder="Ví dụ: Metformin, Statin..." /></label>
                 </article>
               </div>
@@ -460,7 +467,7 @@ function App() {
                 <article className="health-summary">
                   <p className="eyebrow">TỔNG QUAN SỨC KHỎE</p><h2>Hồ sơ đang hoạt động</h2>
                   <div className="summary-score"><span><Icon name="check" size={22} /></span><div><strong>An toàn</strong><small>Quy tắc y khoa đã bật</small></div></div>
-                  <ul><li><span><Icon name="check" size={12} /></span><div><strong>{conditions.length} bệnh lý</strong><small>Đang được theo dõi</small></div></li><li><span><Icon name="check" size={12} /></span><div><strong>{allergies.length} nhóm dị ứng</strong><small>Tự động loại khỏi gợi ý</small></div></li><li><span><Icon name="check" size={12} /></span><div><strong>1.850 kcal/ngày</strong><small>Mục tiêu năng lượng</small></div></li></ul>
+                  <ul><li><span><Icon name="check" size={12} /></span><div><strong>{conditions.length} bệnh lý</strong><small>Đang được theo dõi</small></div></li><li><span><Icon name="check" size={12} /></span><div><strong>{allergies.length} nhóm dị ứng</strong><small>Tự động loại khỏi gợi ý</small></div></li>{profileData.pregnancy !== 'Không áp dụng' && <li><span><Icon name="check" size={12} /></span><div><strong>{profileData.pregnancy}</strong><small>{profileData.pregnancyTime} {profileData.pregnancy === 'Đang mang thai' ? 'tuần' : 'tháng'} · Đang đối soát</small></div></li>}<li><span><Icon name="check" size={12} /></span><div><strong>1.850 kcal/ngày</strong><small>Mục tiêu năng lượng</small></div></li></ul>
                   <button onClick={() => notify('Đã chạy lại kiểm tra hồ sơ y khoa')}><Icon name="spark" size={15} /> Kiểm tra lại hồ sơ</button>
                 </article>
                 <article className="privacy-card"><span><Icon name="user" size={19} /></span><div><h3>Dữ liệu thuộc về bạn</h3><p>Thông tin sức khỏe chỉ được lưu trên thiết bị, không gửi lên máy chủ.</p><button onClick={() => setProfileTab('Bảo mật dữ liệu')}>Tìm hiểu thêm <Icon name="chevron" size={12} /></button></div></article>
