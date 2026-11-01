@@ -65,6 +65,7 @@ function App() {
   const [foodCategory, setFoodCategory] = useState('Tất cả')
   const [addedMeals, setAddedMeals] = useState<string[]>([])
   const [goal, setGoal] = useState('Giảm cân')
+  const [mealView, setMealView] = useState<'day' | 'week'>('day')
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
@@ -123,6 +124,89 @@ function App() {
         </div>
       </header>
 
+      {activeNav === 'Thực đơn' && (
+        <div className="menu-page">
+          <section className="menu-page-head">
+            <div>
+              <p className="eyebrow">KẾ HOẠCH 7 NGÀY</p>
+              <h1>Thực đơn của bạn</h1>
+              <p>Lên kế hoạch từng bữa, cân bằng dinh dưỡng và an tâm với kiểm tra y khoa tự động.</p>
+            </div>
+            <div className="menu-head-actions">
+              <div className="view-switch">
+                <button className={mealView === 'day' ? 'active' : ''} onClick={() => setMealView('day')}>Theo ngày</button>
+                <button className={mealView === 'week' ? 'active' : ''} onClick={() => setMealView('week')}>Cả tuần</button>
+              </div>
+              <button className="magic-button" onClick={() => notify('Nutri đang cân đối thực đơn 7 ngày')}><Icon name="wand" size={16} /> Tạo tự động</button>
+              <button className="primary-button" onClick={() => setShowLibrary(true)}><Icon name="plus" size={17} /> Thêm món</button>
+            </div>
+          </section>
+
+          <section className="menu-overview">
+            <article><span className="overview-icon orange"><Icon name="flame" size={19} /></span><div><small>TRUNG BÌNH MỖI NGÀY</small><strong>1.760 <em>kcal</em></strong></div><b>95% mục tiêu</b></article>
+            <article><span className="overview-icon purple"><Icon name="chart" size={19} /></span><div><small>CÂN BẰNG DINH DƯỠNG</small><strong>92<em>/100</em></strong></div><b>Rất tốt</b></article>
+            <article><span className="overview-icon green"><Icon name="check" size={19} /></span><div><small>AN TOÀN Y KHOA</small><strong>20<em>/21 bữa</em></strong></div><b>1 lưu ý</b></article>
+            <article><span className="overview-icon blue"><Icon name="bowl" size={19} /></span><div><small>MÓN ĐÃ LÊN LỊCH</small><strong>21 <em>món</em></strong></div><b>Đủ 7 ngày</b></article>
+          </section>
+
+          <section className="menu-layout">
+            <aside className="menu-sidebar">
+              <div className="sidebar-title"><span>Tuần này</span><button aria-label="Tùy chọn tuần"><Icon name="dots" size={18} /></button></div>
+              <div className="week-picker"><button><Icon name="chevron" size={16} /></button><strong>16 – 22/06</strong><button className="next-week"><Icon name="chevron" size={16} /></button></div>
+              <div className="mini-calendar">
+                {days.map((day, index) => <button key={day.date} className={activeDay === index ? 'active' : ''} onClick={() => setActiveDay(index)}><span>{day.label}</span><strong>{day.date}</strong><i className={index === 4 ? 'warning' : ''} /></button>)}
+              </div>
+              <div className="sidebar-divider" />
+              <div className="target-block">
+                <div className="target-head"><span>Mục tiêu ngày</span><strong>1.850 kcal</strong></div>
+                <div className="target-ring"><div><strong>95%</strong><span>đã lên lịch</span></div></div>
+                <div className="target-legend"><span><i className="dot-protein" />Đạm <b>108g</b></span><span><i className="dot-carb" />Carb <b>187g</b></span><span><i className="dot-fat" />Béo <b>53g</b></span></div>
+              </div>
+              <button className="edit-target" onClick={() => setShowGoal(true)}><Icon name="settings" size={15} /> Điều chỉnh mục tiêu</button>
+              <div className="health-safe"><Icon name="check" size={16} /><span><strong>Hồ sơ đã bảo vệ</strong><small>3 điều kiện đang áp dụng</small></span><Icon name="chevron" size={14} /></div>
+            </aside>
+
+            <div className="menu-content">
+              <div className="menu-content-head">
+                <div><span>{activeDay === 0 ? 'HÔM NAY' : days[activeDay].label.toUpperCase()}</span><h2>{days[activeDay].date} tháng 6, 2025</h2></div>
+                <div className="daily-total"><span>Tổng năng lượng</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>kcal</small></strong></div>
+              </div>
+
+              {mealView === 'day' ? (
+                <div className="day-plan">
+                  {baseMeals.map((meal, index) => (
+                    <article className={`plan-meal ${meal.status}`} key={meal.type}>
+                      <div className="plan-time"><strong>{meal.time}</strong><span>{meal.type}</span><i /></div>
+                      <img src={meal.image} alt={meal.name} />
+                      <div className="plan-copy">
+                        <div><h3>{meal.name}</h3>{meal.status === 'safe' ? <span className="safe-badge"><Icon name="check" size={11} /> Phù hợp</span> : <span className="warn-badge"><Icon name="warn" size={11} /> Natri cao</span>}</div>
+                        <p>{meal.detail}</p>
+                        <div className="plan-macros"><strong>{meal.kcal} kcal</strong><span>P {meal.protein}g</span><span>C {meal.carb}g</span><span>F {meal.fat}g</span></div>
+                      </div>
+                      <button className="icon-button"><Icon name="dots" size={18} /></button>
+                      {index < baseMeals.length - 1 && <button className="add-between" onClick={() => setShowLibrary(true)}><Icon name="plus" size={14} /> Thêm bữa phụ</button>}
+                    </article>
+                  ))}
+                  <button className="add-meal-row" onClick={() => setShowLibrary(true)}><span><Icon name="plus" size={17} /></span><div><strong>Thêm bữa ăn</strong><small>Chọn từ hơn 120 món phù hợp với bạn</small></div><Icon name="chevron" size={16} /></button>
+                </div>
+              ) : (
+                <div className="week-plan">
+                  {days.map((day, dayIndex) => (
+                    <article className={dayIndex === activeDay ? 'active' : ''} key={day.date} onClick={() => setActiveDay(dayIndex)}>
+                      <header><div><span>{day.label}</span><strong>{day.date}/06</strong></div><b>{1650 + dayIndex * 35} kcal</b></header>
+                      {baseMeals.map((meal, mealIndex) => <div className="week-meal" key={meal.type}><img src={meal.image} alt="" /><span><strong>{meal.name}</strong><small>{meal.type} · {meal.kcal} kcal</small></span>{dayIndex === 4 && mealIndex === 2 ? <Icon name="warn" size={14} /> : <Icon name="check" size={14} />}</div>)}
+                      <button onClick={(event) => { event.stopPropagation(); setActiveDay(dayIndex); setShowLibrary(true) }}><Icon name="plus" size={14} /> Thêm món</button>
+                    </article>
+                  ))}
+                </div>
+              )}
+              <div className="menu-safety-note"><span><Icon name="check" size={17} /></span><div><strong>Đối soát y khoa hoàn tất</strong><p>Thực đơn ngày này không chứa món xung đột với dị ứng và bệnh lý của bạn.</p></div><button onClick={() => notify('Hồ sơ y khoa chỉ lưu trên thiết bị')}>Xem báo cáo</button></div>
+            </div>
+          </section>
+        </div>
+      )}
+
+      <div className={activeNav === 'Thực đơn' ? 'route-hidden' : ''}>
       <section className="page-head">
         <div>
           <p className="eyebrow">KẾ HOẠCH DINH DƯỠNG</p>
@@ -218,6 +302,7 @@ function App() {
           <div className="medical-note"><Icon name="check" size={17} /><span><strong>Đối soát y khoa hoàn tất</strong>Không phát hiện món ăn xung đột với hồ sơ dị ứng và bệnh lý của bạn.</span><button onClick={() => notify('Hồ sơ y khoa chỉ được lưu trên thiết bị')}>Xem chi tiết</button></div>
         </div>
       </section>
+      </div>
 
       {showLibrary && (
         <div className="library-backdrop" onMouseDown={() => setShowLibrary(false)}>
