@@ -1,4 +1,4 @@
-import { FormEvent, ReactNode, useMemo, useState } from 'react'
+import { DragEvent, FormEvent, ReactNode, useMemo, useState } from 'react'
 
 type IconProps = { name: string; size?: number }
 
@@ -66,6 +66,11 @@ function App() {
   const [addedMeals, setAddedMeals] = useState<string[]>([])
   const [goal, setGoal] = useState('Giảm cân')
   const [mealView, setMealView] = useState<'day' | 'week'>('day')
+  const [dragQuery, setDragQuery] = useState('')
+  const [dragFilter, setDragFilter] = useState('Tất cả')
+  const [draggedMeal, setDraggedMeal] = useState('')
+  const [dropTarget, setDropTarget] = useState('')
+  const [scheduledDrops, setScheduledDrops] = useState<Record<string, string>>({})
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
@@ -92,6 +97,28 @@ function App() {
   const addMeal = (name: string) => {
     setAddedMeals((items) => [...items, name])
     notify(`Đã thêm ${name} vào ${days[activeDay].label}`)
+  }
+
+  const draggableMeals = libraryMeals.filter((meal) => {
+    const matchesQuery = meal.name.toLowerCase().includes(dragQuery.toLowerCase())
+    return matchesQuery && (dragFilter === 'Tất cả' || meal.tags.includes(dragFilter))
+  })
+
+  const handleMealDrop = (event: DragEvent, slot: string, label: string) => {
+    event.preventDefault()
+    const mealName = event.dataTransfer.getData('text/plain') || draggedMeal
+    if (!mealName) return
+    setScheduledDrops((current) => ({ ...current, [`${activeDay}-${slot}`]: mealName }))
+    setDraggedMeal('')
+    setDropTarget('')
+    notify(`Đã xếp ${mealName} vào ${label}`)
+  }
+
+  const quickScheduleMeal = (mealName: string) => {
+    const firstEmptySnack = ['snack-0', 'snack-1'].find((slot) => !scheduledDrops[`${activeDay}-${slot}`])
+    const slot = firstEmptySnack || 'snack-0'
+    setScheduledDrops((current) => ({ ...current, [`${activeDay}-${slot}`]: mealName }))
+    notify(`Đã thêm nhanh ${mealName} vào bữa phụ`)
   }
 
   const quickAsk = (text: string) => {
@@ -175,17 +202,41 @@ function App() {
               {mealView === 'day' ? (
                 <div className="day-plan">
                   {baseMeals.map((meal, index) => (
-                    <article className={`plan-meal ${meal.status}`} key={meal.type}>
-                      <div className="plan-time"><strong>{meal.time}</strong><span>{meal.type}</span><i /></div>
-                      <img src={meal.image} alt={meal.name} />
-                      <div className="plan-copy">
-                        <div><h3>{meal.name}</h3>{meal.status === 'safe' ? <span className="safe-badge"><Icon name="check" size={11} /> Phù hợp</span> : <span className="warn-badge"><Icon name="warn" size={11} /> Natri cao</span>}</div>
-                        <p>{meal.detail}</p>
-                        <div className="plan-macros"><strong>{meal.kcal} kcal</strong><span>P {meal.protein}g</span><span>C {meal.carb}g</span><span>F {meal.fat}g</span></div>
-                      </div>
-                      <button className="icon-button"><Icon name="dots" size={18} /></button>
-                      {index < baseMeals.length - 1 && <button className="add-between" onClick={() => setShowLibrary(true)}><Icon name="plus" size={14} /> Thêm bữa phụ</button>}
-                    </article>
+                    <div className="meal-slot-group" key={meal.type}>
+                      <article
+                        className={`plan-meal ${meal.status} ${dropTarget === `main-${index}` ? 'drag-over' : ''}`}
+                        onDragOver={(event) => event.preventDefault()}
+                        onDragEnter={() => setDropTarget(`main-${index}`)}
+                        onDragLeave={() => setDropTarget('')}
+                        onDrop={(event) => handleMealDrop(event, `main-${index}`, meal.type)}
+                      >
+                        <div className="plan-time"><strong>{meal.time}</strong><span>{meal.type}</span><i /></div>
+                        <img src={scheduledDrops[`${activeDay}-main-${index}`] ? libraryMeals.find((item) => item.name === scheduledDrops[`${activeDay}-main-${index}`])?.image || meal.image : meal.image} alt={scheduledDrops[`${activeDay}-main-${index}`] || meal.name} />
+                        <div className="plan-copy">
+                          <div><h3>{scheduledDrops[`${activeDay}-main-${index}`] || meal.name}</h3>{meal.status === 'safe' ? <span className="safe-badge"><Icon name="check" size={11} /> Phù hợp</span> : <span className="warn-badge"><Icon name="warn" size={11} /> Natri cao</span>}</div>
+                          <p>{scheduledDrops[`${activeDay}-main-${index}`] ? 'Món vừa được thêm từ danh sách · Đã kiểm tra hồ sơ' : meal.detail}</p>
+                          <div className="plan-macros"><strong>{scheduledDrops[`${activeDay}-main-${index}`] ? libraryMeals.find((item) => item.name === scheduledDrops[`${activeDay}-main-${index}`])?.kcal : meal.kcal} kcal</strong><span>P {meal.protein}g</span><span>C {meal.carb}g</span><span>F {meal.fat}g</span></div>
+                        </div>
+                        <button className="icon-button"><Icon name="dots" size={18} /></button>
+                        {dropTarget === `main-${index}` && <div className="drop-hint"><Icon name="plus" size={16} /> Thả để thay món</div>}
+                      </article>
+                      {index < baseMeals.length - 1 && (
+                        <div
+                          className={`snack-dropzone ${scheduledDrops[`${activeDay}-snack-${index}`] ? 'filled' : ''} ${dropTarget === `snack-${index}` ? 'drag-over' : ''}`}
+                          onDragOver={(event) => event.preventDefault()}
+                          onDragEnter={() => setDropTarget(`snack-${index}`)}
+                          onDragLeave={() => setDropTarget('')}
+                          onDrop={(event) => handleMealDrop(event, `snack-${index}`, 'bữa phụ')}
+                          onClick={() => setShowLibrary(true)}
+                        >
+                          {scheduledDrops[`${activeDay}-snack-${index}`] ? (
+                            <><img src={libraryMeals.find((item) => item.name === scheduledDrops[`${activeDay}-snack-${index}`])?.image} alt="" /><span><strong>{scheduledDrops[`${activeDay}-snack-${index}`]}</strong><small>Bữa phụ · {libraryMeals.find((item) => item.name === scheduledDrops[`${activeDay}-snack-${index}`])?.kcal} kcal</small></span><button onClick={(event) => { event.stopPropagation(); setScheduledDrops((current) => { const next = { ...current }; delete next[`${activeDay}-snack-${index}`]; return next }) }}><Icon name="close" size={14} /></button></>
+                          ) : (
+                            <><span className="snack-plus"><Icon name="plus" size={14} /></span><strong>Thả món vào bữa phụ</strong><small>{index === 0 ? 'Khoảng 10:00' : 'Khoảng 15:30'}</small></>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   ))}
                   <button className="add-meal-row" onClick={() => setShowLibrary(true)}><span><Icon name="plus" size={17} /></span><div><strong>Thêm bữa ăn</strong><small>Chọn từ hơn 120 món phù hợp với bạn</small></div><Icon name="chevron" size={16} /></button>
                 </div>
@@ -202,6 +253,35 @@ function App() {
               )}
               <div className="menu-safety-note"><span><Icon name="check" size={17} /></span><div><strong>Đối soát y khoa hoàn tất</strong><p>Thực đơn ngày này không chứa món xung đột với dị ứng và bệnh lý của bạn.</p></div><button onClick={() => notify('Hồ sơ y khoa chỉ lưu trên thiết bị')}>Xem báo cáo</button></div>
             </div>
+
+            <aside className="drag-food-panel">
+              <div className="drag-panel-head">
+                <div><p className="eyebrow">DANH SÁCH MÓN ĂN</p><h2>Kéo món vào lịch</h2></div>
+                <span title="Kéo món vào bữa chính hoặc bữa phụ"><Icon name="wand" size={16} /></span>
+              </div>
+              <label className="drag-search"><Icon name="search" size={16} /><input value={dragQuery} onChange={(event) => setDragQuery(event.target.value)} placeholder="Tìm món ăn..." /></label>
+              <div className="drag-filters">
+                {['Tất cả', 'Bữa sáng', 'Bữa trưa', 'Bữa phụ'].map((filter) => <button className={dragFilter === filter ? 'active' : ''} onClick={() => setDragFilter(filter)} key={filter}>{filter}</button>)}
+              </div>
+              <div className="drag-guide"><span><Icon name="dots" size={16} /></span><p><strong>Giữ và kéo món</strong><small>Thả vào bữa chính để thay thế, hoặc ô bữa phụ để thêm mới.</small></p></div>
+              <div className="draggable-foods">
+                {draggableMeals.map((meal) => (
+                  <article
+                    key={meal.name}
+                    draggable
+                    className={draggedMeal === meal.name ? 'dragging' : ''}
+                    onDragStart={(event) => { event.dataTransfer.setData('text/plain', meal.name); event.dataTransfer.effectAllowed = 'copy'; setDraggedMeal(meal.name) }}
+                    onDragEnd={() => { setDraggedMeal(''); setDropTarget('') }}
+                  >
+                    <span className="food-grip"><i /><i /><i /></span>
+                    <img src={meal.image} alt={meal.name} />
+                    <div><strong>{meal.name}</strong><span>{meal.kcal} kcal · {meal.time} phút</span><small className={meal.safe ? '' : 'caution'}><Icon name={meal.safe ? 'check' : 'warn'} size={10} /> {meal.safe ? 'Phù hợp hồ sơ' : 'Lưu ý natri'}</small></div>
+                    <button onClick={() => quickScheduleMeal(meal.name)} aria-label={`Thêm nhanh ${meal.name}`}><Icon name="plus" size={14} /></button>
+                  </article>
+                ))}
+              </div>
+              <button className="browse-all" onClick={() => setShowLibrary(true)}><Icon name="bowl" size={16} /> Xem tất cả món ăn <Icon name="chevron" size={14} /></button>
+            </aside>
           </section>
         </div>
       )}
