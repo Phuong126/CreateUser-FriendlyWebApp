@@ -1,3 +1,215 @@
-export default function App() {
-  return <div className="min-h-screen flex items-center justify-center"></div>
+import { FormEvent, ReactNode, useMemo, useState } from 'react'
+
+type IconProps = { name: string; size?: number }
+
+function Icon({ name, size = 20 }: IconProps) {
+  const paths: Record<string, ReactNode> = {
+    leaf: <><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 19 2 19 2c1 7-2.5 13-8 13"/><path d="M2 21c0-3 1.85-5.36 5.08-6.94C9.5 12.88 12.67 12 17 12"/></>,
+    home: <><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></>,
+    calendar: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></>,
+    chart: <><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></>,
+    user: <><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,
+    settings: <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 9 19.37a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.63 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.63 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.63h.02A1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15 4.63a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.37 9v.02A1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></>,
+    chevron: <path d="m9 18 6-6-6-6"/>,
+    plus: <path d="M12 5v14M5 12h14"/>,
+    send: <><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></>,
+    spark: <><path d="m12 3-1.2 3.8L7 8l3.8 1.2L12 13l1.2-3.8L17 8l-3.8-1.2Z"/><path d="m5 14-.7 2.3L2 17l2.3.7L5 20l.7-2.3L8 17l-2.3-.7Z"/><path d="m19 14-.7 2.3L16 17l2.3.7.7 2.3.7-2.3L22 17l-2.3-.7Z"/></>,
+    share: <><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></>,
+    download: <><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></>,
+    flame: <path d="M12 22c4 0 7-3 7-7 0-3-1.5-5.5-4.5-8 .2 2-1 3.4-2 4-1-4-3.5-6.5-3.5-6.5C9 9 5 11 5 15c0 4 3 7 7 7Z"/>,
+    clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+    check: <path d="m5 12 4 4L19 6"/>,
+    warn: <><path d="M10.3 3.7 2.2 18a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></>,
+    dots: <><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></>,
+    bowl: <><path d="M3 11h18c0 5-4 9-9 9s-9-4-9-9Z"/><path d="M7 7c1-1 1-2 0-3M12 7c1-1 1-2 0-3M17 7c1-1 1-2 0-3"/></>,
+    close: <path d="m6 6 12 12M18 6 6 18"/>,
+  }
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
+
+const days = [
+  { label: 'Th 2', date: 16 }, { label: 'Th 3', date: 17 }, { label: 'Th 4', date: 18 },
+  { label: 'Th 5', date: 19 }, { label: 'Th 6', date: 20 }, { label: 'Th 7', date: 21 }, { label: 'CN', date: 22 },
+]
+
+const mealImage = 'https://images.unsplash.com/photo-1555243896-c709bfa0b564?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=800'
+const bowlImage = 'https://images.unsplash.com/photo-1636044992119-be0892f9de94?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=800'
+
+const baseMeals = [
+  { type: 'Bữa sáng', time: '07:30', name: 'Yến mạch chuối & hạt', detail: 'Yến mạch, chuối, hạt chia, sữa hạnh nhân', kcal: 420, protein: 18, carb: 62, fat: 12, image: mealImage, status: 'safe' },
+  { type: 'Bữa trưa', time: '12:00', name: 'Cơm gạo lứt & cá hồi', detail: 'Cá hồi áp chảo, gạo lứt, bông cải xanh', kcal: 685, protein: 42, carb: 74, fat: 24, image: bowlImage, status: 'safe' },
+  { type: 'Bữa tối', time: '18:30', name: 'Gà nướng rau củ', detail: 'Ức gà, bí ngòi, cà rốt, khoai lang', kcal: 535, protein: 48, carb: 51, fat: 17, image: mealImage, status: 'warn' },
+]
+
+function App() {
+  const [activeDay, setActiveDay] = useState(0)
+  const [activeNav, setActiveNav] = useState('Thực đơn')
+  const [message, setMessage] = useState('')
+  const [chat, setChat] = useState<string[]>([])
+  const [toast, setToast] = useState('')
+  const [showGoal, setShowGoal] = useState(false)
+  const [goal, setGoal] = useState('Giảm cân')
+
+  const totals = useMemo(() => baseMeals.reduce((a, m) => ({
+    kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
+  }), { kcal: 0, protein: 0, carb: 0, fat: 0 }), [])
+
+  const notify = (text: string) => {
+    setToast(text)
+    window.setTimeout(() => setToast(''), 2600)
+  }
+
+  const sendMessage = (event?: FormEvent) => {
+    event?.preventDefault()
+    if (!message.trim()) return
+    setChat((items) => [...items, message.trim()])
+    setMessage('')
+  }
+
+  const quickAsk = (text: string) => {
+    setMessage(text)
+    window.setTimeout(() => setChat((items) => [...items, text]), 120)
+    window.setTimeout(() => setMessage(''), 150)
+  }
+
+  return (
+    <main className="app-shell">
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark"><Icon name="leaf" size={22} /></span>
+          <span>Nutri<span>Mate</span></span>
+        </div>
+        <nav className="main-nav" aria-label="Điều hướng chính">
+          {[
+            ['home', 'Tổng quan'], ['calendar', 'Thực đơn'], ['chart', 'Tiến độ'], ['user', 'Hồ sơ'],
+          ].map(([icon, label]) => (
+            <button className={activeNav === label ? 'nav-link active' : 'nav-link'} onClick={() => setActiveNav(label)} key={label}>
+              <Icon name={icon} size={18} /> {label}
+            </button>
+          ))}
+        </nav>
+        <div className="top-actions">
+          <button className="icon-button" aria-label="Cài đặt"><Icon name="settings" size={19} /></button>
+          <div className="avatar">NA<span className="online-dot" /></div>
+          <div className="profile-copy"><strong>Ngọc Anh</strong><span>Gói cá nhân</span></div>
+          <Icon name="chevron" size={16} />
+        </div>
+      </header>
+
+      <section className="page-head">
+        <div>
+          <p className="eyebrow">KẾ HOẠCH DINH DƯỠNG</p>
+          <h1>Chào buổi sáng, Ngọc Anh</h1>
+          <p>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
+        </div>
+        <div className="head-actions">
+          <button className="secondary-button" onClick={() => {
+            navigator.clipboard?.writeText(window.location.href)
+            notify('Đã sao chép liên kết thực đơn')
+          }}><Icon name="share" size={17} /> Chia sẻ</button>
+          <button className="secondary-button" onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
+        </div>
+      </section>
+
+      <section className="summary-grid">
+        <article className="goal-card">
+          <div className="goal-main">
+            <div className="goal-icon"><Icon name="flame" size={22} /></div>
+            <div><span>MỤC TIÊU HÔM NAY</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ 1.850 kcal</small></strong></div>
+          </div>
+          <div className="calorie-track"><span style={{ width: `${Math.min(totals.kcal / 18.5, 100)}%` }} /></div>
+          <div className="goal-foot"><span>Còn lại <strong>{1850 - totals.kcal} kcal</strong></span><button onClick={() => setShowGoal(true)}>Điều chỉnh mục tiêu <Icon name="chevron" size={14} /></button></div>
+        </article>
+        <article className="macro-card protein"><div className="macro-top"><span>Protein</span><strong>{totals.protein}g <small>/ 120g</small></strong></div><div className="mini-track"><span style={{ width: '90%' }} /></div><p><span>90% mục tiêu</span><b>+12g</b></p></article>
+        <article className="macro-card carbs"><div className="macro-top"><span>Tinh bột</span><strong>{totals.carb}g <small>/ 210g</small></strong></div><div className="mini-track"><span style={{ width: '89%' }} /></div><p><span>89% mục tiêu</span><b>Cân đối</b></p></article>
+        <article className="macro-card fat"><div className="macro-top"><span>Chất béo</span><strong>{totals.fat}g <small>/ 62g</small></strong></div><div className="mini-track"><span style={{ width: '85%' }} /></div><p><span>85% mục tiêu</span><b>Tốt</b></p></article>
+      </section>
+
+      <section className="workspace">
+        <aside className="assistant-panel">
+          <div className="assistant-head">
+            <div className="bot-avatar"><Icon name="spark" size={21} /></div>
+            <div><strong>Trợ lý Nutri</strong><span><i /> Đang hoạt động · Riêng tư</span></div>
+            <button className="icon-button"><Icon name="dots" /></button>
+          </div>
+          <div className="chat-body">
+            <div className="bot-message">
+              <p>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
+              <div className="insight"><Icon name="check" size={16} /><span><strong>Thực đơn khá cân bằng</strong><small>Đạt 92% nhu cầu dinh dưỡng</small></span></div>
+              <p>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
+            </div>
+            <span className="message-time">Nutri · 08:32</span>
+            {chat.map((item, index) => <div className="user-message" key={`${item}-${index}`}>{item}</div>)}
+            <div className="quick-actions">
+              <button onClick={() => quickAsk('Gợi ý món thay thế ít natri')}><Icon name="spark" size={15} /> Gợi ý món thay thế</button>
+              <button onClick={() => quickAsk('Phân tích chi tiết thực đơn')}><Icon name="chart" size={15} /> Phân tích chi tiết</button>
+            </div>
+          </div>
+          <form className="chat-input" onSubmit={sendMessage}>
+            <button type="button" aria-label="Thêm tệp"><Icon name="plus" size={19} /></button>
+            <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Hỏi Nutri về dinh dưỡng..." aria-label="Tin nhắn cho trợ lý" />
+            <button className="send-button" aria-label="Gửi tin nhắn"><Icon name="send" size={17} /></button>
+          </form>
+          <p className="privacy-note"><span>⌾</span> Dữ liệu sức khỏe được xử lý trên thiết bị của bạn</p>
+        </aside>
+
+        <div className="planner-panel">
+          <div className="planner-head">
+            <div><p className="eyebrow">THỰC ĐƠN TUẦN NÀY</p><h2>16 – 22 tháng 6</h2></div>
+            <button className="primary-button" onClick={() => notify('Đã mở thư viện 120+ món ăn')}><Icon name="plus" size={17} /> Thêm món ăn</button>
+          </div>
+          <div className="day-tabs">
+            {days.map((day, index) => (
+              <button key={day.date} className={activeDay === index ? 'day active' : 'day'} onClick={() => setActiveDay(index)}>
+                <span>{day.label}</span><strong>{day.date}</strong>{index === 0 && <i />}
+              </button>
+            ))}
+          </div>
+          <div className="selected-summary">
+            <span><Icon name="calendar" size={16} /> {activeDay === 0 ? 'Hôm nay' : `${days[activeDay].label}, ${days[activeDay].date}/06`}</span>
+            <span>3 bữa · {totals.kcal.toLocaleString('vi-VN')} kcal</span>
+          </div>
+          <div className="meal-list">
+            {baseMeals.map((meal, index) => (
+              <article className={`meal-card ${meal.status}`} key={meal.type} draggable>
+                <div className="drag-handle"><span /><span /><span /></div>
+                <div className="meal-time"><strong>{meal.type}</strong><span><Icon name="clock" size={14} /> {meal.time}</span></div>
+                <img src={meal.image} alt={meal.name} />
+                <div className="meal-copy">
+                  <div className="meal-title"><h3>{meal.name}</h3>{meal.status === 'safe' ? <span className="safe-badge"><Icon name="check" size={12} /> An toàn</span> : <span className="warn-badge" title="Hàm lượng natri cao hơn khuyến nghị"><Icon name="warn" size={12} /> Lưu ý natri</span>}</div>
+                  <p>{meal.detail}</p>
+                  <div className="nutrition-row"><strong>{meal.kcal} kcal</strong><span>Đạm {meal.protein}g</span><span>Carb {meal.carb}g</span><span>Béo {meal.fat}g</span></div>
+                </div>
+                <button className="icon-button meal-menu" aria-label={`Tùy chọn ${meal.name}`}><Icon name="dots" /></button>
+                {index < 2 && <button className="between-add" onClick={() => notify('Chọn món ăn nhẹ cho khung giờ này')} aria-label="Thêm bữa phụ"><Icon name="plus" size={14} /></button>}
+              </article>
+            ))}
+          </div>
+          <div className="medical-note"><Icon name="check" size={17} /><span><strong>Đối soát y khoa hoàn tất</strong>Không phát hiện món ăn xung đột với hồ sơ dị ứng và bệnh lý của bạn.</span><button onClick={() => notify('Hồ sơ y khoa chỉ được lưu trên thiết bị')}>Xem chi tiết</button></div>
+        </div>
+      </section>
+
+      {showGoal && (
+        <div className="modal-backdrop" onMouseDown={() => setShowGoal(false)}>
+          <section className="goal-modal" onMouseDown={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setShowGoal(false)} aria-label="Đóng"><Icon name="close" /></button>
+            <div className="modal-icon"><Icon name="chart" size={23} /></div>
+            <p className="eyebrow">LỘ TRÌNH THÔNG MINH</p>
+            <h2>Điều chỉnh mục tiêu</h2>
+            <p>NutriMate sẽ tính mức năng lượng an toàn dựa trên sinh trắc và thời gian của bạn.</p>
+            <div className="goal-options">
+              {['Giảm cân', 'Giữ cân', 'Tăng cân'].map((item) => <button className={goal === item ? 'active' : ''} onClick={() => setGoal(item)} key={item}>{item}</button>)}
+            </div>
+            <label>Mục tiêu thay đổi <strong>3 kg</strong><input type="range" min="1" max="10" defaultValue="3" /></label>
+            <label>Thời gian dự kiến <strong>8 tuần</strong><input type="range" min="2" max="24" defaultValue="8" /></label>
+            <div className="safe-target"><Icon name="check" size={18} /><span><strong>Lộ trình an toàn</strong><small>Mục tiêu đề xuất: 1.850 kcal/ngày</small></span></div>
+            <button className="primary-button full" onClick={() => { setShowGoal(false); notify(`Đã cập nhật mục tiêu: ${goal}`) }}>Lưu mục tiêu</button>
+          </section>
+        </div>
+      )}
+      {toast && <div className="toast"><Icon name="check" size={17} /> {toast}</div>}
+    </main>
+  )
+}
+
+export default App
