@@ -203,11 +203,18 @@ function App() {
             </div>
           </section>
 
-          <section className="menu-overview">
-            <article><span className="overview-icon orange"><Icon name="flame" size={19} /></span><div><small>TRUNG BÌNH MỖI NGÀY</small><strong>1.760 <em>kcal</em></strong></div><b>95% mục tiêu</b></article>
-            <article><span className="overview-icon purple"><Icon name="chart" size={19} /></span><div><small>CÂN BẰNG DINH DƯỠNG</small><strong>92<em>/100</em></strong></div><b>Rất tốt</b></article>
-            <article><span className="overview-icon green"><Icon name="check" size={19} /></span><div><small>AN TOÀN Y KHOA</small><strong>20<em>/21 bữa</em></strong></div><b>1 lưu ý</b></article>
-            <article><span className="overview-icon blue"><Icon name="bowl" size={19} /></span><div><small>MÓN ĐÃ LÊN LỊCH</small><strong>21 <em>món</em></strong></div><b>Đủ 7 ngày</b></article>
+          <section className="menu-targets">
+            <article className="goal-card">
+              <div className="goal-main">
+                <div className="goal-icon"><Icon name="flame" size={22} /></div>
+                <div><span>MỤC TIÊU HÔM NAY</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ 1.850 kcal</small></strong></div>
+              </div>
+              <div className="calorie-track"><span style={{ width: `${Math.min(totals.kcal / 18.5, 100)}%` }} /></div>
+              <div className="goal-foot"><span>Còn lại <strong>{1850 - totals.kcal} kcal</strong></span><button onClick={() => setShowGoal(true)}>Điều chỉnh mục tiêu <Icon name="chevron" size={14} /></button></div>
+            </article>
+            <article className="macro-card protein"><div className="macro-top"><span>Protein</span><strong>{totals.protein}g <small>/ 120g</small></strong></div><div className="mini-track"><span style={{ width: '90%' }} /></div><p><span>90% mục tiêu</span><b>+12g</b></p></article>
+            <article className="macro-card carbs"><div className="macro-top"><span>Tinh bột</span><strong>{totals.carb}g <small>/ 210g</small></strong></div><div className="mini-track"><span style={{ width: '89%' }} /></div><p><span>89% mục tiêu</span><b>Cân đối</b></p></article>
+            <article className="macro-card fat"><div className="macro-top"><span>Chất béo</span><strong>{totals.fat}g <small>/ 62g</small></strong></div><div className="mini-track"><span style={{ width: '85%' }} /></div><p><span>85% mục tiêu</span><b>Tốt</b></p></article>
           </section>
 
           <section className="menu-layout">
@@ -572,20 +579,6 @@ function App() {
           }}><Icon name="share" size={17} /> Chia sẻ</button>
           <button className="secondary-button" onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
         </div>
-      </section>
-
-      <section className="summary-grid">
-        <article className="goal-card">
-          <div className="goal-main">
-            <div className="goal-icon"><Icon name="flame" size={22} /></div>
-            <div><span>MỤC TIÊU HÔM NAY</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ 1.850 kcal</small></strong></div>
-          </div>
-          <div className="calorie-track"><span style={{ width: `${Math.min(totals.kcal / 18.5, 100)}%` }} /></div>
-          <div className="goal-foot"><span>Còn lại <strong>{1850 - totals.kcal} kcal</strong></span><button onClick={() => setShowGoal(true)}>Điều chỉnh mục tiêu <Icon name="chevron" size={14} /></button></div>
-        </article>
-        <article className="macro-card protein"><div className="macro-top"><span>Protein</span><strong>{totals.protein}g <small>/ 120g</small></strong></div><div className="mini-track"><span style={{ width: '90%' }} /></div><p><span>90% mục tiêu</span><b>+12g</b></p></article>
-        <article className="macro-card carbs"><div className="macro-top"><span>Tinh bột</span><strong>{totals.carb}g <small>/ 210g</small></strong></div><div className="mini-track"><span style={{ width: '89%' }} /></div><p><span>89% mục tiêu</span><b>Cân đối</b></p></article>
-        <article className="macro-card fat"><div className="macro-top"><span>Chất béo</span><strong>{totals.fat}g <small>/ 62g</small></strong></div><div className="mini-track"><span style={{ width: '85%' }} /></div><p><span>85% mục tiêu</span><b>Tốt</b></p></article>
       </section>
 
       <section className="workspace">
