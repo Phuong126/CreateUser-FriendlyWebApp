@@ -211,23 +211,39 @@ function App() {
           </section>
 
           <section className="menu-layout">
-            <aside className="menu-sidebar">
-              <div className="sidebar-title"><span>Tuần này</span><button aria-label="Tùy chọn tuần"><Icon name="dots" size={18} /></button></div>
-              <div className="week-picker"><button><Icon name="chevron" size={16} /></button><strong>16 – 22/06</strong><button className="next-week"><Icon name="chevron" size={16} /></button></div>
-              <div className="mini-calendar">
-                {days.map((day, index) => <button key={day.date} className={activeDay === index ? 'active' : ''} onClick={() => setActiveDay(index)}><span>{day.label}</span><strong>{day.date}</strong><i className={index === 4 ? 'warning' : ''} /></button>)}
+            <aside className="meal-assistant">
+              <div className="meal-assistant-head">
+                <div className="bot-avatar"><Icon name="spark" size={19} /></div>
+                <div><strong>Trợ lý Nutri</strong><span><i /> Đang hoạt động</span></div>
+                <button className="icon-button" aria-label="Tùy chọn trợ lý"><Icon name="dots" size={18} /></button>
               </div>
-              <div className="sidebar-divider" />
-              <div className="target-block">
-                <div className="target-head"><span>Mục tiêu ngày</span><strong>1.850 kcal</strong></div>
-                <div className="target-ring"><div><strong>95%</strong><span>đã lên lịch</span></div></div>
-                <div className="target-legend"><span><i className="dot-protein" />Đạm <b>108g</b></span><span><i className="dot-carb" />Carb <b>187g</b></span><span><i className="dot-fat" />Béo <b>53g</b></span></div>
+              <div className="meal-assistant-chat">
+                <div className="assistant-date"><span>Hôm nay</span></div>
+                <div className="assistant-bubble">
+                  <p>Chào An! Tôi đang theo dõi thực đơn ngày <strong>{days[activeDay].date}/06</strong> cùng bạn.</p>
+                  <div className="assistant-analysis"><Icon name="check" size={15} /><span><strong>Cân bằng khá tốt</strong><small>{totals.kcal.toLocaleString('vi-VN')} / 1.850 kcal</small></span></div>
+                  <p>Bạn còn thiếu khoảng <strong>12g protein</strong>. Tôi có thể gợi ý món phù hợp để bổ sung.</p>
+                </div>
+                <span className="assistant-time">Nutri · vừa xong</span>
+                {chat.map((item, index) => <div className="meal-user-bubble" key={`${item}-${index}`}>{item}</div>)}
+                {chat.length > 0 && <div className="assistant-bubble short"><p>Tôi đã ghi nhận. Bạn có thể kéo món từ danh sách bên phải vào lịch, hoặc để tôi đề xuất một lựa chọn an toàn.</p></div>}
+                <div className="meal-quick-prompts">
+                  <button onClick={() => quickAsk('Gợi ý món giàu protein')}><Icon name="spark" size={13} /> Món giàu protein</button>
+                  <button onClick={() => quickAsk('Kiểm tra thực đơn hôm nay')}><Icon name="check" size={13} /> Kiểm tra thực đơn</button>
+                  <button onClick={() => quickAsk('Đổi bữa tối ít natri hơn')}><Icon name="bowl" size={13} /> Đổi bữa tối</button>
+                </div>
               </div>
-              <button className="edit-target" onClick={() => setShowGoal(true)}><Icon name="settings" size={15} /> Điều chỉnh mục tiêu</button>
-              <div className="health-safe"><Icon name="check" size={16} /><span><strong>Hồ sơ đã bảo vệ</strong><small>3 điều kiện đang áp dụng</small></span><Icon name="chevron" size={14} /></div>
+              <form className="meal-assistant-input" onSubmit={sendMessage}>
+                <input value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Hỏi Nutri về thực đơn..." aria-label="Tin nhắn cho Nutri" />
+                <button aria-label="Gửi tin nhắn"><Icon name="send" size={15} /></button>
+              </form>
+              <div className="meal-assistant-privacy"><Icon name="check" size={12} /> Dữ liệu được xử lý trên thiết bị</div>
             </aside>
 
             <div className="menu-content">
+              <div className="menu-day-strip">
+                {days.map((day, index) => <button key={day.date} className={activeDay === index ? 'active' : ''} onClick={() => setActiveDay(index)}><span>{day.label}</span><strong>{day.date}</strong>{index === 0 && <i />}</button>)}
+              </div>
               <div className="menu-content-head">
                 <div><span>{activeDay === 0 ? 'HÔM NAY' : days[activeDay].label.toUpperCase()}</span><h2>{days[activeDay].date} tháng 6, 2025</h2></div>
                 <div className="daily-total"><span>Tổng năng lượng</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>kcal</small></strong></div>
