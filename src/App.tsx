@@ -614,7 +614,7 @@ function App() {
             <div><p className="eyebrow">THỰC ĐƠN TUẦN NÀY</p><h2>16 – 22 tháng 6</h2></div>
             <div className="planner-actions">
               <button className="magic-button" onClick={() => notify('Nutri đang tạo thực đơn phù hợp hồ sơ của bạn')}><Icon name="wand" size={16} /> Tạo tự động</button>
-              <button className="primary-button" onClick={() => setShowLibrary(true)}><Icon name="plus" size={17} /> Thêm món ăn</button>
+              <button className="primary-button" onClick={() => setActiveNav('Thực đơn')}><Icon name="calendar" size={17} /> Lập thực đơn</button>
             </div>
           </div>
           <div className="day-tabs">
