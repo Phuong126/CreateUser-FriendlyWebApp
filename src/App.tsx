@@ -85,6 +85,12 @@ function App() {
   const [catalogCategory, setCatalogCategory] = useState('Tất cả')
   const [catalogSort, setCatalogSort] = useState('Phù hợp nhất')
   const [favoriteFoods, setFavoriteFoods] = useState<string[]>(['Cá hồi áp chảo'])
+  const [settingsTab, setSettingsTab] = useState('Chung')
+  const [appSettings, setAppSettings] = useState({
+    language: 'Tiếng Việt', energyUnit: 'kcal', weightUnit: 'kg', weekStart: 'Thứ Hai',
+    mealReminder: true, waterReminder: true, progressReminder: true, medicalAlerts: true,
+    compact: false, reduceMotion: false,
+  })
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
@@ -155,6 +161,22 @@ function App() {
     setter(values.includes(item) ? values.filter((value) => value !== item) : [...values, item])
   }
 
+  const saveSettings = () => {
+    localStorage.setItem('nutrimate-settings', JSON.stringify(appSettings))
+    notify('Đã lưu cài đặt trên thiết bị')
+  }
+
+  const exportLocalData = () => {
+    const data = JSON.stringify({ profile: profileData, conditions, allergies, settings: appSettings }, null, 2)
+    const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'nutrimate-data.json'
+    link.click()
+    URL.revokeObjectURL(url)
+    notify('Đã xuất dữ liệu NutriMate')
+  }
+
   const quickAsk = (text: string) => {
     setMessage(text)
     window.setTimeout(() => setChat((items) => [...items, text]), 120)
@@ -162,7 +184,7 @@ function App() {
   }
 
   return (
-    <main className="app-shell">
+    <main className={`app-shell ${appSettings.compact ? 'compact-ui' : ''} ${appSettings.reduceMotion ? 'reduce-motion' : ''}`}>
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark"><Icon name="leaf" size={22} /></span>
@@ -178,7 +200,7 @@ function App() {
           ))}
         </nav>
         <div className="top-actions">
-          <button className="icon-button" aria-label="Cài đặt"><Icon name="settings" size={19} /></button>
+          <button className={activeNav === 'Cài đặt' ? 'icon-button active' : 'icon-button'} onClick={() => setActiveNav('Cài đặt')} aria-label="Cài đặt"><Icon name="settings" size={19} /></button>
           <div className="avatar">NA<span className="online-dot" /></div>
           <div className="profile-copy"><strong>Ngọc Anh</strong><span>Gói cá nhân</span></div>
           <Icon name="chevron" size={16} />
@@ -562,6 +584,65 @@ function App() {
           {profileTab === 'Thông tin cá nhân' && <section className="personal-panel profile-section"><header><div><span className="section-icon"><Icon name="user" size={18} /></span><div><h2>Thông tin cơ bản</h2><p>Dùng để cá nhân hóa trải nghiệm NutriMate.</p></div></div></header><div className="profile-fields two"><label>Họ và tên<input disabled={!profileEditing} value={profileData.name} onChange={(e) => setProfileData({ ...profileData, name: e.target.value })} /></label><label>Ngày sinh<input type="date" disabled={!profileEditing} value={profileData.birth} onChange={(e) => setProfileData({ ...profileData, birth: e.target.value })} /></label><label>Giới tính<select disabled={!profileEditing} value={profileData.gender} onChange={(e) => setProfileData({ ...profileData, gender: e.target.value })}><option>Nữ</option><option>Nam</option><option>Khác</option></select></label><label>Số điện thoại<input disabled={!profileEditing} value={profileData.phone} onChange={(e) => setProfileData({ ...profileData, phone: e.target.value })} /></label></div></section>}
 
           {profileTab === 'Bảo mật dữ liệu' && <section className="privacy-panel"><div className="privacy-illustration"><Icon name="user" size={30} /><span><Icon name="check" size={16} /></span></div><p className="eyebrow">QUYỀN RIÊNG TƯ THEO THIẾT KẾ</p><h2>Thông tin sức khỏe luôn ở bên bạn</h2><p>NutriMate xử lý hồ sơ bệnh lý, dị ứng và quy tắc đối soát ngay trên trình duyệt. Dữ liệu không được tải lên máy chủ.</p><div><span><Icon name="check" size={15} /> Lưu trữ cục bộ</span><span><Icon name="check" size={15} /> Không chia sẻ bên thứ ba</span><span><Icon name="check" size={15} /> Bạn có toàn quyền xóa</span></div><button className="secondary-button" onClick={() => { localStorage.removeItem('nutrimate-profile'); notify('Đã xóa dữ liệu hồ sơ cục bộ') }}>Xóa dữ liệu trên thiết bị</button></section>}
+        </div>
+      )}
+
+      {activeNav === 'Cài đặt' && (
+        <div className="settings-page">
+          <section className="settings-page-head">
+            <div><p className="eyebrow">TÙY CHỈNH NUTRIMATE</p><h1>Cài đặt</h1><p>Điều chỉnh trải nghiệm, thông báo và quyền riêng tư theo nhu cầu của bạn.</p></div>
+            <button className="primary-button" onClick={saveSettings}><Icon name="check" size={16} /> Lưu cài đặt</button>
+          </section>
+
+          <section className="settings-layout">
+            <aside className="settings-nav">
+              <div className="settings-user"><div className="avatar">NA</div><span><strong>Ngọc Anh</strong><small>Gói cá nhân</small></span></div>
+              <nav>
+                {[['settings', 'Chung', 'Ngôn ngữ và đơn vị'], ['clock', 'Thông báo', 'Nhắc nhở hằng ngày'], ['user', 'Quyền riêng tư', 'Dữ liệu trên thiết bị'], ['spark', 'Giao diện', 'Hiển thị và chuyển động']].map(([icon, label, detail]) => <button className={settingsTab === label ? 'active' : ''} onClick={() => setSettingsTab(label)} key={label}><span><Icon name={icon} size={17} /></span><div><strong>{label}</strong><small>{detail}</small></div><Icon name="chevron" size={13} /></button>)}
+              </nav>
+              <div className="settings-version"><Icon name="leaf" size={15} /><span>NutriMate <b>v1.0</b></span></div>
+            </aside>
+
+            <div className="settings-content">
+              {settingsTab === 'Chung' && <>
+                <article className="settings-card">
+                  <header><span><Icon name="settings" size={18} /></span><div><h2>Cài đặt chung</h2><p>Ngôn ngữ, đơn vị và cách hiển thị dữ liệu.</p></div></header>
+                  <div className="setting-fields">
+                    <label>Ngôn ngữ<select value={appSettings.language} onChange={(e) => setAppSettings({ ...appSettings, language: e.target.value })}><option>Tiếng Việt</option><option>English</option></select><small>Ngôn ngữ hiển thị trong toàn bộ ứng dụng.</small></label>
+                    <label>Đơn vị năng lượng<select value={appSettings.energyUnit} onChange={(e) => setAppSettings({ ...appSettings, energyUnit: e.target.value })}><option>kcal</option><option>kJ</option></select><small>Áp dụng cho thực đơn và báo cáo.</small></label>
+                    <label>Đơn vị cân nặng<select value={appSettings.weightUnit} onChange={(e) => setAppSettings({ ...appSettings, weightUnit: e.target.value })}><option>kg</option><option>lb</option></select><small>Dùng trong hồ sơ và trang tiến độ.</small></label>
+                    <label>Ngày bắt đầu tuần<select value={appSettings.weekStart} onChange={(e) => setAppSettings({ ...appSettings, weekStart: e.target.value })}><option>Thứ Hai</option><option>Chủ Nhật</option></select><small>Thay đổi thứ tự lịch thực đơn tuần.</small></label>
+                  </div>
+                </article>
+                <article className="settings-card setting-target-card"><header><span><Icon name="flame" size={18} /></span><div><h2>Mục tiêu mặc định</h2><p>Giá trị đang được dùng để lập thực đơn.</p></div></header><div className="default-target"><div><span>Năng lượng hằng ngày</span><strong>1.850 <small>{appSettings.energyUnit}</small></strong></div><div><span>Mục tiêu hiện tại</span><strong>Giảm cân</strong></div><button onClick={() => { setActiveNav('Hồ sơ'); setProfileTab('Sức khỏe') }}>Chỉnh sửa trong hồ sơ <Icon name="chevron" size={13} /></button></div></article>
+              </>}
+
+              {settingsTab === 'Thông báo' && <article className="settings-card">
+                <header><span><Icon name="clock" size={18} /></span><div><h2>Thông báo & nhắc nhở</h2><p>Chọn những cập nhật bạn muốn nhận.</p></div></header>
+                <div className="toggle-list">
+                  {[
+                    ['mealReminder', 'Nhắc giờ ăn', 'Nhận lời nhắc trước các bữa ăn đã lên lịch.', '07:15 · 11:45 · 18:15'],
+                    ['waterReminder', 'Nhắc uống nước', 'Nhắc uống nước đều đặn trong ngày.', 'Mỗi 2 giờ'],
+                    ['progressReminder', 'Tổng kết tiến độ', 'Nhận bản tóm tắt dinh dưỡng vào cuối tuần.', 'Chủ Nhật · 20:00'],
+                    ['medicalAlerts', 'Cảnh báo y khoa', 'Luôn thông báo khi món ăn xung đột với hồ sơ.', 'Ưu tiên cao'],
+                  ].map(([key, title, detail, schedule]) => <div className="toggle-row" key={key}><span className="toggle-icon"><Icon name={key === 'medicalAlerts' ? 'warn' : key === 'waterReminder' ? 'bowl' : 'clock'} size={17} /></span><div><strong>{title}</strong><p>{detail}</p><small>{schedule}</small></div><button className={appSettings[key as keyof typeof appSettings] ? 'switch on' : 'switch'} onClick={() => setAppSettings({ ...appSettings, [key]: !appSettings[key as keyof typeof appSettings] })} aria-label={`Bật tắt ${title}`}><i /></button></div>)}
+                </div>
+              </article>}
+
+              {settingsTab === 'Quyền riêng tư' && <>
+                <article className="settings-card privacy-settings-card"><header><span><Icon name="user" size={18} /></span><div><h2>Quyền riêng tư & dữ liệu</h2><p>Kiểm soát dữ liệu được lưu trên thiết bị này.</p></div></header><div className="local-data-status"><span><Icon name="check" size={21} /></span><div><strong>Dữ liệu đang được bảo vệ</strong><p>Hồ sơ y khoa, dị ứng và thực đơn chỉ được xử lý cục bộ.</p></div><b>Riêng tư</b></div><div className="data-actions"><button onClick={exportLocalData}><span><Icon name="download" size={17} /></span><div><strong>Xuất dữ liệu</strong><small>Tải bản sao JSON về thiết bị</small></div><Icon name="chevron" size={14} /></button><button onClick={() => { localStorage.clear(); notify('Đã xóa toàn bộ dữ liệu cục bộ') }}><span className="danger"><Icon name="close" size={17} /></span><div><strong>Xóa dữ liệu cục bộ</strong><small>Không thể hoàn tác thao tác này</small></div><Icon name="chevron" size={14} /></button></div></article>
+              </>}
+
+              {settingsTab === 'Giao diện' && <article className="settings-card">
+                <header><span><Icon name="spark" size={18} /></span><div><h2>Giao diện & khả năng tiếp cận</h2><p>Điều chỉnh mật độ hiển thị và hiệu ứng.</p></div></header>
+                <div className="display-options">
+                  <button className={!appSettings.compact ? 'selected' : ''} onClick={() => setAppSettings({ ...appSettings, compact: false })}><span className="display-preview comfortable"><i /><i /><i /></span><div><strong>Thoải mái</strong><small>Khoảng cách rộng, dễ đọc</small></div><Icon name="check" size={15} /></button>
+                  <button className={appSettings.compact ? 'selected' : ''} onClick={() => setAppSettings({ ...appSettings, compact: true })}><span className="display-preview compact"><i /><i /><i /><i /></span><div><strong>Thu gọn</strong><small>Hiển thị nhiều nội dung hơn</small></div><Icon name="check" size={15} /></button>
+                </div>
+                <div className="toggle-row standalone"><span className="toggle-icon"><Icon name="spark" size={17} /></span><div><strong>Giảm hiệu ứng chuyển động</strong><p>Hạn chế animation và chuyển động trong giao diện.</p></div><button className={appSettings.reduceMotion ? 'switch on' : 'switch'} onClick={() => setAppSettings({ ...appSettings, reduceMotion: !appSettings.reduceMotion })}><i /></button></div>
+              </article>}
+            </div>
+          </section>
         </div>
       )}
 
