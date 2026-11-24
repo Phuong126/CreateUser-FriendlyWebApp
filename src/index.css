@@ -23,7 +23,7 @@
 .brand > span:last-child span { color: #39946a; }
 .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: white; background: #328963; box-shadow: 0 5px 14px rgba(50,137,99,.22); }
 .main-nav { display: flex; align-self: stretch; gap: 5px; }
-.nav-link { padding: 0 14px; border: 0; color: #66726b; background: transparent; display: flex; align-items: center; gap: 8px; font-weight: 600; position: relative; }
+.nav-link { padding: 0 14px; border: 0; color: #66726b; background: transparent; display: flex; align-items: center; gap: 8px; font-weight: 700; position: relative; }
 .nav-link:hover { color: #256e50; }
 .nav-link.active { color: #287c59; }
 .nav-link.active::after { content: ''; height: 2px; background: #328963; border-radius: 2px 2px 0 0; position: absolute; left: 12px; right: 12px; bottom: 0; }
