@@ -66,6 +66,7 @@ function App() {
   const [addedMeals, setAddedMeals] = useState<string[]>([])
   const [goal, setGoal] = useState('Giảm cân')
   const [mealView, setMealView] = useState<'day' | 'week'>('day')
+  const [weekOffset, setWeekOffset] = useState(0)
   const [dragQuery, setDragQuery] = useState('')
   const [dragFilter, setDragFilter] = useState('Tất cả')
   const [draggedMeal, setDraggedMeal] = useState('')
@@ -91,6 +92,17 @@ function App() {
     mealReminder: true, waterReminder: true, progressReminder: true, medicalAlerts: true,
     compact: false, reduceMotion: false,
   })
+
+  const days = useMemo(() => Array.from({ length: 7 }, (_, index) => {
+    const value = new Date(2025, 5, 16 + weekOffset * 7 + index)
+    return {
+      label: index === 6 ? 'CN' : `Th ${index + 2}`,
+      date: value.getDate(),
+      month: value.getMonth() + 1,
+      year: value.getFullYear(),
+      key: value.toISOString().slice(0, 10),
+    }
+  }), [weekOffset])
 
   const totals = useMemo(() => baseMeals.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
@@ -218,7 +230,6 @@ function App() {
             <div className="menu-head-actions">
               <div className="view-switch">
                 <button className={mealView === 'day' ? 'active' : ''} onClick={() => setMealView('day')}>Theo ngày</button>
-                <button className={mealView === 'week' ? 'active' : ''} onClick={() => setMealView('week')}>Cả tuần</button>
               </div>
               <button className="magic-button" onClick={() => notify('Nutri đang cân đối thực đơn 7 ngày')}><Icon name="wand" size={16} /> Tạo tự động</button>
               <button className="primary-button" onClick={() => setShowLibrary(true)}><Icon name="plus" size={17} /> Thêm món</button>
@@ -271,10 +282,15 @@ function App() {
 
             <div className="menu-content">
               <div className="menu-day-strip">
-                {days.map((day, index) => <button key={day.date} className={activeDay === index ? 'active' : ''} onClick={() => setActiveDay(index)}><span>{day.label}</span><strong>{day.date}</strong>{index === 0 && <i />}</button>)}
+                {days.map((day, index) => <button key={day.key} className={activeDay === index ? 'active' : ''} onClick={() => setActiveDay(index)}><span>{day.label}</span><strong>{day.date}</strong>{weekOffset === 0 && index === 0 && <i />}</button>)}
+              </div>
+              <div className="week-picker">
+                <button onClick={() => setWeekOffset((current) => current - 1)} aria-label="Tuần trước"><Icon name="chevron" size={15} /></button>
+                <strong>{days[0].date}/{days[0].month} – {days[6].date}/{days[6].month}/{days[6].year}</strong>
+                <button onClick={() => setWeekOffset((current) => current + 1)} aria-label="Tuần sau"><Icon name="chevron" size={15} /></button>
               </div>
               <div className="menu-content-head">
-                <div><span>{activeDay === 0 ? 'HÔM NAY' : days[activeDay].label.toUpperCase()}</span><h2>{days[activeDay].date} tháng 6, 2025</h2></div>
+                <div><span>{weekOffset === 0 && activeDay === 0 ? 'HÔM NAY' : days[activeDay].label.toUpperCase()}</span><h2>{days[activeDay].date} tháng {days[activeDay].month}, {days[activeDay].year}</h2></div>
                 <div className="daily-total"><span>Tổng năng lượng</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>kcal</small></strong></div>
               </div>
 
