@@ -230,8 +230,8 @@ function App() {
             <div className="menu-head-actions">
               <div className="view-switch">
               </div>
-              <button className="magic-button" style={{ fontSize: 21 }} onClick={() => notify('Nutri đang cân đối thực đơn 7 ngày')}><Icon name="wand" size={16} /> Tạo tự động</button>
-              <button className="primary-button" style={{ fontSize: 21 }} onClick={() => setShowLibrary(true)}><Icon name="plus" size={17} /> Thêm món</button>
+              <button className="magic-button" style={{ fontSize: 14 }} onClick={() => notify('Nutri đang cân đối thực đơn 7 ngày')}><Icon name="wand" size={16} /> Tạo tự động</button>
+              <button className="primary-button" style={{ fontSize: 14 }} onClick={() => setShowLibrary(true)}><Icon name="plus" size={17} /> Thêm món</button>
             </div>
           </section>
 
