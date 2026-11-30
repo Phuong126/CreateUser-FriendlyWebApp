@@ -683,14 +683,14 @@ function App() {
             <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Hỏi Nutri về dinh dưỡng..." aria-label="Tin nhắn cho trợ lý" />
             <button className="send-button" aria-label="Gửi tin nhắn"><Icon name="send" size={17} /></button>
           </form>
-          <p className="privacy-note" style={{ fontSize: 13 }}><span>⌾</span> Dữ liệu sức khỏe được xử lý trên thiết bị của bạn</p>
+          <p className="privacy-note"><span>⌾</span> Dữ liệu sức khỏe được xử lý trên thiết bị của bạn</p>
         </aside>
 
         <div className="planner-panel">
           <div className="planner-head">
             <div><p className="eyebrow">THỰC ĐƠN TUẦN NÀY</p><h2 style={{ fontSize: 28 }}>16 – 22 tháng 6</h2></div>
             <div className="planner-actions">
-              <button className="magic-button" onClick={() => notify('Nutri đang tạo thực đơn phù hợp hồ sơ của bạn')}><Icon name="wand" size={16} /> Tạo tự động</button>
+              <button className="magic-button" style={{ fontSize: 16 }} onClick={() => notify('Nutri đang tạo thực đơn phù hợp hồ sơ của bạn')}><Icon name="wand" size={16} /> Tạo tự động</button>
               <button className="primary-button" style={{ fontSize: 16 }} onClick={() => setActiveNav('Thực đơn')}><Icon name="calendar" size={17} /> Lập thực đơn</button>
             </div>
           </div>

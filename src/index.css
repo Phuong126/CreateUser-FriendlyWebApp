@@ -35,7 +35,7 @@
 .brand > span:last-child span { color: #39946a; }
 .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: white; background: #328963; box-shadow: 0 5px 14px rgba(50,137,99,.22); }
 .main-nav { display: flex; align-self: stretch; gap: 5px; }
-.nav-link { padding: 0 14px; border: 0; color: #66726b; background: transparent; display: flex; align-items: center; gap: 8px; font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; position: relative; }
+.nav-link { padding: 0 14px; border: 0; color: #66726b; background: transparent; display: flex; align-items: center; gap: 8px; font-family: 'Be Vietnam Pro', sans-serif; font-weight: 600; position: relative; }
 .nav-link:hover { color: #256e50; }
 .nav-link.active { color: #287c59; }
 .nav-link.active::after { content: ''; height: 2px; background: #328963; border-radius: 2px 2px 0 0; position: absolute; left: 12px; right: 12px; bottom: 0; }
@@ -90,7 +90,7 @@ h1, h2, h3 { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; }
 .assistant-head { height: 68px; display: flex; align-items: center; gap: 10px; padding: 0 17px; border-bottom: 1px solid #edf0ee; }
 .bot-avatar { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: white; background: linear-gradient(145deg,#5aa781,#2c7e59); }
 .assistant-head > div:nth-child(2) { display: flex; flex-direction: column; flex: 1; }
-.assistant-head strong { font: 700 21px 'Be Vietnam Pro', sans-serif; }
+.assistant-head strong { font: 700 20px 'Be Vietnam Pro', sans-serif; }
 .assistant-head span { color: #8a948e; font-size: 15px; margin-top: 3px; }
 .assistant-head span i { width: 6px; height: 6px; background: #51ae78; display: inline-block; border-radius: 50%; margin-right: 4px; }
 .chat-body { padding: 20px 17px; min-height: 354px; max-height: 460px; overflow-y: auto; background: linear-gradient(#fbfcfb,#fff); }
@@ -103,14 +103,14 @@ h1, h2, h3 { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; }
 .message-time { display: block; margin: 7px 2px 15px; font-size: 13.5px; color: #a0a8a3; }
 .user-message { max-width: 84%; margin: 8px 0 8px auto; padding: 10px 12px; border-radius: 13px 4px 13px 13px; background: #328963; color: white; font-size: 16.5px; line-height: 1.4; }
 .quick-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.quick-actions button { border: 1px solid #d7e3db; background: white; color: #3c7e5d; border-radius: 20px; padding: 7px 10px; display: flex; gap: 5px; align-items: center; font-size: 15px; font-weight: 600; }
+.quick-actions button { border: 1px solid #d7e3db; background: white; color: #3c7e5d; border-radius: 20px; padding: 7px 10px; display: flex; gap: 5px; align-items: center; font-size: 14px; font-weight: 600; }
 .quick-actions button:hover { background: #edf6f0; }
 .chat-input { margin: 0 14px 7px; height: 46px; border: 1px solid #dbe2dd; border-radius: 12px; display: flex; align-items: center; padding: 0 7px; }
 .chat-input input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 0 6px; font-size: 16.5px; color: #354139; }
 .chat-input input::placeholder { color: #a1aaa4; }
 .chat-input button { border: 0; background: transparent; color: #89948d; padding: 7px; }
 .chat-input .send-button { width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border-radius: 9px; background: #328963; color: white; }
-.privacy-note { margin: 0 0 11px; text-align: center; color: #9aa39e; font-size: 13.5px; }
+.privacy-note { margin: 0 0 11px; text-align: center; color: #9aa39e; font-size: 12px; }
 .privacy-note span { color: #4a9e72; }
 
 .menu-page { max-width: 1440px; margin: 0 auto; padding: 30px 3.2vw 0; }
@@ -261,9 +261,9 @@ h1, h2, h3 { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; }
 .meal-card.warn { border-left: 3px solid #e7a044; }
 .drag-handle { display: flex; flex-direction: column; gap: 2px; align-items: center; cursor: grab; }
 .drag-handle span { width: 3px; height: 3px; border-radius: 50%; background: #b8c0bb; }
-.meal-time { align-self: stretch; padding: 19px 0 0 4px; display: flex; flex-direction: column; gap: 7px; }
-.meal-time strong { font-size: 16.5px; }
-.meal-time span { display: flex; align-items: center; gap: 4px; color: #929b96; font-size: 13.5px; }
+.meal-time { align-self: stretch; padding: 22px 0 0 4px; display: flex; flex-direction: column; gap: 7px; }
+.meal-time strong { font-size: 15px; font-weight: 600; }
+.meal-time span { display: flex; align-items: center; gap: 4px; color: #929b96; font-size: 13px; }
 .meal-card img { width: 66px; height: 66px; object-fit: cover; border-radius: 9px; }
 .meal-copy { padding: 0 12px; min-width: 0; }
 .meal-title { display: flex; align-items: center; gap: 8px; }
