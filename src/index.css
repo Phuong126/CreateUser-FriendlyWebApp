@@ -20,6 +20,14 @@
   src: url('/fonts/NANG_Intro_Book-Book.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'NANG Mont';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/NANG_Mont-Regular.woff2') format('woff2');
+}
+
 :root {
   font-family: 'NANG Intro', sans-serif;
   color: #17231d;
