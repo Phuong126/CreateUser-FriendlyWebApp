@@ -213,8 +213,8 @@ function App() {
         </nav>
         <div className="top-actions">
           <button className={activeNav === 'Cài đặt' ? 'icon-button active' : 'icon-button'} onClick={() => setActiveNav('Cài đặt')} aria-label="Cài đặt"><Icon name="settings" size={19} /></button>
-          <div className="avatar" style={{ fontSize: 14 }}>NA<span className="online-dot" /></div>
-          <div className="profile-copy"><strong style={{ fontSize: 14 }}>Ngọc Anh</strong></div>
+          <div className="avatar">NA<span className="online-dot" /></div>
+          <div className="profile-copy"><strong>Ngọc Anh</strong></div>
           <Icon name="chevron" size={16} />
         </div>
       </header>
@@ -225,7 +225,7 @@ function App() {
             <article className="goal-card">
               <div className="goal-main">
                 <div className="goal-icon"><Icon name="flame" size={22} /></div>
-                <div><span>MỤC TIÊU HÔM NAY</span><strong style={{ fontSize: 28 }}>{totals.kcal.toLocaleString('vi-VN')} <small style={{ fontSize: 22 }}>/ 1.850 kcal</small></strong></div>
+                <div><span>MỤC TIÊU HÔM NAY</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ 1.850 kcal</small></strong></div>
               </div>
               <div className="calorie-track"><span style={{ width: `${Math.min(totals.kcal / 18.5, 100)}%` }} /></div>
               <div className="goal-foot"></div>
@@ -245,9 +245,9 @@ function App() {
               <div className="meal-assistant-chat">
                 <div className="assistant-date"><span>Hôm nay</span></div>
                 <div className="assistant-bubble">
-                  <p style={{ fontSize: 15 }}>Chào An! Tôi đang theo dõi thực đơn ngày <strong>{days[activeDay].date}/06</strong> cùng bạn.</p>
+                  <p>Chào An! Tôi đang theo dõi thực đơn ngày <strong>{days[activeDay].date}/06</strong> cùng bạn.</p>
                   <div className="assistant-analysis"><Icon name="check" size={15} /><span><strong>Cân bằng khá tốt</strong><small>{totals.kcal.toLocaleString('vi-VN')} / 1.850 kcal</small></span></div>
-                  <p style={{ fontSize: 15 }}>Bạn còn thiếu khoảng <strong>12g protein</strong>. Tôi có thể gợi ý món phù hợp để bổ sung.</p>
+                  <p>Bạn còn thiếu khoảng <strong>12g protein</strong>. Tôi có thể gợi ý món phù hợp để bổ sung.</p>
                 </div>
                 <span className="assistant-time">Nutri · vừa xong</span>
                 {chat.map((item, index) => <div className="meal-user-bubble" key={`${item}-${index}`}>{item}</div>)}
@@ -284,7 +284,7 @@ function App() {
                         onDragLeave={() => setDropTarget('')}
                         onDrop={(event) => handleMealDrop(event, `main-${index}`, meal.type)}
                       >
-                        <div className="plan-time"><strong style={{ fontSize: 15 }}>{meal.time}</strong><span style={{ fontSize: 10 }}>{meal.type}</span><i /></div>
+                        <div className="plan-time"><strong>{meal.time}</strong><span>{meal.type}</span><i /></div>
                         <img src={scheduledDrops[`${activeDay}-main-${index}`] ? libraryMeals.find((item) => item.name === scheduledDrops[`${activeDay}-main-${index}`])?.image || meal.image : meal.image} alt={scheduledDrops[`${activeDay}-main-${index}`] || meal.name} />
                         <div className="plan-copy">
                           <div><h3>{scheduledDrops[`${activeDay}-main-${index}`] || meal.name}</h3>{meal.status === 'safe' ? <span className="safe-badge"><Icon name="check" size={11} /> Phù hợp</span> : <span className="warn-badge"><Icon name="warn" size={11} /> Natri cao</span>}</div>
@@ -365,7 +365,7 @@ function App() {
         <div className="catalog-page">
           <section className="catalog-page-head">
             <div><p className="eyebrow">THƯ VIỆN DINH DƯỠNG</p><h1>Danh sách món ăn</h1><p>Khám phá các món đã được phân loại và kiểm tra theo hồ sơ sức khỏe của bạn.</p></div>
-            <div className="catalog-head-actions"><button className="secondary-button" style={{ fontSize: 15 }} onClick={() => setCatalogCategory('Tất cả')}><Icon name="heart" size={16} /> Món yêu thích</button><button className="primary-button" style={{ fontSize: 15 }} onClick={() => notify('Tính năng tạo món cá nhân đã sẵn sàng')}><Icon name="plus" size={16} /> Tạo món mới</button></div>
+            <div className="catalog-head-actions"><button className="secondary-button" onClick={() => setCatalogCategory('Tất cả')}><Icon name="heart" size={16} /> Món yêu thích</button><button className="primary-button" onClick={() => notify('Tính năng tạo món cá nhân đã sẵn sàng')}><Icon name="plus" size={16} /> Tạo món mới</button></div>
           </section>
 
           <label className="catalog-search"><Icon name="search" size={21} /><input value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="Tìm theo tên món, nguyên liệu hoặc nhóm dinh dưỡng..." /><span><Icon name="spark" size={14} /> Gợi ý thông minh</span></label>
@@ -646,15 +646,15 @@ function App() {
       <section className="page-head">
         <div>
           <p className="eyebrow">KẾ HOẠCH DINH DƯỠNG</p>
-          <h1 style={{ fontSize: 40 }}>Chào buổi sáng,&nbsp;&nbsp;An</h1>
-          <p style={{ fontSize: 18 }}>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
+          <h1>Chào buổi sáng,&nbsp;&nbsp;An</h1>
+          <p>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
         </div>
         <div className="head-actions">
-          <button className="secondary-button" style={{ fontSize: 16 }} onClick={() => {
+          <button className="secondary-button" onClick={() => {
             navigator.clipboard?.writeText(window.location.href)
             notify('Đã sao chép liên kết thực đơn')
           }}><Icon name="share" size={17} /> Chia sẻ</button>
-          <button className="secondary-button" style={{ fontSize: 16 }} onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
+          <button className="secondary-button" onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
         </div>
       </section>
 
@@ -667,9 +667,9 @@ function App() {
           </div>
           <div className="chat-body">
             <div className="bot-message">
-              <p style={{ fontSize: 15 }}>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
+              <p>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
               <div className="insight"><Icon name="check" size={16} /><span><strong>Thực đơn khá cân bằng</strong><small>Đạt 92% nhu cầu dinh dưỡng</small></span></div>
-              <p style={{ fontSize: 15 }}>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
+              <p>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
             </div>
             <span className="message-time">Nutri · 08:32</span>
             {chat.map((item, index) => <div className="user-message" key={`${item}-${index}`}>{item}</div>)}
@@ -688,10 +688,10 @@ function App() {
 
         <div className="planner-panel">
           <div className="planner-head">
-            <div><p className="eyebrow">THỰC ĐƠN TUẦN NÀY</p><h2 style={{ fontSize: 28 }}>16 – 22 tháng 6</h2></div>
+            <div><p className="eyebrow">THỰC ĐƠN TUẦN NÀY</p><h2>16 – 22 tháng 6</h2></div>
             <div className="planner-actions">
-              <button className="magic-button" style={{ fontSize: 16 }} onClick={() => notify('Nutri đang tạo thực đơn phù hợp hồ sơ của bạn')}><Icon name="wand" size={16} /> Tạo tự động</button>
-              <button className="primary-button" style={{ fontSize: 16 }} onClick={() => setActiveNav('Thực đơn')}><Icon name="calendar" size={17} /> Lập thực đơn</button>
+              <button className="magic-button" onClick={() => notify('Nutri đang tạo thực đơn phù hợp hồ sơ của bạn')}><Icon name="wand" size={16} /> Tạo tự động</button>
+              <button className="primary-button" onClick={() => setActiveNav('Thực đơn')}><Icon name="calendar" size={17} /> Lập thực đơn</button>
             </div>
           </div>
           <div className="day-tabs">

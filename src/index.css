@@ -18,10 +18,21 @@
   color: #17231d;
   background: #f5f7f3;
   font-synthesis: none;
+  --type-display: 40px;
+  --type-stat: 32px;
+  --type-h2: 28px;
+  --type-h3: 20px;
+  --type-food: 18px;
+  --type-lead: 18px;
+  --type-base: 16px;
+  --type-body: 15px;
+  --type-small: 14px;
+  --type-caption: 13px;
+  --type-badge: 12px;
 }
 
 @layer base {
-  body { min-width: 320px; min-height: 100vh; background: #f5f7f3; }
+  body { min-width: 320px; min-height: 100vh; background: #f5f7f3; font-size: 15px; font-weight: 400; }
   button, input { font: inherit; }
   button { cursor: pointer; }
 }
@@ -344,6 +355,191 @@ h1, h2, h3 { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; }
 .primary-button.full { width: 100%; }
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 70; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 11px; background: #183c2b; color: white; box-shadow: 0 12px 30px rgba(18,48,33,.25); font-size: 18px; animation: toast-in .25s ease-out; }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%,10px); } }
+
+/* NutriMate type scale */
+.page-head h1,
+.menu-page-head h1,
+.catalog-page-head h1,
+.progress-page-head h1,
+.profile-page-head h1,
+.settings-page-head h1 {
+  font-size: var(--type-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.page-head > div > p:last-child,
+.menu-page-head > div:first-child > p:last-child,
+.catalog-page-head > div:first-child > p:last-child,
+.progress-page-head > div:first-child > p:last-child,
+.profile-page-head > div:first-child > p:last-child,
+.settings-page-head > div > p:last-child {
+  font-size: var(--type-lead);
+  font-weight: 400;
+  color: #7c8780;
+}
+
+.goal-main strong,
+.macro-top strong,
+.progress-stats strong,
+.bmi-result strong,
+.daily-total strong,
+.target-ring strong,
+.macro-donut strong,
+.completion-ring strong,
+.stat-ring strong {
+  font-size: var(--type-stat);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.goal-main small,
+.macro-top small,
+.daily-total small {
+  font-size: var(--type-base);
+  font-weight: 500;
+}
+
+.planner-head h2 {
+  font-size: var(--type-h2);
+  font-weight: 700;
+}
+
+.assistant-head strong,
+.meal-assistant-head strong,
+.card-heading h2,
+.profile-section h2,
+.health-summary h2,
+.settings-card header h2,
+.filter-title h2,
+.drag-panel-head h2,
+.privacy-panel h2,
+.library-head h2,
+.goal-modal h2,
+.milestone-card h2 {
+  font-size: var(--type-h3);
+  font-weight: 700;
+}
+
+.meal-title h3,
+.plan-copy h3,
+.catalog-card-title h3,
+.food-info h3,
+.week-meal strong,
+.draggable-foods article strong {
+  font-size: var(--type-food);
+  font-weight: 600;
+}
+
+.nav-link,
+.primary-button,
+.secondary-button,
+.magic-button,
+.planner-actions button,
+.catalog-head-actions button,
+.profile-head-actions button,
+.library-foot button,
+.goal-options button,
+.settings-page-head button {
+  font-size: var(--type-base);
+  font-weight: 600;
+}
+
+input,
+textarea {
+  font-size: var(--type-base);
+  font-weight: 500;
+}
+
+select {
+  font-size: var(--type-body);
+  font-weight: 500;
+}
+
+.bot-message,
+.assistant-bubble,
+.meal-user-bubble,
+.user-message,
+.plan-copy > p,
+.meal-copy > p,
+.goal-modal > p:not(.eyebrow),
+.privacy-panel > p:not(.eyebrow),
+.settings-card header p,
+.profile-section header p {
+  font-size: var(--type-body);
+  font-weight: 400;
+}
+
+.nutrition-row,
+.plan-macros,
+.plan-time span,
+.catalog-tags,
+.food-tags,
+.filter-section button,
+.health-options button,
+.pregnancy-options button,
+.body-metrics label,
+.profile-fields label,
+.medicine-field,
+.setting-fields label,
+.quick-actions button,
+.meal-quick-prompts button,
+.catalog-card-body > button {
+  font-size: var(--type-small);
+  font-weight: 400;
+}
+
+.quick-actions button,
+.meal-quick-prompts button,
+.catalog-card-body > button {
+  font-weight: 500;
+}
+
+.eyebrow {
+  font-size: var(--type-caption) !important;
+  font-weight: 600 !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.meal-time span,
+.plan-time strong,
+.message-time,
+.assistant-time,
+.privacy-note,
+.meal-assistant-privacy,
+.results-toolbar div:first-child span,
+.filter-section button small,
+.catalog-card-title > span,
+.catalog-nutrition small,
+.setting-fields small,
+.health-summary li small,
+.chart-x,
+.chart-y {
+  font-size: var(--type-caption);
+  font-weight: 400;
+}
+
+.avatar,
+.profile-copy strong {
+  font-size: var(--type-small);
+}
+
+.safe-badge,
+.warn-badge,
+.food-safe,
+.food-caution,
+.catalog-photo > span,
+.draggable-foods article small,
+.menu-day-strip span,
+.mini-calendar button span,
+.trend-positive,
+.quality-pill,
+.updated-label,
+.private-badge {
+  font-size: var(--type-badge);
+  font-weight: 600;
+}
 
 @media (max-width: 1180px) {
   .menu-layout { grid-template-columns: 280px minmax(0,1fr); }
