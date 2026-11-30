@@ -383,7 +383,7 @@ function App() {
 
           <section className="catalog-body">
             <aside className="catalog-filters">
-              <div className="filter-title"><h2>Phân loại món</h2><button onClick={() => setCatalogCategory('Tất cả')}>Đặt lại</button></div>
+              <div className="filter-title"><h2>Phân loại</h2><button onClick={() => setCatalogCategory('Tất cả')}>Đặt lại</button></div>
               <div className="filter-section"><strong>Theo nguyên liệu</strong>{[['Thịt gà', 26], ['Cá & hải sản', 24], ['Trứng & sữa', 18], ['Rau củ', 35], ['Ngũ cốc', 22], ['Trái cây', 16]].map(([item, count]) => <button className={catalogCategory === item ? 'selected' : ''} onClick={() => setCatalogCategory(String(item))} key={item}><span>{catalogCategory === item && <Icon name="check" size={11} />}</span>{item}<small>{count}</small></button>)}</div>
               <div className="filter-section"><strong>Theo dinh dưỡng</strong>{['Giàu đạm', 'Ít calo', 'Nhiều chất xơ', 'Thuần chay'].map((item) => <button className={catalogCategory === item ? 'selected' : ''} onClick={() => setCatalogCategory(item)} key={item}><span>{catalogCategory === item && <Icon name="check" size={11} />}</span>{item}</button>)}</div>
               <div className="safe-filter"><span><Icon name="check" size={16} /></span><div><strong>An toàn với hồ sơ</strong><small>Ẩn món xung đột dị ứng</small></div><i /></div>
