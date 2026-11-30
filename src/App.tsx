@@ -521,7 +521,7 @@ function App() {
 
           <section className="profile-hero">
             <div className="large-avatar">NA<span><Icon name="settings" size={13} /></span></div>
-            <div className="profile-identity"><h2>{profileData.name}</h2><p>Nữ · 28 tuổi · Thành viên từ tháng 5/2025</p><div><span><Icon name="check" size={12} /> Hồ sơ đã xác minh</span><span>Gói cá nhân</span></div></div>
+            <div className="profile-identity"><h2>{profileData.name}</h2><p>Nữ · 28 tuổi · Thành viên từ tháng 5/2025</p><div></div></div>
             <div className="profile-score"><div className="completion-ring"><span><strong>92%</strong><small>hoàn thiện</small></span></div><p>Hoàn thành hồ sơ để nhận gợi ý chính xác hơn.</p></div>
           </section>
 
