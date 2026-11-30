@@ -239,7 +239,7 @@ function App() {
               <div className="calorie-track"><span style={{ width: `${Math.min(totals.kcal / 18.5, 100)}%` }} /></div>
               <div className="goal-foot"></div>
             </article>
-            <article className="macro-card protein"><div className="macro-top"><span>Protein</span><strong>{totals.protein}g <small>/ 120g</small></strong></div><div className="mini-track"><span style={{ width: '90%' }} /></div><p></p></article>
+            <article className="macro-card protein"><div className="macro-top"><span>Protein</span><strong>{totals.protein}g <small>/ 120g</small></strong></div><div className="mini-track"><span style={{ width: '90%' }} /></div></article>
             <article className="macro-card carbs"><div className="macro-top"><span>Tinh bột</span><strong>{totals.carb}g <small>/ 210g</small></strong></div><div className="mini-track"><span style={{ width: '89%' }} /></div><p></p></article>
             <article className="macro-card fat"><div className="macro-top"><span>Chất béo</span><strong>{totals.fat}g <small>/ 62g</small></strong></div><div className="mini-track"><span style={{ width: '85%' }} /></div></article>
           </section>
