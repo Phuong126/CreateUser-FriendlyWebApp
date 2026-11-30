@@ -1,6 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'NANG Intro Bold';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/NANG_Intro_Bold-Bold.woff2') format('woff2');
+}
+
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #17231d;
@@ -23,7 +31,7 @@
 .brand > span:last-child span { color: #39946a; }
 .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: white; background: #328963; box-shadow: 0 5px 14px rgba(50,137,99,.22); }
 .main-nav { display: flex; align-self: stretch; gap: 5px; }
-.nav-link { padding: 0 14px; border: 0; color: #66726b; background: transparent; display: flex; align-items: center; gap: 8px; font-weight: 700; position: relative; }
+.nav-link { padding: 0 14px; border: 0; color: #66726b; background: transparent; display: flex; align-items: center; gap: 8px; font-family: 'NANG Intro Bold', 'DM Sans', sans-serif; font-weight: 700; position: relative; }
 .nav-link:hover { color: #256e50; }
 .nav-link.active { color: #287c59; }
 .nav-link.active::after { content: ''; height: 2px; background: #328963; border-radius: 2px 2px 0 0; position: absolute; left: 12px; right: 12px; bottom: 0; }
