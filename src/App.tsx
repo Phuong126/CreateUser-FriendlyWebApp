@@ -266,13 +266,12 @@ function App() {
             </aside>
 
             <div className="menu-content">
-              <div className="menu-day-strip">
-                {days.map((day, index) => <button key={day.key} className={activeDay === index ? 'active' : ''} onClick={() => setActiveDay(index)}><span>{day.label}</span><strong>{day.date}</strong>{weekOffset === 0 && index === 0 && <i />}</button>)}
-              </div>
               <div className="week-picker">
                 <button onClick={() => setWeekOffset((current) => current - 1)} aria-label="Tuần trước"><Icon name="chevron" size={15} /></button>
-                <strong>{days[0].date}/{days[0].month} – {days[6].date}/{days[6].month}/{days[6].year}</strong>
                 <button onClick={() => setWeekOffset((current) => current + 1)} aria-label="Tuần sau"><Icon name="chevron" size={15} /></button>
+              </div>
+              <div className="menu-day-strip">
+                {days.map((day, index) => <button key={day.key} className={activeDay === index ? 'active' : ''} onClick={() => setActiveDay(index)}><span>{day.label}</span><strong>{day.date}</strong>{weekOffset === 0 && index === 0 && <i />}</button>)}
               </div>
               <div className="menu-content-head">
                 <div><span>{weekOffset === 0 && activeDay === 0 ? 'HÔM NAY' : days[activeDay].label.toUpperCase()}</span><h2 style={{ fontSize: 14 }}>{days[activeDay].date} tháng {days[activeDay].month}, {days[activeDay].year}</h2></div>
