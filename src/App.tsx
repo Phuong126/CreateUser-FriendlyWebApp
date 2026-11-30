@@ -299,7 +299,7 @@ function App() {
                         onDragLeave={() => setDropTarget('')}
                         onDrop={(event) => handleMealDrop(event, `main-${index}`, meal.type)}
                       >
-                        <div className="plan-time"><strong>{meal.time}</strong><span>{meal.type}</span><i /></div>
+                        <div className="plan-time"><strong style={{ fontSize: 15 }}>{meal.time}</strong><span style={{ fontSize: 10 }}>{meal.type}</span><i /></div>
                         <img src={scheduledDrops[`${activeDay}-main-${index}`] ? libraryMeals.find((item) => item.name === scheduledDrops[`${activeDay}-main-${index}`])?.image || meal.image : meal.image} alt={scheduledDrops[`${activeDay}-main-${index}`] || meal.name} />
                         <div className="plan-copy">
                           <div><h3>{scheduledDrops[`${activeDay}-main-${index}`] || meal.name}</h3>{meal.status === 'safe' ? <span className="safe-badge"><Icon name="check" size={11} /> Phù hợp</span> : <span className="warn-badge"><Icon name="warn" size={11} /> Natri cao</span>}</div>
@@ -327,7 +327,7 @@ function App() {
                       )}
                     </div>
                   ))}
-                  <button className="add-meal-row" onClick={() => setShowLibrary(true)}><span><Icon name="plus" size={17} /></span><div><strong>Thêm bữa ăn</strong><small>Chọn từ hơn 120 món phù hợp với bạn</small></div><Icon name="chevron" size={16} /></button>
+                  <button className="add-meal-row" onClick={() => setShowLibrary(true)}><span><Icon name="plus" size={17} /></span><div><strong>Thêm bữa ăn</strong></div><Icon name="chevron" size={16} /></button>
                 </div>
               ) : (
                 <div className="week-plan">
@@ -345,7 +345,7 @@ function App() {
 
             <aside className="drag-food-panel">
               <div className="drag-panel-head">
-                <div><p className="eyebrow">DANH SÁCH MÓN ĂN</p><h2>Kéo món vào lịch</h2></div>
+                <div><p className="eyebrow">DANH SÁCH MÓN ĂN</p></div>
                 <span title="Kéo món vào bữa chính hoặc bữa phụ"><Icon name="wand" size={16} /></span>
               </div>
               <label className="drag-search"><Icon name="search" size={16} /><input value={dragQuery} onChange={(event) => setDragQuery(event.target.value)} placeholder="Tìm món ăn..." /></label>
