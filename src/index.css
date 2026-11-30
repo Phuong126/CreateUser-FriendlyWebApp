@@ -12,6 +12,14 @@
   src: url('/fonts/NANG_Intro_Bold-Bold.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'NANG Intro Book';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/NANG_Intro_Book-Book.woff2') format('woff2');
+}
+
 :root {
   font-family: 'NANG Intro Bold', sans-serif;
   color: #17231d;

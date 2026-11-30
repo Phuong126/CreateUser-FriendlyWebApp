@@ -653,7 +653,7 @@ function App() {
         <div>
           <p className="eyebrow">KẾ HOẠCH DINH DƯỠNG</p>
           <h1>Chào buổi sáng,&nbsp;&nbsp;An</h1>
-          <p>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
+          <p style={{ fontFamily: "'NANG Intro Book', sans-serif" }}>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
         </div>
         <div className="head-actions">
           <button className="secondary-button" style={{ fontSize: 15 }} onClick={() => {
