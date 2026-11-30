@@ -273,13 +273,8 @@ function App() {
                 </div>
                 <button onClick={() => setWeekOffset((current) => current + 1)} aria-label="Tuần sau"><Icon name="chevron" size={15} /></button>
               </div>
-              <div className="menu-content-head">
-                <div><span>{weekOffset === 0 && activeDay === 0 ? 'HÔM NAY' : days[activeDay].label.toUpperCase()}</span><h2 style={{ fontSize: 14 }}>{days[activeDay].date} tháng {days[activeDay].month}, {days[activeDay].year}</h2></div>
-                <div className="daily-total"><span>Tổng năng lượng</span><strong style={{ fontSize: 20 }}>{totals.kcal.toLocaleString('vi-VN')} <small>kcal</small></strong></div>
-              </div>
-
               {mealView === 'day' ? (
-                <div className="day-plan">
+                <div className="day-plan" style={{ paddingTop: 0 }}>
                   {baseMeals.map((meal, index) => (
                     <div className="meal-slot-group" key={meal.type}>
                       <article
