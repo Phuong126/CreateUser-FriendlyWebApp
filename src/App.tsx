@@ -371,7 +371,7 @@ function App() {
         <div className="catalog-page">
           <section className="catalog-page-head">
             <div><p className="eyebrow">THƯ VIỆN DINH DƯỠNG</p><h1>Danh sách món ăn</h1><p>Khám phá các món đã được phân loại và kiểm tra theo hồ sơ sức khỏe của bạn.</p></div>
-            <div className="catalog-head-actions"><button className="secondary-button" onClick={() => setCatalogCategory('Tất cả')}><Icon name="heart" size={16} /> Món yêu thích</button><button className="primary-button" onClick={() => notify('Tính năng tạo món cá nhân đã sẵn sàng')}><Icon name="plus" size={16} /> Tạo món mới</button></div>
+            <div className="catalog-head-actions"><button className="secondary-button" style={{ fontSize: 15 }} onClick={() => setCatalogCategory('Tất cả')}><Icon name="heart" size={16} /> Món yêu thích</button><button className="primary-button" style={{ fontSize: 15 }} onClick={() => notify('Tính năng tạo món cá nhân đã sẵn sàng')}><Icon name="plus" size={16} /> Tạo món mới</button></div>
           </section>
 
           <label className="catalog-search"><Icon name="search" size={21} /><input value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="Tìm theo tên món, nguyên liệu hoặc nhóm dinh dưỡng..." /><span><Icon name="spark" size={14} /> Gợi ý thông minh</span></label>
@@ -656,11 +656,11 @@ function App() {
           <p>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
         </div>
         <div className="head-actions">
-          <button className="secondary-button" onClick={() => {
+          <button className="secondary-button" style={{ fontSize: 15 }} onClick={() => {
             navigator.clipboard?.writeText(window.location.href)
             notify('Đã sao chép liên kết thực đơn')
           }}><Icon name="share" size={17} /> Chia sẻ</button>
-          <button className="secondary-button" onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
+          <button className="secondary-button" style={{ fontSize: 15 }} onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
         </div>
       </section>
 
