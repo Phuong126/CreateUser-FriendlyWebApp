@@ -673,9 +673,9 @@ function App() {
           </div>
           <div className="chat-body">
             <div className="bot-message">
-              <p>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
+              <p style={{ fontFamily: "'NANG Mont', sans-serif" }}>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
               <div className="insight"><Icon name="check" size={16} /><span><strong>Thực đơn khá cân bằng</strong><small>Đạt 92% nhu cầu dinh dưỡng</small></span></div>
-              <p>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
+              <p style={{ fontFamily: "'NANG Mont', sans-serif" }}>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
             </div>
             <span className="message-time">Nutri · 08:32</span>
             {chat.map((item, index) => <div className="user-message" key={`${item}-${index}`}>{item}</div>)}
