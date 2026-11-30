@@ -213,25 +213,20 @@ function App() {
         </nav>
         <div className="top-actions">
           <button className={activeNav === 'Cài đặt' ? 'icon-button active' : 'icon-button'} onClick={() => setActiveNav('Cài đặt')} aria-label="Cài đặt"><Icon name="settings" size={19} /></button>
-          <div className="avatar">NA<span className="online-dot" /></div>
-          <div className="profile-copy"><strong>Ngọc Anh</strong><span>Gói cá nhân</span></div>
+          <div className="avatar" style={{ fontSize: 14 }}>NA<span className="online-dot" /></div>
+          <div className="profile-copy"><strong style={{ fontSize: 14 }}>Ngọc Anh</strong></div>
           <Icon name="chevron" size={16} />
         </div>
       </header>
 
       {activeNav === 'Thực đơn' && (
-        <div className="menu-page">
+        <div className="menu-page" style={{ paddingTop: 0, paddingRight: 46, paddingLeft: 46 }}>
           <section className="menu-page-head">
             <div>
-              <p className="eyebrow">KẾ HOẠCH 7 NGÀY</p>
-              <h1>Thực đơn của bạn</h1>
-              <p>Lên kế hoạch từng bữa, cân bằng dinh dưỡng và an tâm với kiểm tra y khoa tự động.</p>
             </div>
             <div className="menu-head-actions">
               <div className="view-switch">
               </div>
-              <button className="magic-button" style={{ fontSize: 21 }} onClick={() => notify('Nutri đang cân đối thực đơn 7 ngày')}><Icon name="wand" size={16} /> Tạo tự động</button>
-              <button className="primary-button" style={{ fontSize: 21 }} onClick={() => setShowLibrary(true)}><Icon name="plus" size={17} /> Thêm món</button>
             </div>
           </section>
 
@@ -242,11 +237,11 @@ function App() {
                 <div><span>MỤC TIÊU HÔM NAY</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ 1.850 kcal</small></strong></div>
               </div>
               <div className="calorie-track"><span style={{ width: `${Math.min(totals.kcal / 18.5, 100)}%` }} /></div>
-              <div className="goal-foot"><span>Còn lại <strong>{1850 - totals.kcal} kcal</strong></span><button onClick={() => setShowGoal(true)}>Điều chỉnh mục tiêu <Icon name="chevron" size={14} /></button></div>
+              <div className="goal-foot"></div>
             </article>
-            <article className="macro-card protein"><div className="macro-top"><span>Protein</span><strong>{totals.protein}g <small>/ 120g</small></strong></div><div className="mini-track"><span style={{ width: '90%' }} /></div><p><span>90% mục tiêu</span><b>+12g</b></p></article>
-            <article className="macro-card carbs"><div className="macro-top"><span>Tinh bột</span><strong>{totals.carb}g <small>/ 210g</small></strong></div><div className="mini-track"><span style={{ width: '89%' }} /></div><p><span>89% mục tiêu</span><b>Cân đối</b></p></article>
-            <article className="macro-card fat"><div className="macro-top"><span>Chất béo</span><strong>{totals.fat}g <small>/ 62g</small></strong></div><div className="mini-track"><span style={{ width: '85%' }} /></div><p><span>85% mục tiêu</span><b>Tốt</b></p></article>
+            <article className="macro-card protein"><div className="macro-top"><span>Protein</span><strong>{totals.protein}g <small>/ 120g</small></strong></div><div className="mini-track"><span style={{ width: '90%' }} /></div><p></p></article>
+            <article className="macro-card carbs"><div className="macro-top"><span>Tinh bột</span><strong>{totals.carb}g <small>/ 210g</small></strong></div><div className="mini-track"><span style={{ width: '89%' }} /></div><p></p></article>
+            <article className="macro-card fat"><div className="macro-top"><span>Chất béo</span><strong>{totals.fat}g <small>/ 62g</small></strong></div><div className="mini-track"><span style={{ width: '85%' }} /></div></article>
           </section>
 
           <section className="menu-layout">
@@ -289,8 +284,8 @@ function App() {
                 <button onClick={() => setWeekOffset((current) => current + 1)} aria-label="Tuần sau"><Icon name="chevron" size={15} /></button>
               </div>
               <div className="menu-content-head">
-                <div><span>{weekOffset === 0 && activeDay === 0 ? 'HÔM NAY' : days[activeDay].label.toUpperCase()}</span><h2>{days[activeDay].date} tháng {days[activeDay].month}, {days[activeDay].year}</h2></div>
-                <div className="daily-total"><span>Tổng năng lượng</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>kcal</small></strong></div>
+                <div><span>{weekOffset === 0 && activeDay === 0 ? 'HÔM NAY' : days[activeDay].label.toUpperCase()}</span><h2 style={{ fontSize: 14 }}>{days[activeDay].date} tháng {days[activeDay].month}, {days[activeDay].year}</h2></div>
+                <div className="daily-total"><span>Tổng năng lượng</span><strong style={{ fontSize: 20 }}>{totals.kcal.toLocaleString('vi-VN')} <small>kcal</small></strong></div>
               </div>
 
               {mealView === 'day' ? (
@@ -357,7 +352,6 @@ function App() {
               <div className="drag-filters">
                 {['Tất cả', 'Bữa sáng', 'Bữa trưa', 'Bữa phụ'].map((filter) => <button className={dragFilter === filter ? 'active' : ''} onClick={() => setDragFilter(filter)} key={filter}>{filter}</button>)}
               </div>
-              <div className="drag-guide"><span><Icon name="dots" size={16} /></span><p><strong>Giữ và kéo món</strong><small>Thả vào bữa chính để thay thế, hoặc ô bữa phụ để thêm mới.</small></p></div>
               <div className="draggable-foods">
                 {draggableMeals.map((meal) => (
                   <article
