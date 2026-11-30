@@ -349,9 +349,12 @@ function App() {
                 <span title="Kéo món vào bữa chính hoặc bữa phụ"><Icon name="wand" size={16} /></span>
               </div>
               <label className="drag-search"><Icon name="search" size={16} /><input value={dragQuery} onChange={(event) => setDragQuery(event.target.value)} placeholder="Tìm món ăn..." /></label>
-              <div className="drag-filters">
-                {['Tất cả', 'Thịt gà', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((filter) => <button className={dragFilter === filter ? 'active' : ''} onClick={() => setDragFilter(filter)} key={filter}>{filter}</button>)}
-              </div>
+              <label className="drag-category">
+                <span>Phân loại theo nguyên liệu</span>
+                <select value={dragFilter} onChange={(event) => setDragFilter(event.target.value)}>
+                  {['Tất cả', 'Thịt gà', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((filter) => <option value={filter} key={filter}>{filter}</option>)}
+                </select>
+              </label>
               <div className="draggable-foods">
                 {draggableMeals.map((meal) => (
                   <article
