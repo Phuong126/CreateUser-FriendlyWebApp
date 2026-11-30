@@ -220,16 +220,7 @@ function App() {
       </header>
 
       {activeNav === 'Thực đơn' && (
-        <div className="menu-page" style={{ paddingTop: 0, paddingRight: 46, paddingLeft: 46 }}>
-          <section className="menu-page-head">
-            <div>
-            </div>
-            <div className="menu-head-actions">
-              <div className="view-switch">
-              </div>
-            </div>
-          </section>
-
+        <div className="menu-page" style={{ paddingTop: 10, paddingRight: 46, paddingLeft: 46 }}>
           <section className="menu-targets">
             <article className="goal-card">
               <div className="goal-main">
@@ -350,7 +341,6 @@ function App() {
               </div>
               <label className="drag-search"><Icon name="search" size={16} /><input value={dragQuery} onChange={(event) => setDragQuery(event.target.value)} placeholder="Tìm món ăn..." /></label>
               <label className="drag-category">
-                <span>Phân loại theo nguyên liệu</span>
                 <select value={dragFilter} onChange={(event) => setDragFilter(event.target.value)}>
                   {['Tất cả', 'Thịt gà', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((filter) => <option value={filter} key={filter}>{filter}</option>)}
                 </select>
