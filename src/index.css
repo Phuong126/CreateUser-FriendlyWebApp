@@ -1,6 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'CC-StardewValley VN';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CC-StardewValley_VN-Regular.woff2') format('woff2');
+}
+
 @theme {
   --font-sans: 'Be Vietnam Pro', sans-serif;
 }

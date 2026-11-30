@@ -200,7 +200,7 @@ function App() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark"><Icon name="leaf" size={22} /></span>
-          <span>Nutri<span>Mate</span></span>
+          <span style={{ fontFamily: "'CC-StardewValley VN', sans-serif" }}>Nutri<span>Mate</span></span>
         </div>
         <nav className="main-nav" aria-label="Điều hướng chính">
           {[
