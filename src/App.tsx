@@ -122,7 +122,7 @@ function App() {
 
   const filteredMeals = libraryMeals.filter((meal) => {
     const matchesQuery = meal.name.toLowerCase().includes(foodQuery.toLowerCase())
-    const matchesCategory = foodCategory === 'Tất cả' || meal.tags.includes(foodCategory)
+    const matchesCategory = foodCategory === 'Tất cả' || meal.ingredients.includes(foodCategory)
     return matchesQuery && matchesCategory
   })
 
@@ -133,7 +133,7 @@ function App() {
 
   const draggableMeals = libraryMeals.filter((meal) => {
     const matchesQuery = meal.name.toLowerCase().includes(dragQuery.toLowerCase())
-    return matchesQuery && (dragFilter === 'Tất cả' || meal.tags.includes(dragFilter))
+    return matchesQuery && (dragFilter === 'Tất cả' || meal.ingredients.includes(dragFilter))
   })
 
   const catalogMeals = libraryMeals
@@ -350,7 +350,7 @@ function App() {
               </div>
               <label className="drag-search"><Icon name="search" size={16} /><input value={dragQuery} onChange={(event) => setDragQuery(event.target.value)} placeholder="Tìm món ăn..." /></label>
               <div className="drag-filters">
-                {['Tất cả', 'Bữa sáng', 'Bữa trưa', 'Bữa phụ'].map((filter) => <button className={dragFilter === filter ? 'active' : ''} onClick={() => setDragFilter(filter)} key={filter}>{filter}</button>)}
+                {['Tất cả', 'Thịt gà', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((filter) => <button className={dragFilter === filter ? 'active' : ''} onClick={() => setDragFilter(filter)} key={filter}>{filter}</button>)}
               </div>
               <div className="draggable-foods">
                 {draggableMeals.map((meal) => (
@@ -752,10 +752,10 @@ function App() {
             </header>
             <div className="library-tools">
               <label className="food-search"><Icon name="search" size={18} /><input autoFocus value={foodQuery} onChange={(e) => setFoodQuery(e.target.value)} placeholder="Tìm món ăn, nguyên liệu..." /></label>
-              <button className="filter-button"><Icon name="settings" size={16} /> Bộ lọc <span>2</span></button>
+              <button className="filter-button" onClick={() => setFoodCategory('Tất cả')}><Icon name="settings" size={16} /> Bộ lọc <span>{foodCategory === 'Tất cả' ? 0 : 1}</span></button>
             </div>
             <div className="category-pills">
-              {['Tất cả', 'Bữa sáng', 'Bữa trưa', 'Bữa tối', 'Bữa phụ'].map((category) => (
+              {['Tất cả', 'Thịt gà', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((category) => (
                 <button className={foodCategory === category ? 'active' : ''} onClick={() => setFoodCategory(category)} key={category}>{category}</button>
               ))}
             </div>
@@ -769,13 +769,13 @@ function App() {
                 return (
                   <article className="food-card" key={meal.name}>
                     <div className="food-photo">
-                      <img src={meal.image} alt={meal.name} />
+                      <img src={meal.image} alt={meal.name} loading="lazy" />
                       <button aria-label={`Yêu thích ${meal.name}`}><Icon name="heart" size={16} /></button>
                       <span className={meal.safe ? 'food-safe' : 'food-caution'}>{meal.safe ? <><Icon name="check" size={11} /> Phù hợp</> : <><Icon name="warn" size={11} /> Natri cao</>}</span>
                     </div>
                     <div className="food-info">
                       <h3>{meal.name}</h3>
-                      <div className="food-tags">{meal.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                      <div className="food-tags">{meal.ingredients.map((ingredient) => <span key={ingredient}>{ingredient}</span>)}</div>
                       <div className="food-meta"><strong>{meal.kcal} kcal</strong><span><Icon name="clock" size={13} /> {meal.time} phút</span></div>
                       <button disabled={isAdded} className={isAdded ? 'added-button' : 'add-food-button'} onClick={() => addMeal(meal.name)}>
                         <Icon name={isAdded ? 'check' : 'plus'} size={15} /> {isAdded ? 'Đã thêm' : 'Thêm vào thực đơn'}
