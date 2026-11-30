@@ -646,15 +646,15 @@ function App() {
       <section className="page-head">
         <div>
           <p className="eyebrow">KẾ HOẠCH DINH DƯỠNG</p>
-          <h1>Chào buổi sáng,&nbsp;&nbsp;An</h1>
-          <p>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
+          <h1 style={{ fontSize: 40 }}>Chào buổi sáng,&nbsp;&nbsp;An</h1>
+          <p style={{ fontSize: 18 }}>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
         </div>
         <div className="head-actions">
-          <button className="secondary-button" style={{ fontSize: 15 }} onClick={() => {
+          <button className="secondary-button" style={{ fontSize: 16 }} onClick={() => {
             navigator.clipboard?.writeText(window.location.href)
             notify('Đã sao chép liên kết thực đơn')
           }}><Icon name="share" size={17} /> Chia sẻ</button>
-          <button className="secondary-button" style={{ fontSize: 15 }} onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
+          <button className="secondary-button" style={{ fontSize: 16 }} onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
         </div>
       </section>
 
@@ -667,9 +667,9 @@ function App() {
           </div>
           <div className="chat-body">
             <div className="bot-message">
-              <p>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
+              <p style={{ fontSize: 15 }}>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
               <div className="insight"><Icon name="check" size={16} /><span><strong>Thực đơn khá cân bằng</strong><small>Đạt 92% nhu cầu dinh dưỡng</small></span></div>
-              <p>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
+              <p style={{ fontSize: 15 }}>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
             </div>
             <span className="message-time">Nutri · 08:32</span>
             {chat.map((item, index) => <div className="user-message" key={`${item}-${index}`}>{item}</div>)}
@@ -683,15 +683,15 @@ function App() {
             <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Hỏi Nutri về dinh dưỡng..." aria-label="Tin nhắn cho trợ lý" />
             <button className="send-button" aria-label="Gửi tin nhắn"><Icon name="send" size={17} /></button>
           </form>
-          <p className="privacy-note"><span>⌾</span> Dữ liệu sức khỏe được xử lý trên thiết bị của bạn</p>
+          <p className="privacy-note" style={{ fontSize: 13 }}><span>⌾</span> Dữ liệu sức khỏe được xử lý trên thiết bị của bạn</p>
         </aside>
 
         <div className="planner-panel">
           <div className="planner-head">
-            <div><p className="eyebrow">THỰC ĐƠN TUẦN NÀY</p><h2>16 – 22 tháng 6</h2></div>
+            <div><p className="eyebrow">THỰC ĐƠN TUẦN NÀY</p><h2 style={{ fontSize: 28 }}>16 – 22 tháng 6</h2></div>
             <div className="planner-actions">
               <button className="magic-button" onClick={() => notify('Nutri đang tạo thực đơn phù hợp hồ sơ của bạn')}><Icon name="wand" size={16} /> Tạo tự động</button>
-              <button className="primary-button" onClick={() => setActiveNav('Thực đơn')}><Icon name="calendar" size={17} /> Lập thực đơn</button>
+              <button className="primary-button" style={{ fontSize: 16 }} onClick={() => setActiveNav('Thực đơn')}><Icon name="calendar" size={17} /> Lập thực đơn</button>
             </div>
           </div>
           <div className="day-tabs">
