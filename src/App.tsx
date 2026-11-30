@@ -668,14 +668,14 @@ function App() {
         <aside className="assistant-panel">
           <div className="assistant-head">
             <div className="bot-avatar"><Icon name="spark" size={21} /></div>
-            <div><strong>Trợ lý Nutri</strong><span style={{ fontFamily: "'NANG Mont', sans-serif" }}><i /> Đang hoạt động · Riêng tư</span></div>
+            <div><strong>Trợ lý Nutri</strong><span><i /> Đang hoạt động · Riêng tư</span></div>
             <button className="icon-button"><Icon name="dots" /></button>
           </div>
           <div className="chat-body">
             <div className="bot-message">
-              <p style={{ fontFamily: "'NANG Mont', sans-serif" }}>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
+              <p>Chào Ngọc Anh! Tôi đã xem qua thực đơn hôm nay của bạn.</p>
               <div className="insight"><Icon name="check" size={16} /><span><strong>Thực đơn khá cân bằng</strong><small>Đạt 92% nhu cầu dinh dưỡng</small></span></div>
-              <p style={{ fontFamily: "'NANG Mont', sans-serif" }}>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
+              <p>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
             </div>
             <span className="message-time">Nutri · 08:32</span>
             {chat.map((item, index) => <div className="user-message" key={`${item}-${index}`}>{item}</div>)}
@@ -689,7 +689,7 @@ function App() {
             <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Hỏi Nutri về dinh dưỡng..." aria-label="Tin nhắn cho trợ lý" />
             <button className="send-button" aria-label="Gửi tin nhắn"><Icon name="send" size={17} /></button>
           </form>
-          <p className="privacy-note" style={{ fontFamily: "'NANG Mont', sans-serif" }}><span>⌾</span> Dữ liệu sức khỏe được xử lý trên thiết bị của bạn</p>
+          <p className="privacy-note"><span>⌾</span> Dữ liệu sức khỏe được xử lý trên thiết bị của bạn</p>
         </aside>
 
         <div className="planner-panel">
@@ -719,8 +719,8 @@ function App() {
                 <img src={meal.image} alt={meal.name} />
                 <div className="meal-copy">
                   <div className="meal-title"><h3>{meal.name}</h3>{meal.status === 'safe' ? <span className="safe-badge"><Icon name="check" size={12} /> An toàn</span> : <span className="warn-badge" title="Hàm lượng natri cao hơn khuyến nghị"><Icon name="warn" size={12} /> Lưu ý natri</span>}</div>
-                  <p style={{ fontFamily: "'NANG Mont', sans-serif" }}>{meal.detail}</p>
-                  <div className="nutrition-row"><strong>{meal.kcal} kcal</strong><span style={{ fontFamily: "'NANG Mont', sans-serif" }}>Đạm {meal.protein}g</span><span style={{ fontFamily: "'NANG Mont', sans-serif" }}>Carb {meal.carb}g</span><span style={{ fontFamily: "'NANG Mont', sans-serif" }}>Béo {meal.fat}g</span></div>
+                  <p>{meal.detail}</p>
+                  <div className="nutrition-row"><strong>{meal.kcal} kcal</strong><span>Đạm {meal.protein}g</span><span>Carb {meal.carb}g</span><span>Béo {meal.fat}g</span></div>
                 </div>
                 <button className="icon-button meal-menu" aria-label={`Tùy chọn ${meal.name}`}><Icon name="dots" /></button>
                 {index < 2 && <button className="between-add" onClick={() => notify('Chọn món ăn nhẹ cho khung giờ này')} aria-label="Thêm bữa phụ"><Icon name="plus" size={14} /></button>}
