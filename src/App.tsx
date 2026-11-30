@@ -225,7 +225,7 @@ function App() {
             <article className="goal-card">
               <div className="goal-main">
                 <div className="goal-icon"><Icon name="flame" size={22} /></div>
-                <div><span>MỤC TIÊU HÔM NAY</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ 1.850 kcal</small></strong></div>
+                <div><span>MỤC TIÊU HÔM NAY</span><strong style={{ fontSize: 28 }}>{totals.kcal.toLocaleString('vi-VN')} <small style={{ fontSize: 22 }}>/ 1.850 kcal</small></strong></div>
               </div>
               <div className="calorie-track"><span style={{ width: `${Math.min(totals.kcal / 18.5, 100)}%` }} /></div>
               <div className="goal-foot"></div>
@@ -245,9 +245,9 @@ function App() {
               <div className="meal-assistant-chat">
                 <div className="assistant-date"><span>Hôm nay</span></div>
                 <div className="assistant-bubble">
-                  <p>Chào An! Tôi đang theo dõi thực đơn ngày <strong>{days[activeDay].date}/06</strong> cùng bạn.</p>
+                  <p style={{ fontSize: 15 }}>Chào An! Tôi đang theo dõi thực đơn ngày <strong>{days[activeDay].date}/06</strong> cùng bạn.</p>
                   <div className="assistant-analysis"><Icon name="check" size={15} /><span><strong>Cân bằng khá tốt</strong><small>{totals.kcal.toLocaleString('vi-VN')} / 1.850 kcal</small></span></div>
-                  <p>Bạn còn thiếu khoảng <strong>12g protein</strong>. Tôi có thể gợi ý món phù hợp để bổ sung.</p>
+                  <p style={{ fontSize: 15 }}>Bạn còn thiếu khoảng <strong>12g protein</strong>. Tôi có thể gợi ý món phù hợp để bổ sung.</p>
                 </div>
                 <span className="assistant-time">Nutri · vừa xong</span>
                 {chat.map((item, index) => <div className="meal-user-bubble" key={`${item}-${index}`}>{item}</div>)}
@@ -274,7 +274,7 @@ function App() {
                 <button onClick={() => setWeekOffset((current) => current + 1)} aria-label="Tuần sau"><Icon name="chevron" size={15} /></button>
               </div>
               {mealView === 'day' ? (
-                <div className="day-plan" style={{ paddingTop: 0 }}>
+                <div className="day-plan" style={{ paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 }}>
                   {baseMeals.map((meal, index) => (
                     <div className="meal-slot-group" key={meal.type}>
                       <article
