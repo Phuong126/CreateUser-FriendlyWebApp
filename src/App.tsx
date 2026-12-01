@@ -328,7 +328,7 @@ function App() {
               <div className="menu-safety-note"><span><Icon name="check" size={17} /></span><div><strong>Đối soát y khoa hoàn tất</strong><p>Thực đơn ngày này không chứa món xung đột với dị ứng và bệnh lý của bạn.</p></div><button onClick={() => notify('Hồ sơ y khoa chỉ lưu trên thiết bị')}>Xem báo cáo</button></div>
             </div>
 
-            <aside className="drag-food-panel">
+            <aside className="drag-food-panel" style={{ height: 'fit-content' }}>
               <div className="drag-panel-head">
                 <div><p className="eyebrow">DANH SÁCH MÓN ĂN</p></div>
                 <span title="Kéo món vào bữa chính hoặc bữa phụ"><Icon name="wand" size={16} /></span>
@@ -355,7 +355,6 @@ function App() {
                   </article>
                 ))}
               </div>
-              <button className="browse-all" onClick={() => setShowLibrary(true)}><Icon name="bowl" size={16} /> Xem tất cả món ăn <Icon name="chevron" size={14} /></button>
             </aside>
           </section>
         </div>
