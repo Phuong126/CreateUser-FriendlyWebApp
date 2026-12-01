@@ -425,9 +425,13 @@ h1, h2, h3 { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; }
 .plan-copy h3,
 .catalog-card-title h3,
 .food-info h3,
-.week-meal strong,
-.draggable-foods article strong {
+.week-meal strong {
   font-size: var(--type-food);
+  font-weight: 600;
+}
+
+.draggable-foods article strong {
+  font-size: var(--type-small);
   font-weight: 600;
 }
 
