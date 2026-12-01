@@ -102,7 +102,7 @@ h1, h2, h3 { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; }
 .bot-avatar { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: white; background: linear-gradient(145deg,#5aa781,#2c7e59); }
 .assistant-head > div:nth-child(2) { display: flex; flex-direction: column; flex: 1; }
 .assistant-head strong { font: 700 20px 'Be Vietnam Pro', sans-serif; }
-.assistant-head span { color: #8a948e; font-size: 15px; margin-top: 3px; }
+.assistant-head span { color: #8a948e; font-size: 13px; margin-top: 3px; }
 .assistant-head span i { width: 6px; height: 6px; background: #51ae78; display: inline-block; border-radius: 50%; margin-right: 4px; }
 .chat-body { padding: 20px 17px; min-height: 354px; max-height: 460px; overflow-y: auto; background: linear-gradient(#fbfcfb,#fff); }
 .bot-message { background: #f0f6f2; border-radius: 5px 14px 14px; padding: 15px; color: #546159; font-size: 18px; line-height: 1.55; }
