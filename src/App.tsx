@@ -490,7 +490,9 @@ function App() {
         setChat([...history, { role: 'model', local: true, text: 'Câu này cần trợ lý AI nhưng máy chủ chưa được kết nối. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món an toàn, xem BMI… Gõ "trợ giúp" để xem ví dụ.' }])
         return
       }
-      const reply = await askNutri(history, { allergies, conditions, dayKcal: totals.kcal, targetKcal: targets.kcal })
+      const reply = await askNutri(history, { allergies, conditions, dayKcal: totals.kcal, targetKcal: targets.kcal }, (soFar) => {
+        setChat([...history, { role: 'model', text: soFar }])
+      })
       setChat([...history, { role: 'model', text: reply }])
     } catch (error) {
       setChat([...history, { role: 'model', text: error instanceof Error ? error.message : 'Không kết nối được trợ lý.' }])
@@ -726,7 +728,7 @@ function App() {
                 {chat.map((turn, index) => turn.role === 'user'
                   ? <div className="meal-user-bubble" key={index}>{turn.text}</div>
                   : <div className="assistant-bubble short" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p>{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
-                {chatBusy && <div className="assistant-bubble short"><p>Nutri đang trả lời…</p></div>}
+                {chatBusy && chat[chat.length - 1]?.role === 'user' && <div className="assistant-bubble short"><p>Nutri đang trả lời…</p></div>}
                 {chat.length === 0 && (
                   <div className="meal-quick-prompts">
                     {['Gợi ý món giàu đạm', 'Đổi bữa tối ít natri'].map((text) => <button key={text} onClick={() => quickAsk(text)}>{text}</button>)}
@@ -1108,7 +1110,7 @@ function App() {
             {chat.map((turn, index) => turn.role === 'user'
               ? <div className="user-message" key={index}>{turn.text}</div>
               : <div className="bot-message" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p>{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
-            {chatBusy && <div className="bot-message"><p>Nutri đang trả lời…</p></div>}
+            {chatBusy && chat[chat.length - 1]?.role === 'user' && <div className="bot-message"><p>Nutri đang trả lời…</p></div>}
             <div className="quick-actions">
               <button onClick={() => quickAsk('Gợi ý món thay thế ít natri')}><Icon name="spark" size={15} /> Gợi ý món thay thế</button>
               <button onClick={() => quickAsk('Phân tích chi tiết thực đơn')}><Icon name="chart" size={15} /> Phân tích chi tiết</button>

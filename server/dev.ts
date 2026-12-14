@@ -18,5 +18,6 @@ createServer(async (req, res) => {
   })
   const response = req.method === 'OPTIONS' ? OPTIONS(request) : req.method === 'POST' ? await POST(request) : new Response(null, { status: 405 })
   res.writeHead(response.status, Object.fromEntries(response.headers))
-  res.end(Buffer.from(await response.arrayBuffer()))
+  if (response.body) for await (const chunk of response.body) res.write(chunk) // trả dần (stream)
+  res.end()
 }).listen(port, () => console.log(`Backend NutriMate: http://localhost:${port}/api/chat`))
