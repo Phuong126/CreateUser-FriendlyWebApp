@@ -1,0 +1,4439 @@
+[
+ {
+  "code": "M001",
+  "name": "Phở bò",
+  "categories": [
+   "Thịt bò",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 630,
+  "nutrition": {
+   "kcal": 455,
+   "protein_g": 34.3,
+   "carb_g": 63.5,
+   "fat_g": 6.1,
+   "chat_xo_g": 1.4,
+   "duong_g": 0.7,
+   "natri_mg": 1913,
+   "kali_mg": 639
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL001",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL002",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL003",
+    "grams": 300
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M002",
+  "name": "Bún chả",
+  "categories": [
+   "Thịt heo",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 430,
+  "nutrition": {
+   "kcal": 570,
+   "protein_g": 29.9,
+   "carb_g": 62.7,
+   "fat_g": 21.7,
+   "chat_xo_g": 2.2,
+   "duong_g": 11.5,
+   "natri_mg": 1666,
+   "kali_mg": 676
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nuong",
+   "thit_do",
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL006",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL007",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL008",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL009",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M003",
+  "name": "Cơm tấm sườn nướng",
+  "categories": [
+   "Thịt heo",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 280,
+  "nutrition": {
+   "kcal": 590,
+   "protein_g": 34.1,
+   "carb_g": 68.4,
+   "fat_g": 20,
+   "chat_xo_g": 0.8,
+   "duong_g": 7,
+   "natri_mg": 1384,
+   "kali_mg": 544
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nuong",
+   "thit_do",
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL010",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL011",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL012",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M004",
+  "name": "Cháo gà",
+  "categories": [
+   "Thịt gà",
+   "Ngũ cốc"
+  ],
+  "portionG": 135,
+  "nutrition": {
+   "kcal": 301,
+   "protein_g": 19.7,
+   "carb_g": 31.3,
+   "fat_g": 10.9,
+   "chat_xo_g": 0.5,
+   "duong_g": 0.3,
+   "natri_mg": 60,
+   "kali_mg": 278
+  },
+  "cookMinutes": 45,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL010",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL013",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "code": "M005",
+  "name": "Bánh mì trứng ốp la",
+  "categories": [
+   "Trứng & sữa",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 220,
+  "nutrition": {
+   "kcal": 460,
+   "protein_g": 21.3,
+   "carb_g": 43.5,
+   "fat_g": 22.3,
+   "chat_xo_g": 1.8,
+   "duong_g": 4.2,
+   "natri_mg": 541,
+   "kali_mg": 255
+  },
+  "cookMinutes": 10,
+  "allergens": [
+   "GLUTEN",
+   "TRUNG"
+  ],
+  "tags": [
+   "chien_ran"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL014",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL015",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL017",
+    "grams": 30
+   }
+  ]
+ },
+ {
+  "code": "M006",
+  "name": "Canh chua cá lóc",
+  "categories": [
+   "Cá & hải sản",
+   "Rau củ",
+   "Giàu đạm"
+  ],
+  "portionG": 325,
+  "nutrition": {
+   "kcal": 241,
+   "protein_g": 31.7,
+   "carb_g": 20.8,
+   "fat_g": 4.4,
+   "chat_xo_g": 2.9,
+   "duong_g": 17.2,
+   "natri_mg": 880,
+   "kali_mg": 824
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL018",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL019",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL021",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL022",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M007",
+  "name": "Cá kho tộ",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm"
+  ],
+  "portionG": 177,
+  "nutrition": {
+   "kcal": 264,
+   "protein_g": 24.8,
+   "carb_g": 7.5,
+   "fat_g": 14.9,
+   "chat_xo_g": 0,
+   "duong_g": 7.5,
+   "natri_mg": 1260,
+   "kali_mg": 494
+  },
+  "cookMinutes": 45,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL023",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 7
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M008",
+  "name": "Rau muống xào tỏi",
+  "categories": [
+   "Rau củ",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 168,
+  "nutrition": {
+   "kcal": 119,
+   "protein_g": 5.1,
+   "carb_g": 6.1,
+   "fat_g": 8.4,
+   "chat_xo_g": 1.7,
+   "duong_g": 0.7,
+   "natri_mg": 62,
+   "kali_mg": 535
+  },
+  "cookMinutes": 10,
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k",
+   "nhieu_fodmap"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL025",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL026",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M009",
+  "name": "Đậu phụ sốt cà chua",
+  "categories": [
+   "Rau củ",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 238,
+  "nutrition": {
+   "kcal": 231,
+   "protein_g": 17.1,
+   "carb_g": 4.3,
+   "fat_g": 16.3,
+   "chat_xo_g": 1.6,
+   "duong_g": 2.1,
+   "natri_mg": 15,
+   "kali_mg": 372
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "DAU_NANH"
+  ],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL027",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M010",
+  "name": "Gà luộc",
+  "categories": [
+   "Thịt gà",
+   "Giàu đạm"
+  ],
+  "portionG": 160,
+  "nutrition": {
+   "kcal": 302,
+   "protein_g": 30.6,
+   "carb_g": 0.6,
+   "fat_g": 19.7,
+   "chat_xo_g": 0.2,
+   "duong_g": 0.2,
+   "natri_mg": 107,
+   "kali_mg": 400
+  },
+  "cookMinutes": 40,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL013",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M011",
+  "name": "Thịt kho trứng",
+  "categories": [
+   "Thịt heo",
+   "Trứng & sữa",
+   "Giàu đạm"
+  ],
+  "portionG": 305,
+  "nutrition": {
+   "kcal": 465,
+   "protein_g": 30.4,
+   "carb_g": 4.9,
+   "fat_g": 35.9,
+   "chat_xo_g": 1.1,
+   "duong_g": 3.8,
+   "natri_mg": 1452,
+   "kali_mg": 728
+  },
+  "cookMinutes": 60,
+  "allergens": [
+   "TRUNG",
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL007",
+    "grams": 120
+   },
+   {
+    "ingredient": "NL028",
+    "grams": 70
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL029",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "code": "M012",
+  "name": "Gỏi cuốn tôm thịt (2 cuốn)",
+  "categories": [
+   "Thịt heo",
+   "Cá & hải sản",
+   "Ngũ cốc"
+  ],
+  "portionG": 205,
+  "nutrition": {
+   "kcal": 303,
+   "protein_g": 19.2,
+   "carb_g": 35.2,
+   "fat_g": 10.5,
+   "chat_xo_g": 2.1,
+   "duong_g": 2,
+   "natri_mg": 197,
+   "kali_mg": 418
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "GIAP_XAC",
+   "DAU_PHONG"
+  ],
+  "tags": [
+   "thit_do"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL030",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL031",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL008",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL006",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL009",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL032",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "code": "M013",
+  "name": "Bún bò Huế",
+  "categories": [
+   "Thịt heo",
+   "Thịt bò",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 670,
+  "nutrition": {
+   "kcal": 519,
+   "protein_g": 38.4,
+   "carb_g": 52.1,
+   "fat_g": 16.2,
+   "chat_xo_g": 1.6,
+   "duong_g": 0.4,
+   "natri_mg": 1857,
+   "kali_mg": 700
+  },
+  "cookMinutes": 60,
+  "allergens": [
+   "GIAP_XAC"
+  ],
+  "tags": [
+   "cay",
+   "thit_do",
+   "nhieu_natri",
+   "len_men"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL006",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL002",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL033",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL034",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL035",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL003",
+    "grams": 300
+   }
+  ]
+ },
+ {
+  "code": "M014",
+  "name": "Canh rau ngót thịt băm",
+  "categories": [
+   "Thịt heo",
+   "Rau củ",
+   "Ít calo"
+  ],
+  "portionG": 150,
+  "nutrition": {
+   "kcal": 105,
+   "protein_g": 14.8,
+   "carb_g": 3.4,
+   "fat_g": 3.8,
+   "chat_xo_g": 1.5,
+   "duong_g": 0.5,
+   "natri_mg": 70,
+   "kali_mg": 620
+  },
+  "cookMinutes": 15,
+  "allergens": [],
+  "tags": [
+   "rau_ngot",
+   "thit_do"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL036",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL008",
+    "grams": 50
+   }
+  ]
+ },
+ {
+  "code": "M015",
+  "name": "Sữa chua không đường",
+  "categories": [
+   "Trứng & sữa",
+   "Ít calo"
+  ],
+  "portionG": 100,
+  "nutrition": {
+   "kcal": 61,
+   "protein_g": 3.5,
+   "carb_g": 4.7,
+   "fat_g": 3.3,
+   "chat_xo_g": 0,
+   "duong_g": 4.7,
+   "natri_mg": 46,
+   "kali_mg": 155
+  },
+  "cookMinutes": null,
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL037",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "code": "M016",
+  "name": "Chuối",
+  "categories": [
+   "Trái cây",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 120,
+  "nutrition": {
+   "kcal": 107,
+   "protein_g": 1.3,
+   "carb_g": 27.4,
+   "fat_g": 0.4,
+   "chat_xo_g": 3.1,
+   "duong_g": 14.6,
+   "natri_mg": 1,
+   "kali_mg": 430
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [
+   "giau_kali"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL038",
+    "grams": 120
+   }
+  ]
+ },
+ {
+  "code": "M017",
+  "name": "Cơm gạo lứt",
+  "categories": [
+   "Ngũ cốc",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 60,
+  "nutrition": {
+   "kcal": 217,
+   "protein_g": 4.5,
+   "carb_g": 45.6,
+   "fat_g": 1.6,
+   "chat_xo_g": 2.1,
+   "duong_g": 0.4,
+   "natri_mg": 2,
+   "kali_mg": 150
+  },
+  "cookMinutes": 40,
+  "allergens": [],
+  "tags": [
+   "ngu_coc_nguyen_hat"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL039",
+    "grams": 60
+   }
+  ]
+ },
+ {
+  "code": "M018",
+  "name": "Cá hồi áp chảo",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm"
+  ],
+  "portionG": 125,
+  "nutrition": {
+   "kcal": 294,
+   "protein_g": 24,
+   "carb_g": 0,
+   "fat_g": 20.6,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 72,
+   "kali_mg": 432
+  },
+  "cookMinutes": 15,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "omega3"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL040",
+    "grams": 120
+   },
+   {
+    "ingredient": "NL041",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M019",
+  "name": "Trứng luộc (2 quả)",
+  "categories": [
+   "Trứng & sữa",
+   "Ít calo"
+  ],
+  "portionG": 100,
+  "nutrition": {
+   "kcal": 166,
+   "protein_g": 14.8,
+   "carb_g": 0.5,
+   "fat_g": 11.6,
+   "chat_xo_g": 0,
+   "duong_g": 0.5,
+   "natri_mg": 140,
+   "kali_mg": 130
+  },
+  "cookMinutes": 10,
+  "allergens": [
+   "TRUNG"
+  ],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL015",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "code": "M020",
+  "name": "Cháo lòng",
+  "categories": [
+   "Thịt heo",
+   "Ngũ cốc"
+  ],
+  "portionG": 175,
+  "nutrition": {
+   "kcal": 358,
+   "protein_g": 17.8,
+   "carb_g": 31.3,
+   "fat_g": 17.8,
+   "chat_xo_g": 0.5,
+   "duong_g": 0.3,
+   "natri_mg": 148,
+   "kali_mg": 258
+  },
+  "cookMinutes": 60,
+  "allergens": [],
+  "tags": [
+   "noi_tang",
+   "nhieu_purin"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL010",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL042",
+    "grams": 120
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "code": "M021",
+  "name": "Mực xào thập cẩm",
+  "categories": [
+   "Cá & hải sản",
+   "Rau củ",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 238,
+  "nutrition": {
+   "kcal": 192,
+   "protein_g": 20.6,
+   "carb_g": 7.1,
+   "fat_g": 9.3,
+   "chat_xo_g": 1.8,
+   "duong_g": 3.7,
+   "natri_mg": 616,
+   "kali_mg": 511
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "NHUYEN_THE",
+   "CAN_TAY"
+  ],
+  "tags": [
+   "nhieu_purin",
+   "nhieu_fodmap",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL043",
+    "grams": 120
+   },
+   {
+    "ingredient": "NL044",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL045",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL046",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M022",
+  "name": "Sinh tố bơ",
+  "categories": [
+   "Trứng & sữa",
+   "Trái cây"
+  ],
+  "portionG": 220,
+  "nutrition": {
+   "kcal": 285,
+   "protein_g": 6.8,
+   "carb_g": 24.1,
+   "fat_g": 19.7,
+   "chat_xo_g": 6.7,
+   "duong_g": 16.3,
+   "natri_mg": 75,
+   "kali_mg": 709
+  },
+  "cookMinutes": 5,
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [
+   "giau_kali",
+   "nhieu_duong",
+   "nhieu_fodmap",
+   "giau_lactose"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL047",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL048",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL049",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "code": "M023",
+  "name": "Cải bó xôi xào tỏi",
+  "categories": [
+   "Rau củ",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 167,
+  "nutrition": {
+   "kcal": 110,
+   "protein_g": 4.9,
+   "carb_g": 7.8,
+   "fat_g": 7.7,
+   "chat_xo_g": 3.5,
+   "duong_g": 0.7,
+   "natri_mg": 120,
+   "kali_mg": 877
+  },
+  "cookMinutes": 10,
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k",
+   "giau_kali",
+   "giau_oxalat",
+   "nhieu_fodmap"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL050",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL026",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 7
+   }
+  ]
+ },
+ {
+  "code": "M024",
+  "name": "Nước mía",
+  "categories": [
+   "Thuần chay"
+  ],
+  "portionG": 250,
+  "nutrition": {
+   "kcal": 175,
+   "protein_g": 0,
+   "carb_g": 45,
+   "fat_g": 0,
+   "chat_xo_g": 0,
+   "duong_g": 45,
+   "natri_mg": 10,
+   "kali_mg": 100
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL051",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "code": "M025",
+  "name": "Bưởi",
+  "categories": [
+   "Trái cây",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 200,
+  "nutrition": {
+   "kcal": 76,
+   "protein_g": 1.6,
+   "carb_g": 19.2,
+   "fat_g": 0,
+   "chat_xo_g": 2,
+   "duong_g": 14,
+   "natri_mg": 2,
+   "kali_mg": 432
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [
+   "buoi"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL052",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "code": "M026",
+  "name": "Vịt nấu chao",
+  "categories": [
+   "Thịt vịt",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 315,
+  "nutrition": {
+   "kcal": 674,
+   "protein_g": 38.7,
+   "carb_g": 17.7,
+   "fat_g": 50.3,
+   "chat_xo_g": 2.6,
+   "duong_g": 3.6,
+   "natri_mg": 760,
+   "kali_mg": 730
+  },
+  "cookMinutes": 60,
+  "allergens": [
+   "DAU_NANH"
+  ],
+  "tags": [
+   "len_men",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL053",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL116",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL078",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M027",
+  "name": "Cháo vịt",
+  "categories": [
+   "Thịt vịt",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 160,
+  "nutrition": {
+   "kcal": 411,
+   "protein_g": 21.5,
+   "carb_g": 31.4,
+   "fat_g": 22.2,
+   "chat_xo_g": 0.5,
+   "duong_g": 0.5,
+   "natri_mg": 464,
+   "kali_mg": 302
+  },
+  "cookMinutes": 60,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL010",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL053",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M028",
+  "name": "Vịt luộc chấm mắm gừng",
+  "categories": [
+   "Thịt vịt",
+   "Giàu đạm"
+  ],
+  "portionG": 170,
+  "nutrition": {
+   "kcal": 407,
+   "protein_g": 27.4,
+   "carb_g": 0.9,
+   "fat_g": 32.7,
+   "chat_xo_g": 0.2,
+   "duong_g": 0.5,
+   "natri_mg": 887,
+   "kali_mg": 369
+  },
+  "cookMinutes": 50,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL053",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M029",
+  "name": "Bún măng vịt",
+  "categories": [
+   "Thịt vịt",
+   "Rau củ",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 400,
+  "nutrition": {
+   "kcal": 515,
+   "protein_g": 24,
+   "carb_g": 55.1,
+   "fat_g": 22.3,
+   "chat_xo_g": 3,
+   "duong_g": 2.9,
+   "natri_mg": 865,
+   "kali_mg": 730
+  },
+  "cookMinutes": 60,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "giau_kali",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL006",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL053",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL102",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M030",
+  "name": "Chim cút chiên bơ",
+  "categories": [
+   "Chim & gia cầm khác",
+   "Giàu đạm"
+  ],
+  "portionG": 165,
+  "nutrition": {
+   "kcal": 366,
+   "protein_g": 29.8,
+   "carb_g": 1.2,
+   "fat_g": 26.3,
+   "chat_xo_g": 0.1,
+   "duong_g": 0.1,
+   "natri_mg": 81,
+   "kali_mg": 346
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [
+   "chien_ran",
+   "nhieu_fodmap"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL054",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL072",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL026",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M031",
+  "name": "Chim bồ câu hầm nấm",
+  "categories": [
+   "Chim & gia cầm khác",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 215,
+  "nutrition": {
+   "kcal": 235,
+   "protein_g": 27.8,
+   "carb_g": 4.2,
+   "fat_g": 11.5,
+   "chat_xo_g": 1.5,
+   "duong_g": 1.5,
+   "natri_mg": 473,
+   "kali_mg": 547
+  },
+  "cookMinutes": 90,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL055",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL087",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M032",
+  "name": "Trứng cút luộc (10 quả)",
+  "categories": [
+   "Trứng & sữa",
+   "Ít calo"
+  ],
+  "portionG": 100,
+  "nutrition": {
+   "kcal": 158,
+   "protein_g": 13,
+   "carb_g": 0.4,
+   "fat_g": 11.1,
+   "chat_xo_g": 0,
+   "duong_g": 0.4,
+   "natri_mg": 141,
+   "kali_mg": 132
+  },
+  "cookMinutes": 10,
+  "allergens": [
+   "TRUNG"
+  ],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL070",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "code": "M033",
+  "name": "Ức gà áp chảo",
+  "categories": [
+   "Thịt gà",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 205,
+  "nutrition": {
+   "kcal": 232,
+   "protein_g": 34.5,
+   "carb_g": 1.5,
+   "fat_g": 9,
+   "chat_xo_g": 0.7,
+   "duong_g": 0.4,
+   "natri_mg": 82,
+   "kali_mg": 652
+  },
+  "cookMinutes": 20,
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL056",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL041",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL103",
+    "grams": 50
+   }
+  ]
+ },
+ {
+  "code": "M034",
+  "name": "Gà kho gừng",
+  "categories": [
+   "Thịt gà",
+   "Giàu đạm"
+  ],
+  "portionG": 175,
+  "nutrition": {
+   "kcal": 358,
+   "protein_g": 24.7,
+   "carb_g": 5.9,
+   "fat_g": 25.5,
+   "chat_xo_g": 0.2,
+   "duong_g": 5.5,
+   "natri_mg": 908,
+   "kali_mg": 354
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL057",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M035",
+  "name": "Gà xào sả ớt",
+  "categories": [
+   "Thịt gà",
+   "Giàu đạm"
+  ],
+  "portionG": 188,
+  "nutrition": {
+   "kcal": 415,
+   "protein_g": 24.8,
+   "carb_g": 2.1,
+   "fat_g": 33.6,
+   "chat_xo_g": 0.6,
+   "duong_g": 0.7,
+   "natri_mg": 907,
+   "kali_mg": 409
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "cay",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL057",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL035",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M036",
+  "name": "Miến gà",
+  "categories": [
+   "Thịt gà",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 480,
+  "nutrition": {
+   "kcal": 396,
+   "protein_g": 23.7,
+   "carb_g": 46.1,
+   "fat_g": 12.2,
+   "chat_xo_g": 1.3,
+   "duong_g": 1.2,
+   "natri_mg": 1506,
+   "kali_mg": 498
+  },
+  "cookMinutes": 45,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL073",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL013",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL087",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL003",
+    "grams": 300
+   }
+  ]
+ },
+ {
+  "code": "M037",
+  "name": "Xôi gà",
+  "categories": [
+   "Thịt gà",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 185,
+  "nutrition": {
+   "kcal": 533,
+   "protein_g": 23,
+   "carb_g": 75.5,
+   "fat_g": 15.7,
+   "chat_xo_g": 0.8,
+   "duong_g": 0.2,
+   "natri_mg": 56,
+   "kali_mg": 320
+  },
+  "cookMinutes": 60,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL075",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL013",
+    "grams": 70
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M038",
+  "name": "Cơm gà Hội An",
+  "categories": [
+   "Thịt gà",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 220,
+  "nutrition": {
+   "kcal": 488,
+   "protein_g": 27.1,
+   "carb_g": 63.8,
+   "fat_g": 14,
+   "chat_xo_g": 1.1,
+   "duong_g": 1.6,
+   "natri_mg": 77,
+   "kali_mg": 406
+  },
+  "cookMinutes": 50,
+  "allergens": [],
+  "tags": [
+   "nhieu_fodmap"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL010",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL013",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL045",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M039",
+  "name": "Salad ức gà",
+  "categories": [
+   "Thịt gà",
+   "Rau củ",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 290,
+  "nutrition": {
+   "kcal": 238,
+   "protein_g": 24.4,
+   "carb_g": 5.8,
+   "fat_g": 12.9,
+   "chat_xo_g": 1.9,
+   "duong_g": 2.8,
+   "natri_mg": 71,
+   "kali_mg": 720
+  },
+  "cookMinutes": 20,
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL056",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL103",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL017",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL041",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M040",
+  "name": "Gà nướng mật ong",
+  "categories": [
+   "Thịt gà",
+   "Giàu đạm"
+  ],
+  "portionG": 200,
+  "nutrition": {
+   "kcal": 437,
+   "protein_g": 29.5,
+   "carb_g": 9.7,
+   "fat_g": 30.7,
+   "chat_xo_g": 0.1,
+   "duong_g": 8.3,
+   "natri_mg": 427,
+   "kali_mg": 407
+  },
+  "cookMinutes": 45,
+  "allergens": [
+   "GLUTEN",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "nuong",
+   "nhieu_duong",
+   "nhieu_fodmap",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL057",
+    "grams": 180
+   },
+   {
+    "ingredient": "NL115",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL026",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M041",
+  "name": "Thịt luộc dưa cải",
+  "categories": [
+   "Thịt heo"
+  ],
+  "portionG": 155,
+  "nutrition": {
+   "kcal": 272,
+   "protein_g": 17.3,
+   "carb_g": 1.7,
+   "fat_g": 21.6,
+   "chat_xo_g": 1,
+   "duong_g": 0.7,
+   "natri_mg": 1000,
+   "kali_mg": 370
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "len_men",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL007",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL101",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M042",
+  "name": "Sườn xào chua ngọt",
+  "categories": [
+   "Thịt heo",
+   "Giàu đạm"
+  ],
+  "portionG": 228,
+  "nutrition": {
+   "kcal": 406,
+   "protein_g": 27.8,
+   "carb_g": 12.3,
+   "fat_g": 27.3,
+   "chat_xo_g": 0.6,
+   "duong_g": 11.6,
+   "natri_mg": 873,
+   "kali_mg": 524
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_duong",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL011",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M043",
+  "name": "Canh bí đao thịt băm",
+  "categories": [
+   "Thịt heo",
+   "Rau củ",
+   "Ít calo"
+  ],
+  "portionG": 205,
+  "nutrition": {
+   "kcal": 91,
+   "protein_g": 10.2,
+   "carb_g": 4.8,
+   "fat_g": 3.8,
+   "chat_xo_g": 4.4,
+   "duong_g": 0.1,
+   "natri_mg": 197,
+   "kali_mg": 192
+  },
+  "cookMinutes": 20,
+  "allergens": [],
+  "tags": [
+   "thit_do"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL092",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL008",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M044",
+  "name": "Bún riêu cua",
+  "categories": [
+   "Cá & hải sản",
+   "Rau củ",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 425,
+  "nutrition": {
+   "kcal": 362,
+   "protein_g": 21,
+   "carb_g": 55.5,
+   "fat_g": 5.8,
+   "chat_xo_g": 2.6,
+   "duong_g": 1.9,
+   "natri_mg": 614,
+   "kali_mg": 495
+  },
+  "cookMinutes": 60,
+  "allergens": [
+   "GIAP_XAC",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "nhieu_natri",
+   "len_men"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL006",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL065",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL027",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL034",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL009",
+    "grams": 40
+   }
+  ]
+ },
+ {
+  "code": "M045",
+  "name": "Bánh cuốn",
+  "categories": [
+   "Thịt heo",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 320,
+  "nutrition": {
+   "kcal": 386,
+   "protein_g": 24.4,
+   "carb_g": 57.5,
+   "fat_g": 6.4,
+   "chat_xo_g": 1.4,
+   "duong_g": 0.8,
+   "natri_mg": 1635,
+   "kali_mg": 410
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL079",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL008",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL087",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL060",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "code": "M046",
+  "name": "Hủ tiếu Nam Vang",
+  "categories": [
+   "Thịt heo",
+   "Cá & hải sản",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 630,
+  "nutrition": {
+   "kcal": 478,
+   "protein_g": 35.9,
+   "carb_g": 63.4,
+   "fat_g": 8.2,
+   "chat_xo_g": 1.2,
+   "duong_g": 0.2,
+   "natri_mg": 1179,
+   "kali_mg": 596
+  },
+  "cookMinutes": 60,
+  "allergens": [
+   "GIAP_XAC"
+  ],
+  "tags": [
+   "thit_do",
+   "noi_tang",
+   "nhieu_purin",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL001",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL008",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL031",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL059",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL003",
+    "grams": 300
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M047",
+  "name": "Bánh mì chả lụa",
+  "categories": [
+   "Thịt heo",
+   "Ngũ cốc"
+  ],
+  "portionG": 175,
+  "nutrition": {
+   "kcal": 278,
+   "protein_g": 17.4,
+   "carb_g": 44.4,
+   "fat_g": 3.4,
+   "chat_xo_g": 2.1,
+   "duong_g": 4.6,
+   "natri_mg": 881,
+   "kali_mg": 278
+  },
+  "cookMinutes": 5,
+  "allergens": [
+   "GLUTEN"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL014",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL060",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL017",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL012",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M048",
+  "name": "Cơm chiên dương châu",
+  "categories": [
+   "Thịt heo",
+   "Cá & hải sản",
+   "Trứng & sữa",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 220,
+  "nutrition": {
+   "kcal": 646,
+   "protein_g": 24.4,
+   "carb_g": 65.2,
+   "fat_g": 32.3,
+   "chat_xo_g": 0.9,
+   "duong_g": 3,
+   "natri_mg": 607,
+   "kali_mg": 358
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "GIAP_XAC",
+   "TRUNG",
+   "GLUTEN",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "chien_ran",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL010",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL061",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL031",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL015",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL090",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M049",
+  "name": "Thịt rim mặn",
+  "categories": [
+   "Thịt heo"
+  ],
+  "portionG": 123,
+  "nutrition": {
+   "kcal": 297,
+   "protein_g": 17.3,
+   "carb_g": 8.5,
+   "fat_g": 21.5,
+   "chat_xo_g": 0,
+   "duong_g": 8.5,
+   "natri_mg": 1230,
+   "kali_mg": 324
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL007",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M050",
+  "name": "Bún đậu mắm tôm",
+  "categories": [
+   "Thịt heo",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 375,
+  "nutrition": {
+   "kcal": 535,
+   "protein_g": 27.7,
+   "carb_g": 40.1,
+   "fat_g": 28.8,
+   "chat_xo_g": 2,
+   "duong_g": 0.6,
+   "natri_mg": 1109,
+   "kali_mg": 463
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "DAU_NANH",
+   "GIAP_XAC"
+  ],
+  "tags": [
+   "chien_ran",
+   "thit_do",
+   "nhieu_natri",
+   "len_men"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL006",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL027",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL007",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL034",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL009",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M051",
+  "name": "Gan heo xào hành",
+  "categories": [
+   "Thịt heo",
+   "Giàu đạm"
+  ],
+  "portionG": 183,
+  "nutrition": {
+   "kcal": 253,
+   "protein_g": 26.6,
+   "carb_g": 7.2,
+   "fat_g": 12.6,
+   "chat_xo_g": 0.9,
+   "duong_g": 2.3,
+   "natri_mg": 381,
+   "kali_mg": 434
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "GLUTEN",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "noi_tang",
+   "nhieu_purin",
+   "nhieu_fodmap",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL059",
+    "grams": 120
+   },
+   {
+    "ingredient": "NL045",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M052",
+  "name": "Canh khổ qua nhồi thịt",
+  "categories": [
+   "Thịt heo",
+   "Rau củ",
+   "Ít calo"
+  ],
+  "portionG": 245,
+  "nutrition": {
+   "kcal": 142,
+   "protein_g": 17.2,
+   "carb_g": 6.4,
+   "fat_g": 5.9,
+   "chat_xo_g": 4.5,
+   "duong_g": 0.4,
+   "natri_mg": 446,
+   "kali_mg": 761
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL097",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL008",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL087",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M053",
+  "name": "Bò lúc lắc",
+  "categories": [
+   "Thịt bò",
+   "Giàu đạm"
+  ],
+  "portionG": 235,
+  "nutrition": {
+   "kcal": 281,
+   "protein_g": 33.3,
+   "carb_g": 6.5,
+   "fat_g": 14,
+   "chat_xo_g": 1.2,
+   "duong_g": 2.8,
+   "natri_mg": 644,
+   "kali_mg": 693
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "SUA",
+   "GLUTEN",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_fodmap",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL002",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL045",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL072",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL026",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M054",
+  "name": "Bò xào bông cải",
+  "categories": [
+   "Thịt bò",
+   "Rau củ",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 268,
+  "nutrition": {
+   "kcal": 246,
+   "protein_g": 25.3,
+   "carb_g": 11,
+   "fat_g": 12.4,
+   "chat_xo_g": 3.9,
+   "duong_g": 3.1,
+   "natri_mg": 380,
+   "kali_mg": 829
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "NHUYEN_THE"
+  ],
+  "tags": [
+   "thit_do",
+   "giau_vitamin_k",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL002",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL088",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL046",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M055",
+  "name": "Bò kho",
+  "categories": [
+   "Thịt bò",
+   "Rau củ",
+   "Giàu đạm"
+  ],
+  "portionG": 455,
+  "nutrition": {
+   "kcal": 267,
+   "protein_g": 36.9,
+   "carb_g": 13.9,
+   "fat_g": 6.9,
+   "chat_xo_g": 2.5,
+   "duong_g": 9.3,
+   "natri_mg": 1626,
+   "kali_mg": 950
+  },
+  "cookMinutes": 120,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "cay",
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL002",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL090",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL035",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL003",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "code": "M056",
+  "name": "Bún bò Nam Bộ",
+  "categories": [
+   "Thịt bò",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 400,
+  "nutrition": {
+   "kcal": 480,
+   "protein_g": 29.9,
+   "carb_g": 65,
+   "fat_g": 11.5,
+   "chat_xo_g": 3.5,
+   "duong_g": 12,
+   "natri_mg": 1255,
+   "kali_mg": 689
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "DAU_PHONG",
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL006",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL002",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL009",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL083",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M057",
+  "name": "Phở xào bò",
+  "categories": [
+   "Thịt bò",
+   "Rau củ",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 405,
+  "nutrition": {
+   "kcal": 530,
+   "protein_g": 25.5,
+   "carb_g": 64.7,
+   "fat_g": 19.1,
+   "chat_xo_g": 2.1,
+   "duong_g": 1.2,
+   "natri_mg": 682,
+   "kali_mg": 636
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "GLUTEN",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "thit_do",
+   "giau_vitamin_k",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL001",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL002",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL089",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "code": "M058",
+  "name": "Canh bí đỏ thịt bò",
+  "categories": [
+   "Thịt bò",
+   "Rau củ",
+   "Ít calo"
+  ],
+  "portionG": 205,
+  "nutrition": {
+   "kcal": 168,
+   "protein_g": 10.2,
+   "carb_g": 10.1,
+   "fat_g": 10.2,
+   "chat_xo_g": 0.9,
+   "duong_g": 4.3,
+   "natri_mg": 35,
+   "kali_mg": 658
+  },
+  "cookMinutes": 25,
+  "allergens": [],
+  "tags": [
+   "thit_do"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL091",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL058",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M059",
+  "name": "Bò nướng lá lốt",
+  "categories": [
+   "Thịt bò",
+   "Giàu đạm"
+  ],
+  "portionG": 135,
+  "nutrition": {
+   "kcal": 360,
+   "protein_g": 20.1,
+   "carb_g": 2.3,
+   "fat_g": 30,
+   "chat_xo_g": 1.3,
+   "duong_g": 0.7,
+   "natri_mg": 72,
+   "kali_mg": 391
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "DAU_PHONG"
+  ],
+  "tags": [
+   "nuong",
+   "thit_do"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL058",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL009",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL083",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M060",
+  "name": "Bánh mì kẹp bò phô mai",
+  "categories": [
+   "Thịt bò",
+   "Trứng & sữa",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 250,
+  "nutrition": {
+   "kcal": 543,
+   "protein_g": 29.1,
+   "carb_g": 44.1,
+   "fat_g": 27.4,
+   "chat_xo_g": 2.2,
+   "duong_g": 4.2,
+   "natri_mg": 597,
+   "kali_mg": 480
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "GLUTEN",
+   "SUA"
+  ],
+  "tags": [
+   "thit_do",
+   "giau_vitamin_k"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL014",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL058",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL071",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL103",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 30
+   }
+  ]
+ },
+ {
+  "code": "M061",
+  "name": "Cá thu sốt cà chua",
+  "categories": [
+   "Cá & hải sản",
+   "Rau củ",
+   "Giàu đạm"
+  ],
+  "portionG": 268,
+  "nutrition": {
+   "kcal": 304,
+   "protein_g": 30.4,
+   "carb_g": 4.3,
+   "fat_g": 17.7,
+   "chat_xo_g": 1.2,
+   "duong_g": 2.9,
+   "natri_mg": 874,
+   "kali_mg": 938
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "giau_histamin",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL062",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M062",
+  "name": "Cá ngừ áp chảo",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 205,
+  "nutrition": {
+   "kcal": 215,
+   "protein_g": 37.3,
+   "carb_g": 1.5,
+   "fat_g": 5.9,
+   "chat_xo_g": 0.7,
+   "duong_g": 0.4,
+   "natri_mg": 82,
+   "kali_mg": 759
+  },
+  "cookMinutes": 15,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "giau_histamin",
+   "giau_vitamin_k"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL063",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL041",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL103",
+    "grams": 50
+   }
+  ]
+ },
+ {
+  "code": "M063",
+  "name": "Cá rô phi chiên",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm"
+  ],
+  "portionG": 215,
+  "nutrition": {
+   "kcal": 327,
+   "protein_g": 40.2,
+   "carb_g": 0,
+   "fat_g": 18.4,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 104,
+   "kali_mg": 604
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "chien_ran"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL064",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "code": "M064",
+  "name": "Lươn xào sả ớt",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm"
+  ],
+  "portionG": 188,
+  "nutrition": {
+   "kcal": 360,
+   "protein_g": 28.4,
+   "carb_g": 2.1,
+   "fat_g": 25.7,
+   "chat_xo_g": 0.6,
+   "duong_g": 0.7,
+   "natri_mg": 858,
+   "kali_mg": 517
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "cay",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL068",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL035",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M065",
+  "name": "Bún chả cá",
+  "categories": [
+   "Cá & hải sản",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 640,
+  "nutrition": {
+   "kcal": 393,
+   "protein_g": 24.8,
+   "carb_g": 58.8,
+   "fat_g": 5.3,
+   "chat_xo_g": 1.6,
+   "duong_g": 2,
+   "natri_mg": 1763,
+   "kali_mg": 487
+  },
+  "cookMinutes": 40,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL006",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL069",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL003",
+    "grams": 300
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M066",
+  "name": "Nghêu hấp sả",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 170,
+  "nutrition": {
+   "kcal": 137,
+   "protein_g": 22.4,
+   "carb_g": 7.2,
+   "fat_g": 1.6,
+   "chat_xo_g": 0.6,
+   "duong_g": 0.4,
+   "natri_mg": 901,
+   "kali_mg": 530
+  },
+  "cookMinutes": 15,
+  "allergens": [
+   "NHUYEN_THE"
+  ],
+  "tags": [
+   "cay"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL066",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL035",
+    "grams": 20
+   }
+  ]
+ },
+ {
+  "code": "M067",
+  "name": "Bạch tuộc nướng sa tế",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 170,
+  "nutrition": {
+   "kcal": 182,
+   "protein_g": 22.6,
+   "carb_g": 6.2,
+   "fat_g": 6.6,
+   "chat_xo_g": 0.3,
+   "duong_g": 2.3,
+   "natri_mg": 664,
+   "kali_mg": 573
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "NHUYEN_THE"
+  ],
+  "tags": [
+   "nuong",
+   "cay",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL067",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL114",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M068",
+  "name": "Tôm rang",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 170,
+  "nutrition": {
+   "kcal": 192,
+   "protein_g": 28.1,
+   "carb_g": 5.3,
+   "fat_g": 7.7,
+   "chat_xo_g": 0,
+   "duong_g": 5.3,
+   "natri_mg": 1005,
+   "kali_mg": 404
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "GIAP_XAC",
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL031",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M069",
+  "name": "Canh cua mồng tơi mướp",
+  "categories": [
+   "Cá & hải sản",
+   "Rau củ",
+   "Ít calo"
+  ],
+  "portionG": 260,
+  "nutrition": {
+   "kcal": 105,
+   "protein_g": 12.6,
+   "carb_g": 8.5,
+   "fat_g": 3.1,
+   "chat_xo_g": 2.4,
+   "duong_g": 1.6,
+   "natri_mg": 266,
+   "kali_mg": 781
+  },
+  "cookMinutes": 30,
+  "allergens": [
+   "GIAP_XAC"
+  ],
+  "tags": [
+   "giau_kali",
+   "giau_oxalat"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL065",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL094",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL093",
+    "grams": 80
+   }
+  ]
+ },
+ {
+  "code": "M070",
+  "name": "Salad cá ngừ trứng",
+  "categories": [
+   "Cá & hải sản",
+   "Trứng & sữa",
+   "Rau củ",
+   "Giàu đạm"
+  ],
+  "portionG": 320,
+  "nutrition": {
+   "kcal": 288,
+   "protein_g": 28.8,
+   "carb_g": 6.1,
+   "fat_g": 16.5,
+   "chat_xo_g": 1.9,
+   "duong_g": 3,
+   "natri_mg": 132,
+   "kali_mg": 768
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "CA",
+   "TRUNG"
+  ],
+  "tags": [
+   "giau_histamin",
+   "giau_vitamin_k"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL063",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL103",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL017",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL015",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL041",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M071",
+  "name": "Mì xào hải sản",
+  "categories": [
+   "Cá & hải sản",
+   "Rau củ",
+   "Ngũ cốc",
+   "Giàu đạm"
+  ],
+  "portionG": 285,
+  "nutrition": {
+   "kcal": 535,
+   "protein_g": 29.9,
+   "carb_g": 59.7,
+   "fat_g": 20.1,
+   "chat_xo_g": 3.5,
+   "duong_g": 3.1,
+   "natri_mg": 544,
+   "kali_mg": 635
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "GLUTEN",
+   "TRUNG",
+   "GIAP_XAC",
+   "NHUYEN_THE"
+  ],
+  "tags": [
+   "nhieu_purin",
+   "giau_vitamin_k",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL074",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL031",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL043",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL089",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL046",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "code": "M072",
+  "name": "Cá rô phi hấp gừng",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 230,
+  "nutrition": {
+   "kcal": 203,
+   "protein_g": 41.4,
+   "carb_g": 1.7,
+   "fat_g": 3.5,
+   "chat_xo_g": 0.5,
+   "duong_g": 0.4,
+   "natri_mg": 656,
+   "kali_mg": 698
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "CA",
+   "GLUTEN",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL064",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 20
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M073",
+  "name": "Tôm hấp nước dừa",
+  "categories": [
+   "Cá & hải sản",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 250,
+  "nutrition": {
+   "kcal": 142,
+   "protein_g": 28.3,
+   "carb_g": 3.7,
+   "fat_g": 2.9,
+   "chat_xo_g": 1.1,
+   "duong_g": 2.6,
+   "natri_mg": 330,
+   "kali_mg": 625
+  },
+  "cookMinutes": 15,
+  "allergens": [
+   "GIAP_XAC"
+  ],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL031",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL029",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "code": "M074",
+  "name": "Trứng chiên cà chua",
+  "categories": [
+   "Trứng & sữa",
+   "Rau củ"
+  ],
+  "portionG": 215,
+  "nutrition": {
+   "kcal": 278,
+   "protein_g": 16,
+   "carb_g": 4.7,
+   "fat_g": 21.8,
+   "chat_xo_g": 1.2,
+   "duong_g": 3.3,
+   "natri_mg": 535,
+   "kali_mg": 385
+  },
+  "cookMinutes": 15,
+  "allergens": [
+   "TRUNG",
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL015",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M075",
+  "name": "Trứng hấp thịt băm",
+  "categories": [
+   "Thịt heo",
+   "Trứng & sữa",
+   "Giàu đạm",
+   "Ít calo"
+  ],
+  "portionG": 165,
+  "nutrition": {
+   "kcal": 241,
+   "protein_g": 24.8,
+   "carb_g": 1.3,
+   "fat_g": 15.2,
+   "chat_xo_g": 0.3,
+   "duong_g": 0.9,
+   "natri_mg": 561,
+   "kali_mg": 345
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "TRUNG",
+   "CA"
+  ],
+  "tags": [
+   "thit_do",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL015",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL008",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL087",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M076",
+  "name": "Bánh mì nguyên cám phô mai",
+  "categories": [
+   "Trứng & sữa",
+   "Ngũ cốc"
+  ],
+  "portionG": 110,
+  "nutrition": {
+   "kcal": 323,
+   "protein_g": 17.4,
+   "carb_g": 34.6,
+   "fat_g": 12.7,
+   "chat_xo_g": 4.8,
+   "duong_g": 3.7,
+   "natri_mg": 546,
+   "kali_mg": 229
+  },
+  "cookMinutes": 5,
+  "allergens": [
+   "GLUTEN",
+   "SUA"
+  ],
+  "tags": [
+   "ngu_coc_nguyen_hat"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL077",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL071",
+    "grams": 30
+   }
+  ]
+ },
+ {
+  "code": "M077",
+  "name": "Sữa đậu nành (1 ly)",
+  "categories": [
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 250,
+  "nutrition": {
+   "kcal": 135,
+   "protein_g": 8.3,
+   "carb_g": 15,
+   "fat_g": 4.5,
+   "chat_xo_g": 1.5,
+   "duong_g": 10,
+   "natri_mg": 128,
+   "kali_mg": 295
+  },
+  "cookMinutes": null,
+  "allergens": [
+   "DAU_NANH"
+  ],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL085",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "code": "M078",
+  "name": "Sữa tươi (1 ly)",
+  "categories": [
+   "Trứng & sữa",
+   "Ít calo"
+  ],
+  "portionG": 250,
+  "nutrition": {
+   "kcal": 153,
+   "protein_g": 8,
+   "carb_g": 12,
+   "fat_g": 8.3,
+   "chat_xo_g": 0,
+   "duong_g": 12,
+   "natri_mg": 108,
+   "kali_mg": 375
+  },
+  "cookMinutes": null,
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [
+   "nhieu_fodmap",
+   "giau_lactose"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL049",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "code": "M079",
+  "name": "Yến mạch sữa chuối",
+  "categories": [
+   "Trứng & sữa",
+   "Ngũ cốc"
+  ],
+  "portionG": 310,
+  "nutrition": {
+   "kcal": 365,
+   "protein_g": 13.7,
+   "carb_g": 57.1,
+   "fat_g": 10,
+   "chat_xo_g": 6.6,
+   "duong_g": 17.4,
+   "natri_mg": 90,
+   "kali_mg": 696
+  },
+  "cookMinutes": 10,
+  "allergens": [
+   "GLUTEN",
+   "SUA"
+  ],
+  "tags": [
+   "ngu_coc_nguyen_hat",
+   "nhieu_fodmap",
+   "giau_lactose",
+   "giau_kali"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL076",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL049",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL038",
+    "grams": 60
+   }
+  ]
+ },
+ {
+  "code": "M080",
+  "name": "Sữa chua xoài",
+  "categories": [
+   "Trứng & sữa",
+   "Trái cây"
+  ],
+  "portionG": 180,
+  "nutrition": {
+   "kcal": 109,
+   "protein_g": 4.1,
+   "carb_g": 16.7,
+   "fat_g": 3.6,
+   "chat_xo_g": 1.3,
+   "duong_g": 15.7,
+   "natri_mg": 47,
+   "kali_mg": 289
+  },
+  "cookMinutes": 5,
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [
+   "nhieu_fodmap"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL037",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL105",
+    "grams": 80
+   }
+  ]
+ },
+ {
+  "code": "M081",
+  "name": "Bông cải xanh luộc",
+  "categories": [
+   "Rau củ",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 200,
+  "nutrition": {
+   "kcal": 68,
+   "protein_g": 5.6,
+   "carb_g": 13.2,
+   "fat_g": 0.8,
+   "chat_xo_g": 5.2,
+   "duong_g": 3.4,
+   "natri_mg": 66,
+   "kali_mg": 632
+  },
+  "cookMinutes": 10,
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL088",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "code": "M082",
+  "name": "Canh rau dền tỏi",
+  "categories": [
+   "Rau củ",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 156,
+  "nutrition": {
+   "kcal": 41,
+   "protein_g": 4.1,
+   "carb_g": 7.2,
+   "fat_g": 0.5,
+   "chat_xo_g": 3.4,
+   "duong_g": 0.1,
+   "natri_mg": 418,
+   "kali_mg": 937
+  },
+  "cookMinutes": 10,
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k",
+   "giau_kali",
+   "giau_oxalat",
+   "nhieu_fodmap",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL100",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL026",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL113",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "code": "M083",
+  "name": "Đậu que xào tỏi",
+  "categories": [
+   "Rau củ",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 169,
+  "nutrition": {
+   "kcal": 131,
+   "protein_g": 3.3,
+   "carb_g": 12.9,
+   "fat_g": 8.4,
+   "chat_xo_g": 4.2,
+   "duong_g": 5.1,
+   "natri_mg": 398,
+   "kali_mg": 357
+  },
+  "cookMinutes": 10,
+  "allergens": [],
+  "tags": [
+   "nhieu_fodmap",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL096",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL026",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   },
+   {
+    "ingredient": "NL113",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "code": "M084",
+  "name": "Cà tím nướng mỡ hành",
+  "categories": [
+   "Rau củ",
+   "Ít calo"
+  ],
+  "portionG": 230,
+  "nutrition": {
+   "kcal": 147,
+   "protein_g": 2.7,
+   "carb_g": 12.7,
+   "fat_g": 10.4,
+   "chat_xo_g": 6.2,
+   "duong_g": 7.5,
+   "natri_mg": 786,
+   "kali_mg": 512
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nuong",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL098",
+    "grams": 200
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M085",
+  "name": "Cải thìa xào nấm",
+  "categories": [
+   "Rau củ",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 218,
+  "nutrition": {
+   "kcal": 114,
+   "protein_g": 4.2,
+   "carb_g": 7.2,
+   "fat_g": 8.6,
+   "chat_xo_g": 2.8,
+   "duong_g": 3,
+   "natri_mg": 651,
+   "kali_mg": 574
+  },
+  "cookMinutes": 10,
+  "allergens": [
+   "GLUTEN",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "giau_vitamin_k",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL089",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL087",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "code": "M086",
+  "name": "Đậu hũ chiên sả",
+  "categories": [
+   "Thuần chay"
+  ],
+  "portionG": 185,
+  "nutrition": {
+   "kcal": 286,
+   "protein_g": 17,
+   "carb_g": 2.6,
+   "fat_g": 23.2,
+   "chat_xo_g": 1.1,
+   "duong_g": 0.3,
+   "natri_mg": 286,
+   "kali_mg": 262
+  },
+  "cookMinutes": 20,
+  "allergens": [
+   "DAU_NANH",
+   "GLUTEN"
+  ],
+  "tags": [
+   "chien_ran",
+   "cay",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL027",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL035",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M087",
+  "name": "Canh chua chay",
+  "categories": [
+   "Rau củ",
+   "Thuần chay"
+  ],
+  "portionG": 340,
+  "nutrition": {
+   "kcal": 188,
+   "protein_g": 14.7,
+   "carb_g": 24.2,
+   "fat_g": 4.9,
+   "chat_xo_g": 5.4,
+   "duong_g": 15.7,
+   "natri_mg": 569,
+   "kali_mg": 704
+  },
+  "cookMinutes": 25,
+  "allergens": [
+   "DAU_NANH",
+   "GLUTEN"
+  ],
+  "tags": [
+   "giau_vitamin_k",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL019",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL020",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL021",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL099",
+    "grams": 60
+   },
+   {
+    "ingredient": "NL027",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL112",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL022",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "code": "M088",
+  "name": "Khoai lang luộc",
+  "categories": [
+   "Ngũ cốc",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 200,
+  "nutrition": {
+   "kcal": 172,
+   "protein_g": 3.2,
+   "carb_g": 40.2,
+   "fat_g": 0.2,
+   "chat_xo_g": 6,
+   "duong_g": 8.4,
+   "natri_mg": 110,
+   "kali_mg": 674
+  },
+  "cookMinutes": 25,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL078",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "code": "M089",
+  "name": "Bắp luộc",
+  "categories": [
+   "Ngũ cốc",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 200,
+  "nutrition": {
+   "kcal": 172,
+   "protein_g": 6.6,
+   "carb_g": 38,
+   "fat_g": 2.8,
+   "chat_xo_g": 5.4,
+   "duong_g": 12.6,
+   "natri_mg": 30,
+   "kali_mg": 540
+  },
+  "cookMinutes": 25,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL080",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "code": "M090",
+  "name": "Gỏi bắp cải",
+  "categories": [
+   "Rau củ",
+   "Ít calo"
+  ],
+  "portionG": 215,
+  "nutrition": {
+   "kcal": 160,
+   "protein_g": 6.7,
+   "carb_g": 19.6,
+   "fat_g": 7.6,
+   "chat_xo_g": 6,
+   "duong_g": 12.2,
+   "natri_mg": 831,
+   "kali_mg": 498
+  },
+  "cookMinutes": 15,
+  "allergens": [
+   "DAU_PHONG",
+   "CA"
+  ],
+  "tags": [
+   "giau_vitamin_k",
+   "nhieu_natri",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL095",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL090",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL083",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 5
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M091",
+  "name": "Xôi đậu xanh",
+  "categories": [
+   "Ngũ cốc",
+   "Thuần chay"
+  ],
+  "portionG": 149,
+  "nutrition": {
+   "kcal": 520,
+   "protein_g": 16.8,
+   "carb_g": 96.7,
+   "fat_g": 8.4,
+   "chat_xo_g": 7.2,
+   "duong_g": 2.9,
+   "natri_mg": 400,
+   "kali_mg": 561
+  },
+  "cookMinutes": 60,
+  "allergens": [
+   "ME"
+  ],
+  "tags": [
+   "giau_kali",
+   "nhieu_fodmap",
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL075",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL081",
+    "grams": 30
+   },
+   {
+    "ingredient": "NL110",
+    "grams": 15
+   },
+   {
+    "ingredient": "NL084",
+    "grams": 3
+   },
+   {
+    "ingredient": "NL113",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "code": "M092",
+  "name": "Chè đậu đen",
+  "categories": [
+   "Thuần chay"
+  ],
+  "portionG": 95,
+  "nutrition": {
+   "kcal": 305,
+   "protein_g": 9.3,
+   "carb_g": 51.6,
+   "fat_g": 7.7,
+   "chat_xo_g": 6.9,
+   "duong_g": 26.8,
+   "natri_mg": 7,
+   "kali_mg": 673
+  },
+  "cookMinutes": 60,
+  "allergens": [],
+  "tags": [
+   "giau_kali",
+   "nhieu_fodmap",
+   "nhieu_duong"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL082",
+    "grams": 40
+   },
+   {
+    "ingredient": "NL024",
+    "grams": 25
+   },
+   {
+    "ingredient": "NL111",
+    "grams": 30
+   }
+  ]
+ },
+ {
+  "code": "M093",
+  "name": "Canh nấm đậu hũ",
+  "categories": [
+   "Rau củ",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 241,
+  "nutrition": {
+   "kcal": 141,
+   "protein_g": 15.1,
+   "carb_g": 8.3,
+   "fat_g": 6.1,
+   "chat_xo_g": 3.9,
+   "duong_g": 2.2,
+   "natri_mg": 409,
+   "kali_mg": 537
+  },
+  "cookMinutes": 15,
+  "allergens": [
+   "DAU_NANH"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL086",
+    "grams": 80
+   },
+   {
+    "ingredient": "NL087",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL027",
+    "grams": 100
+   },
+   {
+    "ingredient": "NL004",
+    "grams": 10
+   },
+   {
+    "ingredient": "NL113",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "code": "M094",
+  "name": "Khổ qua xào trứng",
+  "categories": [
+   "Trứng & sữa",
+   "Rau củ",
+   "Ít calo"
+  ],
+  "portionG": 213,
+  "nutrition": {
+   "kcal": 182,
+   "protein_g": 9.2,
+   "carb_g": 6,
+   "fat_g": 14.1,
+   "chat_xo_g": 4.2,
+   "duong_g": 0.4,
+   "natri_mg": 468,
+   "kali_mg": 524
+  },
+  "cookMinutes": 15,
+  "allergens": [
+   "TRUNG",
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL097",
+    "grams": 150
+   },
+   {
+    "ingredient": "NL015",
+    "grams": 50
+   },
+   {
+    "ingredient": "NL016",
+    "grams": 8
+   },
+   {
+    "ingredient": "NL005",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "code": "M095",
+  "name": "Dưa hấu",
+  "categories": [
+   "Trái cây",
+   "Thuần chay"
+  ],
+  "portionG": 250,
+  "nutrition": {
+   "kcal": 75,
+   "protein_g": 1.5,
+   "carb_g": 19,
+   "fat_g": 0.5,
+   "chat_xo_g": 1,
+   "duong_g": 15.5,
+   "natri_mg": 3,
+   "kali_mg": 280
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [
+   "nhieu_fodmap"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL104",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "code": "M096",
+  "name": "Xoài chín",
+  "categories": [
+   "Trái cây",
+   "Thuần chay"
+  ],
+  "portionG": 200,
+  "nutrition": {
+   "kcal": 120,
+   "protein_g": 1.6,
+   "carb_g": 30,
+   "fat_g": 0.8,
+   "chat_xo_g": 3.2,
+   "duong_g": 27.4,
+   "natri_mg": 2,
+   "kali_mg": 336
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [
+   "nhieu_fodmap"
+  ],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL105",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "code": "M097",
+  "name": "Đu đủ chín",
+  "categories": [
+   "Trái cây",
+   "Thuần chay"
+  ],
+  "portionG": 200,
+  "nutrition": {
+   "kcal": 86,
+   "protein_g": 1,
+   "carb_g": 21.6,
+   "fat_g": 0.6,
+   "chat_xo_g": 3.4,
+   "duong_g": 15.6,
+   "natri_mg": 16,
+   "kali_mg": 364
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL106",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "code": "M098",
+  "name": "Cam",
+  "categories": [
+   "Trái cây",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 150,
+  "nutrition": {
+   "kcal": 71,
+   "protein_g": 1.4,
+   "carb_g": 17.7,
+   "fat_g": 0.2,
+   "chat_xo_g": 3.6,
+   "duong_g": 14.1,
+   "natri_mg": 0,
+   "kali_mg": 272
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL107",
+    "grams": 150
+   }
+  ]
+ },
+ {
+  "code": "M099",
+  "name": "Ổi",
+  "categories": [
+   "Trái cây",
+   "Ít calo",
+   "Thuần chay"
+  ],
+  "portionG": 150,
+  "nutrition": {
+   "kcal": 102,
+   "protein_g": 3.9,
+   "carb_g": 21.5,
+   "fat_g": 1.5,
+   "chat_xo_g": 8.1,
+   "duong_g": 13.4,
+   "natri_mg": 3,
+   "kali_mg": 626
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL109",
+    "grams": 150
+   }
+  ]
+ },
+ {
+  "code": "M100",
+  "name": "Thanh long",
+  "categories": [
+   "Trái cây",
+   "Thuần chay"
+  ],
+  "portionG": 200,
+  "nutrition": {
+   "kcal": 120,
+   "protein_g": 2.4,
+   "carb_g": 26,
+   "fat_g": 0,
+   "chat_xo_g": 6,
+   "duong_g": 16,
+   "natri_mg": 0,
+   "kali_mg": 232
+  },
+  "cookMinutes": null,
+  "allergens": [],
+  "tags": [],
+  "image": null,
+  "recipe": [
+   {
+    "ingredient": "NL108",
+    "grams": 200
+   }
+  ]
+ }
+]

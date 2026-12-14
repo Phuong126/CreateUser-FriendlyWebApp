@@ -1,0 +1,72 @@
+[
+ {
+  "code": "GLUTEN",
+  "name": "Ngũ cốc chứa gluten",
+  "examples": "Lúa mì, lúa mạch, bánh mì, mì Ý"
+ },
+ {
+  "code": "GIAP_XAC",
+  "name": "Động vật giáp xác",
+  "examples": "Tôm, cua, ghẹ, tôm hùm, mắm ruốc"
+ },
+ {
+  "code": "TRUNG",
+  "name": "Trứng",
+  "examples": "Trứng gà, trứng vịt, mayonnaise"
+ },
+ {
+  "code": "CA",
+  "name": "Cá",
+  "examples": "Cá các loại, nước mắm"
+ },
+ {
+  "code": "DAU_PHONG",
+  "name": "Đậu phộng",
+  "examples": "Đậu phộng, bơ/tương đậu phộng"
+ },
+ {
+  "code": "DAU_NANH",
+  "name": "Đậu nành",
+  "examples": "Đậu phụ, sữa đậu nành, nước tương"
+ },
+ {
+  "code": "SUA",
+  "name": "Sữa",
+  "examples": "Sữa bò, sữa chua, phô mai, bơ"
+ },
+ {
+  "code": "HAT_CAY",
+  "name": "Các loại hạt cây",
+  "examples": "Hạt điều, óc chó, hạnh nhân, hạt dẻ"
+ },
+ {
+  "code": "CAN_TAY",
+  "name": "Cần tây",
+  "examples": "Cần tây, muối cần tây"
+ },
+ {
+  "code": "MU_TAT",
+  "name": "Mù tạt",
+  "examples": "Mù tạt, sốt mù tạt"
+ },
+ {
+  "code": "ME",
+  "name": "Hạt mè (vừng)",
+  "examples": "Mè, dầu mè, muối mè"
+ },
+ {
+  "code": "SULFITE",
+  "name": "Sulfite (SO₂)",
+  "examples": "Rượu vang, trái cây sấy, một số đồ hộp"
+ },
+ {
+  "code": "LUPIN",
+  "name": "Đậu lupin",
+  "examples": "Bột lupin trong một số loại bánh"
+ },
+ {
+  "code": "NHUYEN_THE",
+  "name": "Động vật thân mềm",
+  "examples": "Mực, bạch tuộc, sò, nghêu, dầu hào"
+ }
+]

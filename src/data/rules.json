@@ -1,0 +1,1890 @@
+[
+ {
+  "code": "R001",
+  "targetType": "benh",
+  "target": "DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "duong_g",
+   "op": ">",
+   "value": 15
+  },
+  "level": 2,
+  "reason": "Món nhiều đường làm đường huyết tăng nhanh sau ăn.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R002",
+  "targetType": "benh",
+  "target": "DTD",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_duong"
+  },
+  "level": 2,
+  "reason": "Đồ uống/món ngọt dễ làm đường huyết dao động mạnh.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R003",
+  "targetType": "benh",
+  "target": "CHA",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 800
+  },
+  "level": 2,
+  "reason": "Natri cao làm tăng huyết áp. WHO khuyến nghị < 2.000 mg natri/ngày.",
+  "source": "WHO – Sodium intake guideline"
+ },
+ {
+  "code": "R004",
+  "targetType": "benh",
+  "target": "CHA",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_natri"
+  },
+  "level": 2,
+  "reason": "Món nhiều muối, nước mắm, nước dùng đậm đà.",
+  "source": "WHO – Sodium intake guideline"
+ },
+ {
+  "code": "R005",
+  "targetType": "benh",
+  "target": "GOUT",
+  "when": {
+   "kind": "tag",
+   "value": "noi_tang"
+  },
+  "level": 1,
+  "reason": "Nội tạng rất giàu purin, dễ gây cơn gout cấp.",
+  "source": "ACR – Gout guideline 2020"
+ },
+ {
+  "code": "R006",
+  "targetType": "benh",
+  "target": "GOUT",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_purin"
+  },
+  "level": 2,
+  "reason": "Purin chuyển hóa thành acid uric, làm nặng bệnh gout.",
+  "source": "ACR – Gout guideline 2020"
+ },
+ {
+  "code": "R007",
+  "targetType": "benh",
+  "target": "GOUT",
+  "when": {
+   "kind": "tag",
+   "value": "thit_do"
+  },
+  "level": 2,
+  "reason": "Nên hạn chế thịt đỏ để giảm tải purin.",
+  "source": "ACR – Gout guideline 2020"
+ },
+ {
+  "code": "R008",
+  "targetType": "benh",
+  "target": "STM",
+  "when": {
+   "kind": "metric",
+   "metric": "kali_mg",
+   "op": ">",
+   "value": 500
+  },
+  "level": 2,
+  "reason": "Thận suy giảm thải kali, nguy cơ tăng kali máu.",
+  "source": "KDIGO – CKD guideline"
+ },
+ {
+  "code": "R009",
+  "targetType": "benh",
+  "target": "STM",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 800
+  },
+  "level": 2,
+  "reason": "Natri cao gây giữ nước, tăng huyết áp, hại thận.",
+  "source": "KDIGO – CKD guideline"
+ },
+ {
+  "code": "R010",
+  "targetType": "benh",
+  "target": "STM",
+  "when": {
+   "kind": "metric",
+   "metric": "protein_g",
+   "op": ">",
+   "value": 30
+  },
+  "level": 2,
+  "reason": "Người suy thận mạn thường cần kiểm soát lượng đạm mỗi bữa.",
+  "source": "KDIGO – CKD guideline"
+ },
+ {
+  "code": "R011",
+  "targetType": "benh",
+  "target": "VLDD",
+  "when": {
+   "kind": "tag",
+   "value": "cay"
+  },
+  "level": 2,
+  "reason": "Đồ cay có thể kích thích niêm mạc dạ dày đang tổn thương.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R012",
+  "targetType": "benh",
+  "target": "VLDD",
+  "when": {
+   "kind": "tag",
+   "value": "chien_ran"
+  },
+  "level": 2,
+  "reason": "Đồ chiên rán nhiều dầu làm chậm tiêu hóa, dễ đau.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R013",
+  "targetType": "benh",
+  "target": "GERD",
+  "when": {
+   "kind": "tag",
+   "value": "cay"
+  },
+  "level": 2,
+  "reason": "Đồ cay có thể làm nặng triệu chứng trào ngược.",
+  "source": "ACG – GERD guideline"
+ },
+ {
+  "code": "R014",
+  "targetType": "benh",
+  "target": "GERD",
+  "when": {
+   "kind": "metric",
+   "metric": "fat_g",
+   "op": ">",
+   "value": 20
+  },
+  "level": 2,
+  "reason": "Bữa nhiều chất béo làm giãn cơ thắt thực quản dưới.",
+  "source": "ACG – GERD guideline"
+ },
+ {
+  "code": "R015",
+  "targetType": "benh",
+  "target": "RLMM",
+  "when": {
+   "kind": "tag",
+   "value": "noi_tang"
+  },
+  "level": 2,
+  "reason": "Nội tạng nhiều cholesterol.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R016",
+  "targetType": "benh",
+  "target": "RLMM",
+  "when": {
+   "kind": "metric",
+   "metric": "fat_g",
+   "op": ">",
+   "value": 25
+  },
+  "level": 2,
+  "reason": "Món nhiều chất béo, cần cân nhắc với rối loạn mỡ máu.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R017",
+  "targetType": "benh",
+  "target": "GNM",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_duong"
+  },
+  "level": 2,
+  "reason": "Đường (nhất là fructose) thúc đẩy tích mỡ ở gan.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R018",
+  "targetType": "benh",
+  "target": "CELIAC",
+  "when": {
+   "kind": "allergen",
+   "value": "GLUTEN"
+  },
+  "level": 1,
+  "reason": "Người bệnh Celiac phải tránh tuyệt đối gluten.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R019",
+  "targetType": "benh",
+  "target": "SUY_TIM",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 800
+  },
+  "level": 2,
+  "reason": "Natri cao gây giữ nước, làm nặng suy tim.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R020",
+  "targetType": "thuoc",
+  "target": "WARFARIN",
+  "when": {
+   "kind": "tag",
+   "value": "giau_vitamin_k"
+  },
+  "level": 2,
+  "reason": "Vitamin K làm giảm tác dụng chống đông. Không cần kiêng hẳn, nhưng nên ăn đều lượng mỗi ngày.",
+  "source": "Nhãn thuốc Warfarin (FDA)"
+ },
+ {
+  "code": "R021",
+  "targetType": "thuoc",
+  "target": "STATIN",
+  "when": {
+   "kind": "tag",
+   "value": "buoi"
+  },
+  "level": 2,
+  "reason": "Bưởi ức chế enzym CYP3A4, làm tăng nồng độ một số statin trong máu.",
+  "source": "FDA – Grapefruit juice and some drugs"
+ },
+ {
+  "code": "R022",
+  "targetType": "thuoc",
+  "target": "MAOI",
+  "when": {
+   "kind": "tag",
+   "value": "len_men"
+  },
+  "level": 1,
+  "reason": "Thực phẩm lên men nhiều tyramine có thể gây cơn tăng huyết áp nguy hiểm.",
+  "source": "Nhãn thuốc nhóm MAOI"
+ },
+ {
+  "code": "R023",
+  "targetType": "thuoc",
+  "target": "ACEI_ARB",
+  "when": {
+   "kind": "metric",
+   "metric": "kali_mg",
+   "op": ">",
+   "value": 600
+  },
+  "level": 2,
+  "reason": "Thuốc làm tăng kali máu; tránh dồn nhiều kali trong một bữa.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R024",
+  "targetType": "thuoc",
+  "target": "LOI_TIEU_GIU_K",
+  "when": {
+   "kind": "metric",
+   "metric": "kali_mg",
+   "op": ">",
+   "value": 600
+  },
+  "level": 2,
+  "reason": "Lợi tiểu giữ kali cộng thực phẩm giàu kali → nguy cơ tăng kali máu.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R025",
+  "targetType": "thuoc",
+  "target": "METFORMIN",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia làm tăng nguy cơ nhiễm toan lactic khi dùng metformin.",
+  "source": "Nhãn thuốc Metformin (FDA)"
+ },
+ {
+  "code": "R026",
+  "targetType": "thuoc",
+  "target": "NSAIDS",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia cộng NSAIDs tăng nguy cơ xuất huyết tiêu hóa.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R027",
+  "targetType": "thuoc",
+  "target": "LEVOTHYROXINE",
+  "when": {
+   "kind": "allergen",
+   "value": "DAU_NANH"
+  },
+  "level": 2,
+  "reason": "Đậu nành có thể giảm hấp thu thuốc; uống thuốc cách bữa ăn.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R028",
+  "targetType": "thuoc",
+  "target": "TETRA_QUINO",
+  "when": {
+   "kind": "allergen",
+   "value": "SUA"
+  },
+  "level": 2,
+  "reason": "Canxi trong sữa làm giảm hấp thu kháng sinh; uống cách nhau ít nhất 2 giờ.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R029",
+  "targetType": "thai_san",
+  "target": "1-40",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 1,
+  "reason": "Không có mức rượu bia nào được xem là an toàn khi mang thai.",
+  "source": "CDC – Alcohol and pregnancy"
+ },
+ {
+  "code": "R030",
+  "targetType": "thai_san",
+  "target": "1-40",
+  "when": {
+   "kind": "tag",
+   "value": "song_tai"
+  },
+  "level": 1,
+  "reason": "Đồ sống/tái có nguy cơ nhiễm Listeria, Salmonella, nguy hiểm cho thai nhi.",
+  "source": "CDC – Listeria and pregnancy"
+ },
+ {
+  "code": "R031",
+  "targetType": "thai_san",
+  "target": "1-40",
+  "when": {
+   "kind": "tag",
+   "value": "ca_nhieu_thuy_ngan"
+  },
+  "level": 1,
+  "reason": "Cá lớn (cá kiếm, cá thu vua…) chứa nhiều thủy ngân, hại hệ thần kinh thai nhi.",
+  "source": "FDA/EPA – Advice about eating fish"
+ },
+ {
+  "code": "R032",
+  "targetType": "thai_san",
+  "target": "1-40",
+  "when": {
+   "kind": "tag",
+   "value": "noi_tang"
+  },
+  "level": 2,
+  "reason": "Gan động vật rất giàu vitamin A dạng retinol; dư thừa có thể gây dị tật thai.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R033",
+  "targetType": "thai_san",
+  "target": "1-12",
+  "when": {
+   "kind": "tag",
+   "value": "rau_ngot"
+  },
+  "level": 2,
+  "reason": "Khuyến cáo phổ biến ở Việt Nam là hạn chế rau ngót sống/nhiều trong 3 tháng đầu (bằng chứng còn hạn chế).",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R034",
+  "targetType": "di_ung",
+  "target": "GLUTEN",
+  "when": {
+   "kind": "allergen",
+   "value": "GLUTEN"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Ngũ cốc chứa gluten.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R035",
+  "targetType": "di_ung",
+  "target": "GIAP_XAC",
+  "when": {
+   "kind": "allergen",
+   "value": "GIAP_XAC"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Động vật giáp xác.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R036",
+  "targetType": "di_ung",
+  "target": "TRUNG",
+  "when": {
+   "kind": "allergen",
+   "value": "TRUNG"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Trứng.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R037",
+  "targetType": "di_ung",
+  "target": "CA",
+  "when": {
+   "kind": "allergen",
+   "value": "CA"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Cá.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R038",
+  "targetType": "di_ung",
+  "target": "DAU_PHONG",
+  "when": {
+   "kind": "allergen",
+   "value": "DAU_PHONG"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Đậu phộng.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R039",
+  "targetType": "di_ung",
+  "target": "DAU_NANH",
+  "when": {
+   "kind": "allergen",
+   "value": "DAU_NANH"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Đậu nành.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R040",
+  "targetType": "di_ung",
+  "target": "SUA",
+  "when": {
+   "kind": "allergen",
+   "value": "SUA"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Sữa.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R041",
+  "targetType": "di_ung",
+  "target": "HAT_CAY",
+  "when": {
+   "kind": "allergen",
+   "value": "HAT_CAY"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Các loại hạt cây.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R042",
+  "targetType": "di_ung",
+  "target": "CAN_TAY",
+  "when": {
+   "kind": "allergen",
+   "value": "CAN_TAY"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Cần tây.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R043",
+  "targetType": "di_ung",
+  "target": "MU_TAT",
+  "when": {
+   "kind": "allergen",
+   "value": "MU_TAT"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Mù tạt.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R044",
+  "targetType": "di_ung",
+  "target": "ME",
+  "when": {
+   "kind": "allergen",
+   "value": "ME"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Hạt mè (vừng).",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R045",
+  "targetType": "di_ung",
+  "target": "SULFITE",
+  "when": {
+   "kind": "allergen",
+   "value": "SULFITE"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Sulfite (SO₂).",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R046",
+  "targetType": "di_ung",
+  "target": "LUPIN",
+  "when": {
+   "kind": "allergen",
+   "value": "LUPIN"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Đậu lupin.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R047",
+  "targetType": "di_ung",
+  "target": "NHUYEN_THE",
+  "when": {
+   "kind": "allergen",
+   "value": "NHUYEN_THE"
+  },
+  "level": 1,
+  "reason": "Món có thành phần thuộc nhóm dị ứng: Động vật thân mềm.",
+  "source": "Danh mục 14 nhóm dị nguyên (EU 1169/2011)"
+ },
+ {
+  "code": "R048",
+  "targetType": "benh",
+  "target": "DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "carb_g",
+   "op": ">",
+   "value": 75
+  },
+  "level": 2,
+  "reason": "Lượng tinh bột lớn trong một bữa làm đường huyết sau ăn tăng cao.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R049",
+  "targetType": "benh",
+  "target": "DTD",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia có thể gây hạ đường huyết muộn, nhất là khi dùng insulin hoặc sulfonylurea.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R050",
+  "targetType": "benh",
+  "target": "DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "fat_g",
+   "op": ">",
+   "value": 25
+  },
+  "level": 2,
+  "reason": "Người đái tháo đường có nguy cơ tim mạch cao, nên hạn chế bữa nhiều chất béo.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R051",
+  "targetType": "benh",
+  "target": "TIEN_DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "duong_g",
+   "op": ">",
+   "value": 15
+  },
+  "level": 2,
+  "reason": "Nhiều đường làm tăng nguy cơ tiến triển thành đái tháo đường.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R052",
+  "targetType": "benh",
+  "target": "TIEN_DTD",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_duong"
+  },
+  "level": 2,
+  "reason": "Đồ ngọt, nước ngọt làm đường huyết dao động mạnh.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R053",
+  "targetType": "benh",
+  "target": "TIEN_DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "carb_g",
+   "op": ">",
+   "value": 90
+  },
+  "level": 2,
+  "reason": "Bữa nhiều tinh bột làm tăng đường huyết sau ăn.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R054",
+  "targetType": "benh",
+  "target": "BTM_DO_DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "duong_g",
+   "op": ">",
+   "value": 15
+  },
+  "level": 2,
+  "reason": "Kiểm soát đường huyết giúp làm chậm tổn thương thận.",
+  "source": "KDIGO – Diabetes in CKD guideline"
+ },
+ {
+  "code": "R055",
+  "targetType": "benh",
+  "target": "BTM_DO_DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "kali_mg",
+   "op": ">",
+   "value": 500
+  },
+  "level": 2,
+  "reason": "Thận suy giảm thải kali, nguy cơ tăng kali máu.",
+  "source": "KDIGO – Diabetes in CKD guideline"
+ },
+ {
+  "code": "R056",
+  "targetType": "benh",
+  "target": "BTM_DO_DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 800
+  },
+  "level": 2,
+  "reason": "Natri cao làm tăng huyết áp và đạm niệu.",
+  "source": "KDIGO – Diabetes in CKD guideline"
+ },
+ {
+  "code": "R057",
+  "targetType": "benh",
+  "target": "BTM_DO_DTD",
+  "when": {
+   "kind": "metric",
+   "metric": "protein_g",
+   "op": ">",
+   "value": 30
+  },
+  "level": 2,
+  "reason": "Nên giữ lượng đạm vừa phải (khoảng 0,8 g/kg/ngày).",
+  "source": "KDIGO – Diabetes in CKD guideline"
+ },
+ {
+  "code": "R058",
+  "targetType": "benh",
+  "target": "CHA",
+  "when": {
+   "kind": "tag",
+   "value": "len_men"
+  },
+  "level": 2,
+  "reason": "Đồ muối chua, mắm thường rất mặn.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R059",
+  "targetType": "benh",
+  "target": "CHA",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia làm tăng huyết áp.",
+  "source": "ACC/AHA – Hypertension guideline 2017"
+ },
+ {
+  "code": "R060",
+  "targetType": "benh",
+  "target": "GOUT",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu, đặc biệt là bia, làm tăng acid uric máu.",
+  "source": "ACR – Gout guideline 2020"
+ },
+ {
+  "code": "R061",
+  "targetType": "benh",
+  "target": "GOUT",
+  "when": {
+   "kind": "allergen",
+   "value": "GIAP_XAC"
+  },
+  "level": 2,
+  "reason": "Tôm, cua là hải sản giàu purin.",
+  "source": "ACR – Gout guideline 2020"
+ },
+ {
+  "code": "R062",
+  "targetType": "benh",
+  "target": "GOUT",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_duong"
+  },
+  "level": 2,
+  "reason": "Đường fructose (nước ngọt, nước trái cây) làm tăng acid uric.",
+  "source": "ACR – Gout guideline 2020"
+ },
+ {
+  "code": "R063",
+  "targetType": "benh",
+  "target": "STM",
+  "when": {
+   "kind": "tag",
+   "value": "giau_kali"
+  },
+  "level": 2,
+  "reason": "Nguyên liệu giàu kali, cần hạn chế khi kali máu cao.",
+  "source": "KDIGO – CKD guideline"
+ },
+ {
+  "code": "R064",
+  "targetType": "benh",
+  "target": "STM",
+  "when": {
+   "kind": "allergen",
+   "value": "SUA"
+  },
+  "level": 2,
+  "reason": "Sữa và chế phẩm sữa giàu phospho, dễ gây tăng phospho máu ở người suy thận.",
+  "source": "KDIGO – CKD-MBD guideline"
+ },
+ {
+  "code": "R065",
+  "targetType": "benh",
+  "target": "STM",
+  "when": {
+   "kind": "tag",
+   "value": "len_men"
+  },
+  "level": 2,
+  "reason": "Đồ muối chua, mắm chứa nhiều natri.",
+  "source": "KDIGO – CKD guideline"
+ },
+ {
+  "code": "R066",
+  "targetType": "benh",
+  "target": "VLDD",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia làm tổn thương niêm mạc dạ dày.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R067",
+  "targetType": "benh",
+  "target": "VLDD",
+  "when": {
+   "kind": "tag",
+   "value": "len_men"
+  },
+  "level": 2,
+  "reason": "Đồ chua, muối có thể gây kích ứng dạ dày.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R068",
+  "targetType": "benh",
+  "target": "VLDD",
+  "when": {
+   "kind": "metric",
+   "metric": "fat_g",
+   "op": ">",
+   "value": 25
+  },
+  "level": 2,
+  "reason": "Bữa nhiều chất béo làm dạ dày chậm làm rỗng, dễ đau.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R069",
+  "targetType": "benh",
+  "target": "GERD",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia làm giãn cơ thắt thực quản dưới.",
+  "source": "ACG – GERD guideline 2022"
+ },
+ {
+  "code": "R070",
+  "targetType": "benh",
+  "target": "GERD",
+  "when": {
+   "kind": "tag",
+   "value": "chien_ran"
+  },
+  "level": 2,
+  "reason": "Đồ chiên rán làm nặng triệu chứng trào ngược.",
+  "source": "ACG – GERD guideline 2022"
+ },
+ {
+  "code": "R071",
+  "targetType": "benh",
+  "target": "GERD",
+  "when": {
+   "kind": "metric",
+   "metric": "kcal",
+   "op": ">",
+   "value": 700
+  },
+  "level": 2,
+  "reason": "Ăn quá no làm tăng áp lực trong dạ dày, dễ trào ngược.",
+  "source": "ACG – GERD guideline 2022"
+ },
+ {
+  "code": "R072",
+  "targetType": "benh",
+  "target": "RLMM",
+  "when": {
+   "kind": "tag",
+   "value": "chien_ran"
+  },
+  "level": 2,
+  "reason": "Đồ chiên rán nhiều chất béo, làm tăng mỡ máu.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R073",
+  "targetType": "benh",
+  "target": "RLMM",
+  "when": {
+   "kind": "tag",
+   "value": "thit_do"
+  },
+  "level": 2,
+  "reason": "Thịt đỏ nhiều chất béo bão hòa, làm tăng LDL-cholesterol.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R074",
+  "targetType": "benh",
+  "target": "RLMM",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_duong"
+  },
+  "level": 2,
+  "reason": "Đường làm tăng triglyceride máu.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R075",
+  "targetType": "benh",
+  "target": "RLMM",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia làm tăng triglyceride máu.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R076",
+  "targetType": "benh",
+  "target": "GNM",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia làm nặng thêm tổn thương gan.",
+  "source": "AASLD – NAFLD/MASLD guidance"
+ },
+ {
+  "code": "R077",
+  "targetType": "benh",
+  "target": "GNM",
+  "when": {
+   "kind": "tag",
+   "value": "chien_ran"
+  },
+  "level": 2,
+  "reason": "Đồ chiên rán làm tăng tích mỡ ở gan.",
+  "source": "AASLD – NAFLD/MASLD guidance"
+ },
+ {
+  "code": "R078",
+  "targetType": "benh",
+  "target": "GNM",
+  "when": {
+   "kind": "metric",
+   "metric": "fat_g",
+   "op": ">",
+   "value": 25
+  },
+  "level": 2,
+  "reason": "Bữa nhiều chất béo, nên hạn chế với gan nhiễm mỡ.",
+  "source": "AASLD – NAFLD/MASLD guidance"
+ },
+ {
+  "code": "R079",
+  "targetType": "benh",
+  "target": "GNM",
+  "when": {
+   "kind": "metric",
+   "metric": "duong_g",
+   "op": ">",
+   "value": 15
+  },
+  "level": 2,
+  "reason": "Nhiều đường thúc đẩy tích mỡ ở gan.",
+  "source": "AASLD – NAFLD/MASLD guidance"
+ },
+ {
+  "code": "R080",
+  "targetType": "benh",
+  "target": "BMV",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 800
+  },
+  "level": 2,
+  "reason": "Natri cao làm tăng huyết áp, tăng gánh nặng cho tim.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R081",
+  "targetType": "benh",
+  "target": "BMV",
+  "when": {
+   "kind": "metric",
+   "metric": "fat_g",
+   "op": ">",
+   "value": 25
+  },
+  "level": 2,
+  "reason": "Bữa nhiều chất béo, nên hạn chế với bệnh mạch vành.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R082",
+  "targetType": "benh",
+  "target": "BMV",
+  "when": {
+   "kind": "tag",
+   "value": "chien_ran"
+  },
+  "level": 2,
+  "reason": "Đồ chiên rán chứa nhiều chất béo không có lợi cho tim.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R083",
+  "targetType": "benh",
+  "target": "BMV",
+  "when": {
+   "kind": "tag",
+   "value": "noi_tang"
+  },
+  "level": 2,
+  "reason": "Nội tạng nhiều cholesterol.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R084",
+  "targetType": "benh",
+  "target": "BMV",
+  "when": {
+   "kind": "tag",
+   "value": "thit_do"
+  },
+  "level": 2,
+  "reason": "Nên ưu tiên cá, gia cầm thay cho thịt đỏ.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R085",
+  "targetType": "benh",
+  "target": "BMV",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia không có lợi cho người bệnh tim mạch.",
+  "source": "AHA – Dietary guidance 2021"
+ },
+ {
+  "code": "R086",
+  "targetType": "benh",
+  "target": "SUY_TIM",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_natri"
+  },
+  "level": 2,
+  "reason": "Món nhiều muối, nước mắm gây giữ nước, làm nặng suy tim.",
+  "source": "AHA/ACC/HFSA – Heart failure guideline 2022"
+ },
+ {
+  "code": "R087",
+  "targetType": "benh",
+  "target": "SUY_TIM",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu có thể làm suy yếu cơ tim.",
+  "source": "AHA/ACC/HFSA – Heart failure guideline 2022"
+ },
+ {
+  "code": "R088",
+  "targetType": "benh",
+  "target": "SUY_TIM",
+  "when": {
+   "kind": "tag",
+   "value": "len_men"
+  },
+  "level": 2,
+  "reason": "Đồ muối chua rất mặn.",
+  "source": "AHA/ACC/HFSA – Heart failure guideline 2022"
+ },
+ {
+  "code": "R089",
+  "targetType": "benh",
+  "target": "IBS",
+  "when": {
+   "kind": "tag",
+   "value": "cay"
+  },
+  "level": 2,
+  "reason": "Đồ cay có thể gây đau bụng, tiêu chảy ở người ruột kích thích.",
+  "source": "ACG – IBS guideline 2021"
+ },
+ {
+  "code": "R090",
+  "targetType": "benh",
+  "target": "IBS",
+  "when": {
+   "kind": "tag",
+   "value": "chien_ran"
+  },
+  "level": 2,
+  "reason": "Bữa nhiều dầu mỡ dễ gây khó chịu đường ruột.",
+  "source": "ACG – IBS guideline 2021"
+ },
+ {
+  "code": "R091",
+  "targetType": "benh",
+  "target": "IBS",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_fodmap"
+  },
+  "level": 2,
+  "reason": "Thực phẩm nhiều FODMAP dễ gây đầy hơi, đau bụng.",
+  "source": "ACG – IBS guideline 2021"
+ },
+ {
+  "code": "R092",
+  "targetType": "benh",
+  "target": "IBS",
+  "when": {
+   "kind": "tag",
+   "value": "giau_lactose"
+  },
+  "level": 2,
+  "reason": "Lactose có thể gây đầy hơi, tiêu chảy.",
+  "source": "ACG – IBS guideline 2021"
+ },
+ {
+  "code": "R093",
+  "targetType": "benh",
+  "target": "IBS",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia kích thích ruột.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R094",
+  "targetType": "benh",
+  "target": "THIEU_MAU",
+  "when": {
+   "kind": "allergen",
+   "value": "SUA"
+  },
+  "level": 2,
+  "reason": "Canxi trong sữa làm giảm hấp thu sắt nếu ăn cùng bữa giàu sắt.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R095",
+  "targetType": "benh",
+  "target": "LOANG_XUONG",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 1500
+  },
+  "level": 2,
+  "reason": "Ăn quá mặn làm tăng thải canxi qua nước tiểu.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R096",
+  "targetType": "benh",
+  "target": "LOANG_XUONG",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu làm giảm mật độ xương, tăng nguy cơ té ngã.",
+  "source": "Bone Health & Osteoporosis Foundation"
+ },
+ {
+  "code": "R097",
+  "targetType": "benh",
+  "target": "SOI_THAN",
+  "when": {
+   "kind": "tag",
+   "value": "giau_oxalat"
+  },
+  "level": 2,
+  "reason": "Rau giàu oxalat làm tăng nguy cơ sỏi canxi oxalat.",
+  "source": "AUA – Kidney stones guideline"
+ },
+ {
+  "code": "R098",
+  "targetType": "benh",
+  "target": "SOI_THAN",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 800
+  },
+  "level": 2,
+  "reason": "Natri cao làm tăng thải canxi qua nước tiểu.",
+  "source": "AUA – Kidney stones guideline"
+ },
+ {
+  "code": "R099",
+  "targetType": "benh",
+  "target": "SOI_THAN",
+  "when": {
+   "kind": "tag",
+   "value": "noi_tang"
+  },
+  "level": 2,
+  "reason": "Nội tạng giàu purin, tăng nguy cơ sỏi urat.",
+  "source": "AUA – Kidney stones guideline"
+ },
+ {
+  "code": "R100",
+  "targetType": "benh",
+  "target": "SOI_THAN",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_purin"
+  },
+  "level": 2,
+  "reason": "Thực phẩm giàu purin làm tăng acid uric niệu.",
+  "source": "AUA – Kidney stones guideline"
+ },
+ {
+  "code": "R101",
+  "targetType": "benh",
+  "target": "SUY_GIAP",
+  "when": {
+   "kind": "allergen",
+   "value": "DAU_NANH"
+  },
+  "level": 2,
+  "reason": "Đậu nành có thể làm giảm hấp thu thuốc tuyến giáp; nên ăn cách giờ uống thuốc.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R102",
+  "targetType": "benh",
+  "target": "BEO_PHI",
+  "when": {
+   "kind": "metric",
+   "metric": "kcal",
+   "op": ">",
+   "value": 700
+  },
+  "level": 2,
+  "reason": "Bữa nhiều năng lượng, dễ vượt mục tiêu calo trong ngày.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R103",
+  "targetType": "benh",
+  "target": "BEO_PHI",
+  "when": {
+   "kind": "tag",
+   "value": "chien_ran"
+  },
+  "level": 2,
+  "reason": "Đồ chiên rán nhiều năng lượng.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R104",
+  "targetType": "benh",
+  "target": "BEO_PHI",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_duong"
+  },
+  "level": 2,
+  "reason": "Đường tự do làm tăng năng lượng nạp vào.",
+  "source": "WHO – Sugars intake guideline 2015"
+ },
+ {
+  "code": "R105",
+  "targetType": "benh",
+  "target": "BEO_PHI",
+  "when": {
+   "kind": "metric",
+   "metric": "fat_g",
+   "op": ">",
+   "value": 30
+  },
+  "level": 2,
+  "reason": "Bữa nhiều chất béo, năng lượng cao.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R106",
+  "targetType": "benh",
+  "target": "BEO_PHI",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia cung cấp nhiều năng lượng rỗng.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R107",
+  "targetType": "benh",
+  "target": "VIEM_TUY",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 1,
+  "reason": "Người viêm tụy mạn cần bỏ hoàn toàn rượu bia.",
+  "source": "ACG – Chronic pancreatitis guideline 2020"
+ },
+ {
+  "code": "R108",
+  "targetType": "benh",
+  "target": "VIEM_TUY",
+  "when": {
+   "kind": "metric",
+   "metric": "fat_g",
+   "op": ">",
+   "value": 20
+  },
+  "level": 2,
+  "reason": "Bữa nhiều chất béo làm tụy phải làm việc nhiều, dễ gây đau.",
+  "source": "ACG – Chronic pancreatitis guideline 2020"
+ },
+ {
+  "code": "R109",
+  "targetType": "benh",
+  "target": "VIEM_TUY",
+  "when": {
+   "kind": "tag",
+   "value": "chien_ran"
+  },
+  "level": 2,
+  "reason": "Đồ chiên rán nhiều chất béo.",
+  "source": "ACG – Chronic pancreatitis guideline 2020"
+ },
+ {
+  "code": "R110",
+  "targetType": "thai_san",
+  "target": "1-40",
+  "when": {
+   "kind": "metric",
+   "metric": "duong_g",
+   "op": ">",
+   "value": 25
+  },
+  "level": 2,
+  "reason": "Nhiều đường làm tăng nguy cơ đái tháo đường thai kỳ và tăng cân quá mức.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R111",
+  "targetType": "cho_con_bu",
+  "target": "0-24",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu đi vào sữa mẹ; nếu uống nên chờ ít nhất 2 giờ mới cho bú.",
+  "source": "CDC – Alcohol and breastfeeding"
+ },
+ {
+  "code": "R112",
+  "targetType": "cho_con_bu",
+  "target": "0-24",
+  "when": {
+   "kind": "tag",
+   "value": "ca_nhieu_thuy_ngan"
+  },
+  "level": 2,
+  "reason": "Thủy ngân trong cá lớn có thể ảnh hưởng trẻ qua sữa mẹ.",
+  "source": "FDA/EPA – Advice about eating fish"
+ },
+ {
+  "code": "R113",
+  "targetType": "thuoc",
+  "target": "CHEN_CANXI",
+  "when": {
+   "kind": "tag",
+   "value": "buoi"
+  },
+  "level": 2,
+  "reason": "Bưởi làm tăng nồng độ một số thuốc chẹn kênh canxi (nhất là felodipine, nifedipine), dễ tụt huyết áp.",
+  "source": "FDA – Grapefruit juice and some drugs"
+ },
+ {
+  "code": "R114",
+  "targetType": "thuoc",
+  "target": "CHEN_CANXI",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu làm tăng tác dụng hạ áp, dễ chóng mặt.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R115",
+  "targetType": "thuoc",
+  "target": "AMIODARONE",
+  "when": {
+   "kind": "tag",
+   "value": "buoi"
+  },
+  "level": 2,
+  "reason": "Bưởi làm tăng nồng độ amiodarone trong máu.",
+  "source": "Nhãn thuốc Amiodarone (FDA)"
+ },
+ {
+  "code": "R116",
+  "targetType": "thuoc",
+  "target": "UC_CHE_MIEN_DICH",
+  "when": {
+   "kind": "tag",
+   "value": "buoi"
+  },
+  "level": 1,
+  "reason": "Bưởi làm tăng mạnh nồng độ cyclosporine/tacrolimus, nguy cơ ngộ độc thuốc.",
+  "source": "Nhãn thuốc Cyclosporine, Tacrolimus (FDA)"
+ },
+ {
+  "code": "R117",
+  "targetType": "thuoc",
+  "target": "UC_CHE_MIEN_DICH",
+  "when": {
+   "kind": "metric",
+   "metric": "kali_mg",
+   "op": ">",
+   "value": 600
+  },
+  "level": 2,
+  "reason": "Thuốc có thể gây tăng kali máu.",
+  "source": "Nhãn thuốc Tacrolimus (FDA)"
+ },
+ {
+  "code": "R118",
+  "targetType": "thuoc",
+  "target": "UC_CHE_MIEN_DICH",
+  "when": {
+   "kind": "tag",
+   "value": "song_tai"
+  },
+  "level": 1,
+  "reason": "Người dùng thuốc ức chế miễn dịch dễ nhiễm khuẩn từ đồ sống, tái.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R119",
+  "targetType": "thuoc",
+  "target": "COLCHICINE",
+  "when": {
+   "kind": "tag",
+   "value": "buoi"
+  },
+  "level": 2,
+  "reason": "Bưởi làm tăng nồng độ colchicine, nguy cơ ngộ độc.",
+  "source": "Nhãn thuốc Colchicine (FDA)"
+ },
+ {
+  "code": "R120",
+  "targetType": "thuoc",
+  "target": "STATIN",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia cùng statin làm tăng nguy cơ tổn thương gan.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R121",
+  "targetType": "thuoc",
+  "target": "WARFARIN",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu làm thay đổi INR, tăng nguy cơ chảy máu.",
+  "source": "Nhãn thuốc Warfarin (FDA)"
+ },
+ {
+  "code": "R122",
+  "targetType": "thuoc",
+  "target": "LITHIUM",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 1500
+  },
+  "level": 2,
+  "reason": "Thay đổi đột ngột lượng muối làm thay đổi nồng độ lithium; nên giữ lượng muối ổn định.",
+  "source": "Nhãn thuốc Lithium (FDA)"
+ },
+ {
+  "code": "R123",
+  "targetType": "thuoc",
+  "target": "LITHIUM",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu làm tăng tác dụng an thần.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R124",
+  "targetType": "thuoc",
+  "target": "ISONIAZID",
+  "when": {
+   "kind": "tag",
+   "value": "len_men"
+  },
+  "level": 2,
+  "reason": "Isoniazid có thể gây phản ứng với thực phẩm giàu tyramine (đỏ bừng, đau đầu, tim đập nhanh).",
+  "source": "Nhãn thuốc Isoniazid (FDA)"
+ },
+ {
+  "code": "R125",
+  "targetType": "thuoc",
+  "target": "ISONIAZID",
+  "when": {
+   "kind": "tag",
+   "value": "giau_histamin"
+  },
+  "level": 2,
+  "reason": "Cá ngừ, cá thu giàu histamine có thể gây phản ứng khi dùng isoniazid.",
+  "source": "Nhãn thuốc Isoniazid (FDA)"
+ },
+ {
+  "code": "R126",
+  "targetType": "thuoc",
+  "target": "ISONIAZID",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu tăng nguy cơ viêm gan do thuốc.",
+  "source": "Nhãn thuốc Isoniazid (FDA)"
+ },
+ {
+  "code": "R127",
+  "targetType": "thuoc",
+  "target": "LINEZOLID",
+  "when": {
+   "kind": "tag",
+   "value": "len_men"
+  },
+  "level": 2,
+  "reason": "Linezolid ức chế MAO nhẹ; tránh ăn nhiều thực phẩm giàu tyramine.",
+  "source": "Nhãn thuốc Linezolid (FDA)"
+ },
+ {
+  "code": "R128",
+  "targetType": "thuoc",
+  "target": "MAOI",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Một số loại bia, rượu chứa tyramine.",
+  "source": "Nhãn thuốc nhóm MAOI"
+ },
+ {
+  "code": "R129",
+  "targetType": "thuoc",
+  "target": "METRONIDAZOLE",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 1,
+  "reason": "Rượu gây nôn, đỏ bừng, tim nhanh; tránh rượu trong và đến 3 ngày sau khi dùng thuốc.",
+  "source": "Nhãn thuốc Metronidazole (FDA)"
+ },
+ {
+  "code": "R130",
+  "targetType": "thuoc",
+  "target": "DISULFIRAM",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 1,
+  "reason": "Disulfiram gây phản ứng rất nặng khi gặp rượu, kể cả lượng nhỏ trong thức ăn.",
+  "source": "Nhãn thuốc Disulfiram (FDA)"
+ },
+ {
+  "code": "R131",
+  "targetType": "thuoc",
+  "target": "AN_THAN",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 1,
+  "reason": "Rượu cùng thuốc an thần có thể gây ức chế hô hấp, nguy hiểm tính mạng.",
+  "source": "FDA – Cảnh báo đóng khung nhóm benzodiazepine"
+ },
+ {
+  "code": "R132",
+  "targetType": "thuoc",
+  "target": "PARACETAMOL",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Uống rượu thường xuyên khi dùng paracetamol tăng nguy cơ tổn thương gan.",
+  "source": "Nhãn thuốc Acetaminophen (FDA)"
+ },
+ {
+  "code": "R133",
+  "targetType": "thuoc",
+  "target": "SULFONYLUREA",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu tăng nguy cơ hạ đường huyết.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R134",
+  "targetType": "thuoc",
+  "target": "INSULIN",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu tăng nguy cơ hạ đường huyết, nhất là khi đói.",
+  "source": "ADA – Standards of Care in Diabetes"
+ },
+ {
+  "code": "R135",
+  "targetType": "thuoc",
+  "target": "CORTICOID",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 800
+  },
+  "level": 2,
+  "reason": "Corticoid gây giữ muối nước; nên ăn nhạt.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R136",
+  "targetType": "thuoc",
+  "target": "CORTICOID",
+  "when": {
+   "kind": "metric",
+   "metric": "duong_g",
+   "op": ">",
+   "value": 15
+  },
+  "level": 2,
+  "reason": "Corticoid làm tăng đường huyết.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R137",
+  "targetType": "thuoc",
+  "target": "BISPHOSPHONATE",
+  "when": {
+   "kind": "allergen",
+   "value": "SUA"
+  },
+  "level": 2,
+  "reason": "Uống thuốc lúc đói với nước lọc; ăn sữa sau ít nhất 30 phút.",
+  "source": "Nhãn thuốc Alendronate (FDA)"
+ },
+ {
+  "code": "R138",
+  "targetType": "thuoc",
+  "target": "SAT",
+  "when": {
+   "kind": "allergen",
+   "value": "SUA"
+  },
+  "level": 2,
+  "reason": "Canxi trong sữa làm giảm hấp thu sắt; uống cách nhau khoảng 2 giờ.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R139",
+  "targetType": "thuoc",
+  "target": "LEVODOPA",
+  "when": {
+   "kind": "metric",
+   "metric": "protein_g",
+   "op": ">",
+   "value": 30
+  },
+  "level": 2,
+  "reason": "Bữa nhiều đạm làm giảm hấp thu levodopa; nên chia đều đạm trong ngày.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R140",
+  "targetType": "thuoc",
+  "target": "KALI_BO_SUNG",
+  "when": {
+   "kind": "metric",
+   "metric": "kali_mg",
+   "op": ">",
+   "value": 600
+  },
+  "level": 2,
+  "reason": "Đang bổ sung kali, tránh dồn nhiều kali vào một bữa.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R141",
+  "targetType": "thuoc",
+  "target": "KALI_BO_SUNG",
+  "when": {
+   "kind": "tag",
+   "value": "giau_kali"
+  },
+  "level": 2,
+  "reason": "Nguyên liệu giàu kali.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R142",
+  "targetType": "thuoc",
+  "target": "ACEI_ARB",
+  "when": {
+   "kind": "tag",
+   "value": "giau_kali"
+  },
+  "level": 2,
+  "reason": "Nguyên liệu giàu kali; thuốc có thể làm tăng kali máu.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R143",
+  "targetType": "thuoc",
+  "target": "LOI_TIEU_GIU_K",
+  "when": {
+   "kind": "tag",
+   "value": "giau_kali"
+  },
+  "level": 2,
+  "reason": "Nguyên liệu giàu kali; thuốc giữ kali, dễ tăng kali máu.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R144",
+  "targetType": "thuoc",
+  "target": "NSAIDS",
+  "when": {
+   "kind": "metric",
+   "metric": "natri_mg",
+   "op": ">",
+   "value": 800
+  },
+  "level": 2,
+  "reason": "NSAIDs gây giữ muối nước, có thể làm tăng huyết áp.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R145",
+  "targetType": "thuoc",
+  "target": "METHOTREXATE",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu tăng nguy cơ độc gan của methotrexate.",
+  "source": "Nhãn thuốc Methotrexate (FDA)"
+ },
+ {
+  "code": "R146",
+  "targetType": "thuoc",
+  "target": "SSRI",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu làm tăng tác dụng an thần và có thể làm nặng trầm cảm.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R147",
+  "targetType": "thuoc",
+  "target": "ALLOPURINOL",
+  "when": {
+   "kind": "tag",
+   "value": "co_con"
+  },
+  "level": 2,
+  "reason": "Rượu bia làm tăng acid uric, giảm hiệu quả điều trị.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R148",
+  "targetType": "thuoc",
+  "target": "ALLOPURINOL",
+  "when": {
+   "kind": "tag",
+   "value": "noi_tang"
+  },
+  "level": 2,
+  "reason": "Nội tạng giàu purin.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R149",
+  "targetType": "thuoc",
+  "target": "ALLOPURINOL",
+  "when": {
+   "kind": "tag",
+   "value": "nhieu_purin"
+  },
+  "level": 2,
+  "reason": "Thực phẩm giàu purin làm giảm hiệu quả hạ acid uric.",
+  "source": "Cần bổ sung nguồn"
+ },
+ {
+  "code": "R150",
+  "targetType": "thuoc",
+  "target": "LEVOTHYROXINE",
+  "when": {
+   "kind": "metric",
+   "metric": "chat_xo_g",
+   "op": ">",
+   "value": 10
+  },
+  "level": 2,
+  "reason": "Bữa nhiều chất xơ có thể giảm hấp thu thuốc; uống thuốc lúc đói.",
+  "source": "Nhãn thuốc Levothyroxine (FDA)"
+ },
+ {
+  "code": "R151",
+  "targetType": "benh",
+  "target": "STM",
+  "when": {
+   "kind": "tag",
+   "value": "noi_tang"
+  },
+  "level": 2,
+  "reason": "Nội tạng giàu phospho và purin.",
+  "source": "KDIGO – CKD-MBD guideline"
+ }
+]

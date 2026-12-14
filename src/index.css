@@ -983,3 +983,9 @@ select {
   .profile-card .large-avatar { width: 72px; height: 72px; margin-top: -36px; font-size: 24px; }
   .profile-cover { height: 88px; }
 }
+
+/* Cảnh báo y khoa Cấp 1 (Đỏ) — Rule Engine */
+.warn-badge.danger { color: #b3261e; background: #fde7e4; }
+.caution-dot.danger { background: #d64533; }
+ul.food-popover-warn { padding-left: 26px; display: grid; gap: 4px; }
+.food-popover-warn.danger { color: #b3261e; background: #fde7e4; }

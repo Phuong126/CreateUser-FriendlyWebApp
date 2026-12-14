@@ -1,0 +1,182 @@
+[
+ {
+  "code": "WARFARIN",
+  "name": "Warfarin",
+  "ingredients": "Warfarin",
+  "group": "Chống đông"
+ },
+ {
+  "code": "STATIN",
+  "name": "Statin (simvastatin, atorvastatin, lovastatin)",
+  "ingredients": "Simvastatin, atorvastatin, lovastatin",
+  "group": "Hạ mỡ máu"
+ },
+ {
+  "code": "METFORMIN",
+  "name": "Metformin",
+  "ingredients": "Metformin",
+  "group": "Hạ đường huyết"
+ },
+ {
+  "code": "NSAIDS",
+  "name": "Thuốc giảm đau chống viêm không steroid",
+  "ingredients": "Ibuprofen, diclofenac, naproxen",
+  "group": "Giảm đau – kháng viêm"
+ },
+ {
+  "code": "MAOI",
+  "name": "Thuốc ức chế MAO",
+  "ingredients": "Phenelzine, tranylcypromine, selegiline",
+  "group": "Chống trầm cảm / Parkinson"
+ },
+ {
+  "code": "ACEI_ARB",
+  "name": "Ức chế men chuyển / chẹn thụ thể angiotensin",
+  "ingredients": "Enalapril, losartan…",
+  "group": "Huyết áp"
+ },
+ {
+  "code": "LOI_TIEU_GIU_K",
+  "name": "Lợi tiểu giữ kali",
+  "ingredients": "Spironolactone",
+  "group": "Huyết áp / suy tim"
+ },
+ {
+  "code": "LEVOTHYROXINE",
+  "name": "Levothyroxine",
+  "ingredients": "Levothyroxine",
+  "group": "Hormone tuyến giáp"
+ },
+ {
+  "code": "TETRA_QUINO",
+  "name": "Kháng sinh tetracyclin / quinolon",
+  "ingredients": "Doxycycline, ciprofloxacin",
+  "group": "Kháng sinh"
+ },
+ {
+  "code": "ALLOPURINOL",
+  "name": "Allopurinol",
+  "ingredients": "Allopurinol",
+  "group": "Gout"
+ },
+ {
+  "code": "CHEN_CANXI",
+  "name": "Thuốc chẹn kênh canxi",
+  "ingredients": "Felodipine, nifedipine, amlodipine",
+  "group": "Huyết áp"
+ },
+ {
+  "code": "AMIODARONE",
+  "name": "Amiodarone",
+  "ingredients": "Amiodarone",
+  "group": "Chống loạn nhịp"
+ },
+ {
+  "code": "UC_CHE_MIEN_DICH",
+  "name": "Thuốc ức chế miễn dịch",
+  "ingredients": "Cyclosporine, tacrolimus",
+  "group": "Chống thải ghép"
+ },
+ {
+  "code": "COLCHICINE",
+  "name": "Colchicine",
+  "ingredients": "Colchicine",
+  "group": "Gout"
+ },
+ {
+  "code": "LITHIUM",
+  "name": "Lithium",
+  "ingredients": "Lithium carbonate",
+  "group": "Rối loạn lưỡng cực"
+ },
+ {
+  "code": "ISONIAZID",
+  "name": "Isoniazid",
+  "ingredients": "Isoniazid",
+  "group": "Kháng lao"
+ },
+ {
+  "code": "LINEZOLID",
+  "name": "Linezolid",
+  "ingredients": "Linezolid",
+  "group": "Kháng sinh"
+ },
+ {
+  "code": "METRONIDAZOLE",
+  "name": "Metronidazole / tinidazole",
+  "ingredients": "Metronidazole, tinidazole",
+  "group": "Kháng sinh – kháng ký sinh trùng"
+ },
+ {
+  "code": "DISULFIRAM",
+  "name": "Disulfiram",
+  "ingredients": "Disulfiram",
+  "group": "Cai rượu"
+ },
+ {
+  "code": "AN_THAN",
+  "name": "Thuốc an thần, gây ngủ",
+  "ingredients": "Diazepam, alprazolam, zolpidem",
+  "group": "Thần kinh"
+ },
+ {
+  "code": "PARACETAMOL",
+  "name": "Paracetamol",
+  "ingredients": "Paracetamol (acetaminophen)",
+  "group": "Giảm đau – hạ sốt"
+ },
+ {
+  "code": "SULFONYLUREA",
+  "name": "Sulfonylurea",
+  "ingredients": "Gliclazide, glimepiride",
+  "group": "Hạ đường huyết"
+ },
+ {
+  "code": "INSULIN",
+  "name": "Insulin",
+  "ingredients": "Insulin các loại",
+  "group": "Hạ đường huyết"
+ },
+ {
+  "code": "CORTICOID",
+  "name": "Corticoid đường uống",
+  "ingredients": "Prednisolone, methylprednisolone",
+  "group": "Kháng viêm"
+ },
+ {
+  "code": "BISPHOSPHONATE",
+  "name": "Bisphosphonate",
+  "ingredients": "Alendronate, risedronate",
+  "group": "Loãng xương"
+ },
+ {
+  "code": "SAT",
+  "name": "Viên sắt",
+  "ingredients": "Sắt sulfat, sắt fumarat",
+  "group": "Bổ sung khoáng chất"
+ },
+ {
+  "code": "LEVODOPA",
+  "name": "Levodopa",
+  "ingredients": "Levodopa/carbidopa",
+  "group": "Parkinson"
+ },
+ {
+  "code": "KALI_BO_SUNG",
+  "name": "Kali bổ sung",
+  "ingredients": "Kali clorua",
+  "group": "Bổ sung khoáng chất"
+ },
+ {
+  "code": "METHOTREXATE",
+  "name": "Methotrexate",
+  "ingredients": "Methotrexate",
+  "group": "Ức chế miễn dịch / ung thư"
+ },
+ {
+  "code": "SSRI",
+  "name": "Thuốc chống trầm cảm SSRI",
+  "ingredients": "Sertraline, fluoxetine, escitalopram",
+  "group": "Thần kinh"
+ }
+]

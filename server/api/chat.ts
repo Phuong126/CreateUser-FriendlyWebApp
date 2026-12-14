@@ -1,0 +1,134 @@
+// POST /api/chat — chuyển câu hỏi của người dùng tới Gemini.
+// Chạy được trên Vercel (Root Directory = server) hoặc local bằng `pnpm dev`.
+//
+// Bảo mật:
+// - Khóa GEMINI_API_KEY chỉ nằm trên server (biến môi trường), không bao giờ gửi về trình duyệt.
+// - CORS chỉ cho các origin trong ALLOWED_ORIGIN (+ localhost khi chạy thử).
+// - Giới hạn số lần gọi theo IP; kiểm tra kích thước và kiểu dữ liệu đầu vào.
+// - Không lưu, không ghi log nội dung câu hỏi hay hồ sơ sức khỏe.
+
+type Turn = { role: 'user' | 'model'; text: string }
+type ChatBody = {
+  messages: Turn[]
+  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number }
+}
+
+const MAX_MESSAGES = 12
+const MAX_TEXT = 1000
+const RATE_LIMIT = { windowMs: 60_000, max: 10 }
+
+const SYSTEM_PROMPT = `Bạn là Nutri, trợ lý dinh dưỡng của web NutriMate (Việt Nam).
+- Trả lời bằng tiếng Việt, ngắn gọn (tối đa khoảng 120 từ), thân thiện.
+- Chỉ tư vấn về dinh dưỡng, thực đơn, món ăn Việt Nam và thói quen ăn uống.
+- Luôn tôn trọng dị ứng và bệnh lý người dùng cung cấp; không gợi ý món có thành phần dị ứng.
+- Không chẩn đoán bệnh, không kê đơn hay đổi liều thuốc. Với triệu chứng bất thường hoặc câu hỏi về thuốc, khuyên hỏi bác sĩ.
+- Nếu câu hỏi ngoài phạm vi dinh dưỡng, lịch sự từ chối và quay lại chủ đề.`
+
+// ---------- Kiểm tra dữ liệu đầu vào ----------
+const isStr = (v: unknown, max: number): v is string => typeof v === 'string' && v.trim().length > 0 && v.length <= max
+const isStrList = (v: unknown) => Array.isArray(v) && v.length <= 30 && v.every((x) => isStr(x, 80))
+const isNum = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 10000
+
+function parseBody(raw: unknown): ChatBody | null {
+  if (!raw || typeof raw !== 'object') return null
+  const { messages, context } = raw as Record<string, unknown>
+  if (!Array.isArray(messages) || messages.length === 0 || messages.length > MAX_MESSAGES) return null
+  for (const m of messages) {
+    if (!m || typeof m !== 'object') return null
+    const { role, text } = m as Record<string, unknown>
+    if ((role !== 'user' && role !== 'model') || !isStr(text, MAX_TEXT)) return null
+  }
+  if ((messages[messages.length - 1] as Turn).role !== 'user') return null
+  if (context !== undefined) {
+    if (!context || typeof context !== 'object') return null
+    const c = context as Record<string, unknown>
+    if (c.allergies !== undefined && !isStrList(c.allergies)) return null
+    if (c.conditions !== undefined && !isStrList(c.conditions)) return null
+    if (c.dayKcal !== undefined && !isNum(c.dayKcal)) return null
+    if (c.targetKcal !== undefined && !isNum(c.targetKcal)) return null
+  }
+  return raw as ChatBody
+}
+
+// ---------- CORS ----------
+function allowedOrigin(origin: string | null) {
+  if (!origin) return null
+  const list = (process.env.ALLOWED_ORIGIN ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  if (list.includes(origin)) return origin
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin
+  return null
+}
+
+function corsHeaders(origin: string | null): Record<string, string> {
+  const allowed = allowedOrigin(origin)
+  return allowed
+    ? { 'Access-Control-Allow-Origin': allowed, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600', Vary: 'Origin' }
+    : { Vary: 'Origin' }
+}
+
+// ---------- Giới hạn tần suất (theo từng phiên bản server; đủ để chống spam cơ bản) ----------
+const hits = new Map<string, number[]>()
+function rateLimited(ip: string) {
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_LIMIT.windowMs)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 5000) hits.clear()
+  return recent.length > RATE_LIMIT.max
+}
+
+const json = (status: number, data: unknown, headers: Record<string, string>) =>
+  new Response(JSON.stringify(data), { status, headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } })
+
+export function OPTIONS(request: Request) {
+  const headers = corsHeaders(request.headers.get('origin'))
+  return new Response(null, { status: headers['Access-Control-Allow-Origin'] ? 204 : 403, headers })
+}
+
+export async function POST(request: Request) {
+  const origin = request.headers.get('origin')
+  const headers = corsHeaders(origin)
+  if (!headers['Access-Control-Allow-Origin']) return json(403, { error: 'Origin không được phép.' }, headers)
+
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local'
+  if (rateLimited(ip)) return json(429, { error: 'Bạn hỏi hơi nhanh, đợi một chút rồi thử lại nhé.' }, headers)
+
+  const key = process.env.GEMINI_API_KEY
+  if (!key) return json(503, { error: 'Server chưa cấu hình GEMINI_API_KEY.' }, headers)
+
+  if (Number(request.headers.get('content-length') ?? 0) > 20_000) return json(413, { error: 'Yêu cầu quá lớn.' }, headers)
+  let body: ChatBody | null = null
+  try { body = parseBody(await request.json()) } catch { body = null }
+  if (!body) return json(400, { error: 'Dữ liệu gửi lên không hợp lệ.' }, headers)
+
+  const c = body.context ?? {}
+  const contextLines = [
+    c.allergies?.length ? `Dị ứng: ${c.allergies.join(', ')}` : '',
+    c.conditions?.length ? `Bệnh lý nền: ${c.conditions.join(', ')}` : '',
+    c.dayKcal !== undefined ? `Calo thực đơn hôm nay: ${Math.round(c.dayKcal)} kcal` : '',
+    c.targetKcal !== undefined ? `Mục tiêu calo: ${Math.round(c.targetKcal)} kcal/ngày` : '',
+  ].filter(Boolean)
+
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (contextLines.length ? `\n\nThông tin người dùng:\n${contextLines.join('\n')}` : '') }] },
+        contents: body.messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+        generationConfig: { maxOutputTokens: 600, temperature: 0.6 },
+      }),
+      signal: AbortSignal.timeout(25_000),
+    })
+    if (!res.ok) {
+      console.error('Gemini lỗi', res.status) // chỉ ghi mã lỗi, không ghi nội dung
+      return json(502, { error: 'Trợ lý đang bận, thử lại sau nhé.' }, headers)
+    }
+    const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] }
+    const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('').trim()
+    return json(200, { reply: reply || 'Mình chưa có câu trả lời phù hợp, bạn hỏi lại theo cách khác nhé.' }, headers)
+  } catch {
+    return json(504, { error: 'Không kết nối được trợ lý, thử lại sau nhé.' }, headers)
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "nutrimate-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Backend NutriMate: proxy chatbot Gemini (deploy riêng, không chạy trên figma.site)",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env dev.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
