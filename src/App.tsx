@@ -1,6 +1,7 @@
 import { DragEvent, FocusEvent, FormEvent, MouseEvent, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { allergens as allergenList, conditions as conditionList, dishes, drugCodesFromText, ingredientByCode, type Dish } from './data'
-import { bmiAsian } from './logic/nutrition'
+import { ACTIVITY_LEVELS, MIN_KCAL, ageFrom, bmiAsian, bmr, isValidHeight, isValidWeight, palOf, planGoal, tdee, type GoalType, type Sex } from './logic/nutrition'
+import { SHARE_PARAM, decodeShare, printShoppingList, shareUrl, shoppingList, type SharedMenu } from './logic/menu'
 import { checkDish, type HealthProfile, type SafetyLevel, type Warning } from './logic/ruleEngine'
 import { askNutri, chatAvailable, type ChatTurn } from './api/chat'
 
@@ -112,7 +113,29 @@ const baseMeals = [
 ]
 
 type Safety = { level: SafetyLevel; warnings: Warning[]; safe: boolean }
-type Food = { name: string; image: string; detail: string; kcal: number; protein: number; carb: number; fat: number; time?: number; meta?: string } & Safety
+
+const dishByCode = new Map(dishes.map((dish) => [dish.code, dish]))
+const toNumber = (value: string) => parseFloat(String(value).replace(',', '.'))
+const fmt = (value: number) => Math.round(value).toLocaleString('vi-VN')
+/** Ngày theo giờ máy (không dùng toISOString vì lệch múi giờ UTC+7) */
+const dateKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+function loadJson<T>(key: string): T | null {
+  try { return JSON.parse(localStorage.getItem(key) || 'null') as T | null } catch { return null }
+}
+function saveJson(key: string, value: unknown) {
+  try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* bộ nhớ không khả dụng */ }
+}
+
+const defaultProfile = {
+  name: 'Ngọc Anh', birth: '1997-08-18', gender: 'Nữ', phone: '0912 345 678',
+  height: '162', weight: '62.4', activity: 'Vận động vừa', goal: 'Giảm cân',
+  targetWeight: '59', goalDays: '90', medicine: 'Không sử dụng', allergyNote: '', pregnancy: 'Không áp dụng', pregnancyTime: '20',
+}
+type ProfileData = typeof defaultProfile
+type SavedProfile = Partial<ProfileData> & { conditions?: string[]; allergies?: string[] }
+const savedProfile = loadJson<SavedProfile>('nutrimate-profile')
+type Food = { code: string; name: string; image: string; detail: string; kcal: number; protein: number; carb: number; fat: number; time?: number; meta?: string } & Safety
 
 const LEVEL_LABEL: Record<SafetyLevel, string> = { 1: 'Không phù hợp', 2: 'Cần lưu ý', 3: 'An toàn' }
 const badgeClass = (level: SafetyLevel) => (level === 1 ? 'warn-badge danger' : 'warn-badge')
@@ -186,7 +209,7 @@ function FoodPopover({ hover }: { hover: NonNullable<HoverState> }) {
 }
 
 function App() {
-  const [activeDay, setActiveDay] = useState(0)
+  const [activeDay, setActiveDay] = useState(() => (new Date().getDay() + 6) % 7)
   const [activeNav, setActiveNav] = useState('Thực đơn')
   const [message, setMessage] = useState('')
   const [chat, setChat] = useState<ChatTurn[]>([])
@@ -197,23 +220,28 @@ function App() {
   const [foodQuery, setFoodQuery] = useState('')
   const [foodCategory, setFoodCategory] = useState('Tất cả')
   const [addedMeals, setAddedMeals] = useState<string[]>([])
-  const [goal, setGoal] = useState('Giảm cân')
+  const [goalDraft, setGoalDraft] = useState({ goal: 'Giảm cân' as GoalType, kg: 3, weeks: 12 })
+  const [sharedMenu, setSharedMenu] = useState<SharedMenu | null>(() => {
+    const code = new URLSearchParams(window.location.search).get(SHARE_PARAM)
+    return code ? decodeShare(code, new Set(dishByCode.keys())) : null
+  })
+  const [profileBackup, setProfileBackup] = useState<{ profileData: ProfileData; conditions: string[]; allergies: string[] } | null>(null)
   const [mealView, setMealView] = useState<'day' | 'week'>('day')
   const [weekOffset, setWeekOffset] = useState(0)
   const [dragQuery, setDragQuery] = useState('')
   const [dragFilter, setDragFilter] = useState('Tất cả')
   const [draggedMeal, setDraggedMeal] = useState('')
   const [dropTarget, setDropTarget] = useState('')
-  const [scheduledDrops, setScheduledDrops] = useState<Record<string, string>>({})
+  // Thực đơn đã xếp: khóa `${ngày}-${ô}` → tên món. Lưu trên máy.
+  const [scheduledDrops, setScheduledDrops] = useState<Record<string, string>>(() => loadJson<Record<string, string>>('nutrimate-menu') ?? {})
   const [progressRange, setProgressRange] = useState('30 ngày')
   const [profileTab, setProfileTab] = useState('Sức khỏe')
   const [profileEditing, setProfileEditing] = useState(false)
-  const [conditions, setConditions] = useState(['Tăng huyết áp'])
-  const [allergies, setAllergies] = useState(['Đậu phộng', 'Động vật giáp xác'])
-  const [profileData, setProfileData] = useState({
-    name: 'Ngọc Anh', birth: '1997-08-18', gender: 'Nữ', phone: '0912 345 678',
-    height: '162', weight: '62.4', activity: 'Vận động vừa', goal: 'Giảm cân',
-    targetWeight: '59', medicine: 'Không sử dụng', pregnancy: 'Không áp dụng', pregnancyTime: '20',
+  const [conditions, setConditions] = useState<string[]>(savedProfile?.conditions ?? ['Tăng huyết áp'])
+  const [allergies, setAllergies] = useState<string[]>(savedProfile?.allergies ?? ['Đậu phộng', 'Động vật giáp xác'])
+  const [profileData, setProfileData] = useState<ProfileData>(() => {
+    const { conditions: _c, allergies: _a, ...rest } = savedProfile ?? {}
+    return { ...defaultProfile, ...rest }
   })
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogCategory, setCatalogCategory] = useState('Tất cả')
@@ -228,16 +256,23 @@ function App() {
     }
   })
 
-  const days = useMemo(() => Array.from({ length: 7 }, (_, index) => {
-    const value = new Date(2025, 5, 16 + weekOffset * 7 + index)
-    return {
-      label: index === 6 ? 'CN' : `Th ${index + 2}`,
-      date: value.getDate(),
-      month: value.getMonth() + 1,
-      year: value.getFullYear(),
-      key: value.toISOString().slice(0, 10),
-    }
-  }), [weekOffset])
+  const days = useMemo(() => {
+    const today = new Date()
+    const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7) + weekOffset * 7)
+    return Array.from({ length: 7 }, (_, index) => {
+      const value = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + index)
+      return {
+        label: index === 6 ? 'CN' : `Th ${index + 2}`,
+        date: value.getDate(),
+        month: value.getMonth() + 1,
+        year: value.getFullYear(),
+        key: dateKey(value),
+        isToday: dateKey(value) === dateKey(today),
+      }
+    })
+  }, [weekOffset])
+  const dm = (day: { date: number; month: number }) => `${day.date}/${String(day.month).padStart(2, '0')}`
+  const dayKey = days[activeDay].key
 
   // Hồ sơ sức khỏe → mã để đối chiếu với Rule Engine (chạy trên máy, không gửi đi)
   const healthProfile = useMemo<HealthProfile>(() => {
@@ -251,10 +286,15 @@ function App() {
     }
   }, [conditions, allergies, profileData.medicine, profileData.pregnancy, profileData.pregnancyTime])
 
+  // Dị ứng ghi tự do (VD "dứa, nấm"): món có nguyên liệu trùng tên bị chặn như Cấp 1
+  const customAllergyTerms = useMemo(() => profileData.allergyNote.split(',').map((t) => t.trim().toLowerCase()).filter((t) => t.length >= 2), [profileData.allergyNote])
   const safetyByCode = useMemo(() => new Map(dishes.map((dish) => {
-    const { level, warnings } = checkDish(dish, healthProfile)
+    const result = checkDish(dish, healthProfile)
+    const hit = dish.recipe.map((r) => ingredientByCode.get(r.ingredient)?.name).find((n) => n && customAllergyTerms.some((t) => n.toLowerCase().includes(t)))
+    const warnings: Warning[] = hit ? [{ rule: 'TU_KHAI', level: 1, reason: `Món có ${hit.toLowerCase()} — bạn đã khai báo dị ứng.` }, ...result.warnings] : result.warnings
+    const level: SafetyLevel = hit ? 1 : result.level
     return [dish.code, { level, warnings, safe: level === 3 }]
-  })), [healthProfile])
+  })), [healthProfile, customAllergyTerms])
   const withSafety = <T extends Meal>(meal: T): T & Safety => ({ ...meal, ...safetyByCode.get(meal.code)! })
   const library = useMemo(() => libraryMeals.map(withSafety), [safetyByCode])
   const planMeals = useMemo(() => baseMeals.map(withSafety), [safetyByCode])
@@ -267,16 +307,35 @@ function App() {
     return base && foodFromBase(base)
   }
 
-  // Tổng calo / macro của ngày đang xem (bữa chính + bữa phụ đã xếp)
-  const dayFoods = planMeals.flatMap((meal, index) => {
-    const main = scheduledDrops[`${activeDay}-main-${index}`]
-    const snack = scheduledDrops[`${activeDay}-snack-${index}`]
-    return [(main && foodByName(main)) || foodFromBase(meal), snack ? foodByName(snack) : undefined]
-  }).filter((food): food is Food => Boolean(food))
-  const totals = dayFoods.reduce((a, m) => ({
+  // Các món của một ngày theo thứ tự ô: sáng, phụ, trưa, phụ, tối
+  const mealsOfDay = (key: string) => planMeals.flatMap((meal, index) => {
+    const main = scheduledDrops[`${key}-main-${index}`]
+    const snack = scheduledDrops[`${key}-snack-${index}`]
+    const items: { slot: string; food: Food | undefined }[] = [{ slot: meal.type, food: (main && foodByName(main)) || foodFromBase(meal) }]
+    if (index < planMeals.length - 1) items.push({ slot: 'Bữa phụ', food: snack ? foodByName(snack) : undefined })
+    return items
+  })
+  const sumFoods = (foods: Food[]) => foods.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
   }), { kcal: 0, protein: 0, carb: 0, fat: 0 })
-  const targets = { kcal: 1850, protein: 120, carb: 210, fat: 62 }
+  const foodsOf = (key: string) => mealsOfDay(key).map((m) => m.food).filter((food): food is Food => Boolean(food))
+  const totals = sumFoods(foodsOf(dayKey))
+
+  // Lộ trình: BMR (Mifflin-St Jeor) → TDEE theo mức vận động → calo mục tiêu theo Goal Setter
+  const sex: Sex = profileData.gender === 'Nam' ? 'Nam' : 'Nữ'
+  const bodyWeight = toNumber(profileData.weight)
+  const bodyHeight = toNumber(profileData.height)
+  const age = ageFrom(profileData.birth)
+  const metricsValid = isValidWeight(bodyWeight) && isValidHeight(bodyHeight) && age !== null && age >= 10 && age <= 110
+  const bmrValue = metricsValid ? bmr(sex, bodyWeight, bodyHeight, age) : 0
+  const tdeeValue = metricsValid ? tdee(bmrValue, palOf(profileData.activity)) : 0
+  const goalKg = Math.abs(bodyWeight - toNumber(profileData.targetWeight)) || 0
+  const plan = metricsValid ? planGoal(profileData.goal as GoalType, tdeeValue, sex, goalKg, Number(profileData.goalDays) || 90) : null
+  const dailyKcal = plan ? Math.max(plan.dailyKcal, MIN_KCAL[sex]) : 1850
+  // Chia macro: đạm 20%, tinh bột 50%, chất béo 30% năng lượng
+  const targets = { kcal: dailyKcal, protein: Math.round((dailyKcal * 0.2) / 4), carb: Math.round((dailyKcal * 0.5) / 4), fat: Math.round((dailyKcal * 0.3) / 9) }
+  const draftPlan = metricsValid ? planGoal(goalDraft.goal, tdeeValue, sex, goalDraft.goal === 'Giữ cân' ? 0 : goalDraft.kg, goalDraft.weeks * 7) : null
+
   const pct = (value: number, target: number) => `${Math.min((value / target) * 100, 100)}%`
 
   /** Cảnh báo Cấp 1 (Đỏ) chặn thao tác thêm món. */
@@ -360,7 +419,7 @@ function App() {
     const reason = blockedReason(name)
     if (reason) { notify(`Không thể thêm ${name}: ${reason}`); return }
     setAddedMeals((items) => [...items, name])
-    notify(`Đã thêm ${name} vào ${days[activeDay].label}`)
+    quickScheduleMeal(name)
   }
 
   const draggableMeals = library.filter((meal) => {
@@ -382,7 +441,7 @@ function App() {
     if (!mealName) return
     const reason = blockedReason(mealName)
     if (reason) { setDraggedMeal(''); setDropTarget(''); notify(`Không thể xếp ${mealName}: ${reason}`); return }
-    setScheduledDrops((current) => ({ ...current, [`${activeDay}-${slot}`]: mealName }))
+    setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: mealName }))
     setDraggedMeal('')
     setDropTarget('')
     notify(`Đã xếp ${mealName} vào ${label}`)
@@ -391,16 +450,103 @@ function App() {
   const quickScheduleMeal = (mealName: string) => {
     const reason = blockedReason(mealName)
     if (reason) { notify(`Không thể thêm ${mealName}: ${reason}`); return }
-    const firstEmptySnack = ['snack-0', 'snack-1'].find((slot) => !scheduledDrops[`${activeDay}-${slot}`])
+    const firstEmptySnack = ['snack-0', 'snack-1'].find((slot) => !scheduledDrops[`${dayKey}-${slot}`])
     const slot = firstEmptySnack || 'snack-0'
-    setScheduledDrops((current) => ({ ...current, [`${activeDay}-${slot}`]: mealName }))
+    setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: mealName }))
     notify(`Đã thêm nhanh ${mealName} vào bữa phụ`)
   }
 
+  const persistProfile = (data: ProfileData) => saveJson('nutrimate-profile', { ...data, conditions, allergies })
+
   const saveProfile = () => {
-    localStorage.setItem('nutrimate-profile', JSON.stringify({ ...profileData, conditions, allergies }))
+    if (!isValidHeight(bodyHeight)) { notify('Chiều cao phải từ 50 đến 250 cm'); return }
+    if (!isValidWeight(bodyWeight)) { notify('Cân nặng phải từ 20 đến 250 kg'); return }
+    if (!isValidWeight(toNumber(profileData.targetWeight))) { notify('Cân nặng mục tiêu phải từ 20 đến 250 kg'); return }
+    if (age === null || age < 10 || age > 110) { notify('Ngày sinh chưa hợp lệ'); return }
+    if (plan?.status === 'block') { notify(plan.message); return }
+    persistProfile(profileData)
     setProfileEditing(false)
+    setProfileBackup(null)
     notify('Đã lưu hồ sơ an toàn trên thiết bị')
+  }
+
+  const startEditProfile = () => {
+    setProfileBackup({ profileData, conditions, allergies })
+    setProfileEditing(true)
+  }
+  const cancelEditProfile = () => {
+    if (profileBackup) {
+      setProfileData(profileBackup.profileData)
+      setConditions(profileBackup.conditions)
+      setAllergies(profileBackup.allergies)
+    }
+    setProfileBackup(null)
+    setProfileEditing(false)
+  }
+
+  useEffect(() => { saveJson('nutrimate-menu', scheduledDrops) }, [scheduledDrops])
+
+  // ---------- Lộ trình ----------
+  const openGoal = () => {
+    const weeks = Math.min(52, Math.max(1, Math.round((Number(profileData.goalDays) || 84) / 7)))
+    setGoalDraft({ goal: profileData.goal as GoalType, kg: Math.min(20, Math.max(0.5, Math.round(goalKg * 2) / 2 || 3)), weeks })
+    setShowGoal(true)
+  }
+  const saveGoal = () => {
+    if (!draftPlan || draftPlan.status === 'block') return
+    const target = goalDraft.goal === 'Giảm cân' ? bodyWeight - goalDraft.kg : goalDraft.goal === 'Tăng cân' ? bodyWeight + goalDraft.kg : bodyWeight
+    const next = { ...profileData, goal: goalDraft.goal, targetWeight: String(Math.round(target * 10) / 10), goalDays: String(goalDraft.weeks * 7) }
+    setProfileData(next)
+    persistProfile(next)
+    setShowGoal(false)
+    notify(`Đã lưu lộ trình: ${fmt(Math.max(draftPlan.dailyKcal, MIN_KCAL[sex]))} kcal/ngày`)
+  }
+
+  // ---------- Chia sẻ & đi chợ ----------
+  const weekMenu = (): SharedMenu => ({
+    title: `Thực đơn tuần ${dm(days[0])}–${dm(days[6])}`,
+    days: days.map((day) => ({ label: `${day.label} ${dm(day)}`, dishes: mealsOfDay(day.key).map((m) => m.food?.code ?? '') })),
+  })
+  const shareMenu = async () => {
+    const url = shareUrl(weekMenu())
+    try {
+      await navigator.clipboard.writeText(url)
+      notify('Đã sao chép liên kết thực đơn tuần (không kèm hồ sơ sức khỏe)')
+    } catch {
+      window.prompt('Sao chép liên kết thực đơn:', url)
+    }
+  }
+  const exportShopping = () => {
+    const printable = days.map((day) => ({
+      label: `${day.label} ${dm(day)}`,
+      meals: mealsOfDay(day.key).filter((m) => m.food).map((m) => ({ slot: m.slot, name: m.food!.name, kcal: m.food!.kcal })),
+    }))
+    const menuDishes = days.flatMap((day) => foodsOf(day.key)).map((f) => dishByCode.get(f.code)).filter((d): d is NonNullable<typeof d> => Boolean(d))
+    if (!printShoppingList(weekMenu().title, printable, shoppingList(menuDishes))) notify('Trình duyệt đã chặn cửa sổ mới. Hãy cho phép pop-up để xuất PDF.')
+  }
+  const closeShared = () => {
+    setSharedMenu(null)
+    const url = new URL(window.location.href)
+    url.searchParams.delete(SHARE_PARAM)
+    window.history.replaceState(null, '', url.toString())
+  }
+  const useSharedMenu = () => {
+    if (!sharedMenu) return
+    const slots = ['main-0', 'snack-0', 'main-1', 'snack-1', 'main-2']
+    const next = { ...scheduledDrops }
+    sharedMenu.days.forEach((day, index) => {
+      const key = days[index]?.key
+      if (!key) return
+      day.dishes.forEach((code, i) => {
+        const name = dishByCode.get(code)?.name
+        if (name && slots[i]) next[`${key}-${slots[i]}`] = name
+        else if (slots[i]) delete next[`${key}-${slots[i]}`]
+      })
+    })
+    setScheduledDrops(next)
+    closeShared()
+    setActiveNav('Thực đơn')
+    notify('Đã áp dụng thực đơn được chia sẻ cho tuần này')
   }
 
   const toggleHealthItem = (item: string, type: 'condition' | 'allergy') => {
@@ -450,7 +596,15 @@ function App() {
 
       {activeNav === 'Thực đơn' && (
         <div className="menu-page">
-          <PageHero eyebrow="KẾ HOẠCH BỮA ĂN" title="Thực đơn tuần" subtitle="Kéo món từ danh sách vào lịch để sắp xếp từng bữa trong ngày." />
+          <PageHero eyebrow="KẾ HOẠCH BỮA ĂN" title="Thực đơn tuần" subtitle="Kéo món từ danh sách vào lịch để sắp xếp từng bữa trong ngày.">
+            <div className="range-switch" role="group" aria-label="Chế độ xem">
+              <button className={mealView === 'day' ? 'active' : ''} aria-pressed={mealView === 'day'} onClick={() => setMealView('day')}>Ngày</button>
+              <button className={mealView === 'week' ? 'active' : ''} aria-pressed={mealView === 'week'} onClick={() => setMealView('week')}>Tuần</button>
+            </div>
+            <button className="secondary-button" onClick={openGoal}><Icon name="target" size={16} /> Lộ trình</button>
+            <button className="secondary-button" onClick={shareMenu}><Icon name="share" size={16} /> Chia sẻ</button>
+            <button className="secondary-button" onClick={exportShopping}><Icon name="download" size={16} /> Đi chợ (PDF)</button>
+          </PageHero>
           <section className="menu-targets">
             <article className="goal-card">
               <div className="macro-top"><span><i className="target-icon kcal"><Icon name="flame" size={15} /></i>Calo hôm nay</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ {targets.kcal.toLocaleString('vi-VN')} kcal</small></strong></div>
@@ -469,7 +623,8 @@ function App() {
               </div>
               <div className="meal-assistant-chat">
                 <div className="assistant-bubble">
-                  <p>Thực đơn ngày <strong>{days[activeDay].date}/06</strong> khá cân bằng. Bạn còn thiếu khoảng <strong>12g đạm</strong> — muốn mình gợi ý món bổ sung không?</p>
+                  <p>Thực đơn ngày <strong>{dm(days[activeDay])}</strong> có <strong>{fmt(totals.kcal)} / {fmt(targets.kcal)} kcal</strong>.{' '}
+                    {targets.protein - totals.protein > 5 ? <>Bạn còn thiếu khoảng <strong>{targets.protein - totals.protein}g đạm</strong> — muốn mình gợi ý món bổ sung không?</> : 'Lượng đạm đã đủ cho hôm nay.'}</p>
                 </div>
                 {chat.map((turn, index) => turn.role === 'user'
                   ? <div className="meal-user-bubble" key={index}>{turn.text}</div>
@@ -498,9 +653,9 @@ function App() {
               {mealView === 'day' ? (
                 <div className="day-plan" style={{ paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 }}>
                   {planMeals.map((meal, index) => {
-                    const dropped = scheduledDrops[`${activeDay}-main-${index}`]
+                    const dropped = scheduledDrops[`${dayKey}-main-${index}`]
                     const food = (dropped && foodByName(dropped)) || foodFromBase(meal)
-                    const snackName = scheduledDrops[`${activeDay}-snack-${index}`]
+                    const snackName = scheduledDrops[`${dayKey}-snack-${index}`]
                     const snack = snackName ? foodByName(snackName) : undefined
                     return (
                       <div className="meal-slot-group" key={meal.type}>
@@ -529,7 +684,7 @@ function App() {
                             {...foodHover(snack)}
                           >
                             {snack ? (
-                              <><img src={snack.image} alt="" /><strong>{snack.name}</strong><button aria-label={`Bỏ ${snack.name}`} onClick={(event) => { event.stopPropagation(); closeHover(); setScheduledDrops((current) => { const next = { ...current }; delete next[`${activeDay}-snack-${index}`]; return next }) }}><Icon name="close" size={14} /></button></>
+                              <><img src={snack.image} alt="" /><strong>{snack.name}</strong><button aria-label={`Bỏ ${snack.name}`} onClick={(event) => { event.stopPropagation(); closeHover(); setScheduledDrops((current) => { const next = { ...current }; delete next[`${dayKey}-snack-${index}`]; return next }) }}><Icon name="close" size={14} /></button></>
                             ) : (
                               <><Icon name="plus" size={14} /> Bữa phụ</>
                             )}
@@ -543,8 +698,8 @@ function App() {
                 <div className="week-plan">
                   {days.map((day, dayIndex) => (
                     <article className={dayIndex === activeDay ? 'active' : ''} key={day.date} onClick={() => setActiveDay(dayIndex)}>
-                      <header><div><span>{day.label}</span><strong>{day.date}/06</strong></div><b>{1650 + dayIndex * 35} kcal</b></header>
-                      {planMeals.map((meal, mealIndex) => <div className="week-meal" key={meal.type}><img src={meal.image} alt="" /><span><strong>{meal.name}</strong><small>{meal.type} · {meal.kcal} kcal</small></span>{meal.safe ? <Icon name="check" size={14} /> : <Icon name="warn" size={14} />}</div>)}
+                      <header><div><span>{day.label}</span><strong>{dm(day)}</strong></div><b>{fmt(sumFoods(foodsOf(day.key)).kcal)} kcal</b></header>
+                      {mealsOfDay(day.key).filter((m) => m.food).map(({ slot, food }, mealIndex) => <div className="week-meal" key={mealIndex} {...foodHover(food)}><img src={food!.image} alt="" /><span><strong>{food!.name}</strong><small>{slot} · {food!.kcal} kcal</small></span>{food!.safe ? <Icon name="check" size={14} /> : <Icon name="warn" size={14} />}</div>)}
                       <button onClick={(event) => { event.stopPropagation(); setActiveDay(dayIndex); setShowLibrary(true) }}><Icon name="plus" size={14} /> Thêm món</button>
                     </article>
                   ))}
@@ -684,9 +839,9 @@ function App() {
             </article>
 
             <article className="progress-card calorie-card">
-              <header className="card-heading"><div><h2>Calo</h2><p>Mục tiêu 1.850 kcal</p></div></header>
+              <header className="card-heading"><div><h2>Calo</h2><p>Mục tiêu {fmt(targets.kcal)} kcal</p></div></header>
               <div className="calorie-bars">
-                {[82,96,89,102,91,87,95].map((value,index) => <div key={index} title={`${Math.round(1850 * value / 100)} kcal`}><span className={value > 100 ? 'over' : ''} style={{ height: `${value}%` }} /><small>{days[index].label}</small></div>)}
+                {[82,96,89,102,91,87,95].map((value,index) => <div key={index} title={`${fmt(targets.kcal * value / 100)} kcal`}><span className={value > 100 ? 'over' : ''} style={{ height: `${value}%` }} /><small>{days[index].label}</small></div>)}
                 <i className="calorie-target" />
               </div>
               <div className="bar-legend"><span><i /> Đạt</span><span><i /> Vượt</span></div>
@@ -712,8 +867,8 @@ function App() {
         <div className="profile-page">
           <PageHero eyebrow="HỒ SƠ CÁ NHÂN" title="Thông tin của bạn" subtitle="Giúp NutriMate gợi ý món ăn an toàn và phù hợp hơn với bạn.">
             {profileEditing
-              ? <><button className="secondary-button" onClick={() => setProfileEditing(false)}>Hủy</button><button className="primary-button" onClick={saveProfile}><Icon name="check" size={16} /> Lưu</button></>
-              : <button className="secondary-button" onClick={() => setProfileEditing(true)}>Chỉnh sửa</button>}
+              ? <><button className="secondary-button" onClick={cancelEditProfile}>Hủy</button><button className="primary-button" onClick={saveProfile}><Icon name="check" size={16} /> Lưu</button></>
+              : <button className="secondary-button" onClick={startEditProfile}>Chỉnh sửa</button>}
           </PageHero>
 
           <section className="profile-card">
@@ -723,9 +878,9 @@ function App() {
               <div className="profile-name"><h2>{profileData.name}</h2><p>{profileData.gender} · Thành viên từ 5/2025</p></div>
               <ul className="profile-chips">
                 <li><Icon name="target" size={15} />{profileData.goal}</li>
-                <li><Icon name="flame" size={15} />1.850 kcal/ngày</li>
+                <li><Icon name="flame" size={15} />{fmt(targets.kcal)} kcal/ngày</li>
                 {conditions.map((item) => <li className="tone-health" key={item}><Icon name="heart" size={15} />{item}</li>)}
-                {allergies.length > 0 && <li className="tone-allergy"><Icon name="warn" size={15} />{allergies.length} dị ứng</li>}
+                {allergies.length + customAllergyTerms.length > 0 && <li className="tone-allergy"><Icon name="warn" size={15} />{allergies.length + customAllergyTerms.length} dị ứng</li>}
               </ul>
             </div>
           </section>
@@ -754,15 +909,19 @@ function App() {
                   <div className="profile-fields three">
                     <label>Mục tiêu<select disabled={!profileEditing} value={profileData.goal} onChange={(e) => setProfileData({ ...profileData, goal: e.target.value })}><option>Giảm cân</option><option>Giữ cân</option><option>Tăng cân</option></select></label>
                     <label>Cân nặng mục tiêu<div className="unit-input"><input inputMode="decimal" disabled={!profileEditing} value={profileData.targetWeight} onChange={(e) => setProfileData({ ...profileData, targetWeight: e.target.value })} /><span>kg</span></div></label>
-                    <label>Mức vận động<select disabled={!profileEditing} value={profileData.activity} onChange={(e) => setProfileData({ ...profileData, activity: e.target.value })}><option>Ít vận động</option><option>Vận động nhẹ</option><option>Vận động vừa</option><option>Vận động nhiều</option></select></label>
+                    <label>Mức vận động<select disabled={!profileEditing} value={profileData.activity} onChange={(e) => setProfileData({ ...profileData, activity: e.target.value })}>{ACTIVITY_LEVELS.map((a) => <option key={a.label} value={a.label}>{a.label} ({a.pal})</option>)}</select></label>
                   </div>
-                  <p className="calorie-recommend">Calo đề xuất <strong>1.850 kcal/ngày</strong></p>
+                  <p className="calorie-recommend">Calo đề xuất <strong>{fmt(targets.kcal)} kcal/ngày</strong>{metricsValid && <> · BMR {fmt(bmrValue)} · TDEE {fmt(tdeeValue)} kcal</>}</p>
+                  {plan
+                    ? <p className={`plan-note ${plan.status}`}>{plan.message}{Number(profileData.goalDays) > 0 && profileData.goal !== 'Giữ cân' && <> Lộ trình {profileData.goalDays} ngày.</>} <button className="link-button" onClick={openGoal}>Điều chỉnh lộ trình</button></p>
+                    : <p className="plan-note block">Nhập chiều cao (50–250 cm), cân nặng (20–250 kg) và ngày sinh hợp lệ để tính calo.</p>}
                 </article>
 
                 <article className="panel profile-section">
                   <h2 className="titled"><span className="title-icon rose"><Icon name="heart" size={17} /></span>Sức khỏe & dị ứng</h2>
                   <div className="health-group"><strong>Bệnh lý nền</strong><div className="health-options">{conditionList.map((c) => c.name).map((item) => <button disabled={!profileEditing} aria-pressed={conditions.includes(item)} className={conditions.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'condition')} key={item}>{item}</button>)}</div></div>
-                  <div className="health-group"><strong>Dị ứng thực phẩm</strong><div className="health-options">{allergenList.map((a) => a.name).map((item) => <button disabled={!profileEditing} aria-pressed={allergies.includes(item)} className={allergies.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'allergy')} key={item}>{item}</button>)}</div></div>
+                  <div className="health-group"><strong>Dị ứng thực phẩm</strong><div className="health-options">{allergenList.map((a) => a.name).map((item) => <button disabled={!profileEditing} aria-pressed={allergies.includes(item)} className={allergies.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'allergy')} key={item}>{item}</button>)}</div>
+                    <label className="medicine-field"><span className="field-label"><Icon name="warn" size={14} /> Dị ứng khác</span><input disabled={!profileEditing} value={profileData.allergyNote} onChange={(e) => setProfileData({ ...profileData, allergyNote: e.target.value })} placeholder="Tên nguyên liệu, cách nhau bằng dấu phẩy. VD: dứa, nấm" /></label></div>
                   <div className="health-group">
                     <strong>Thai kỳ</strong>
                     <div className="health-options">{['Không áp dụng', 'Đang mang thai', 'Sau sinh / Cho con bú'].map((item) => <button disabled={!profileEditing} aria-pressed={profileData.pregnancy === item} className={profileData.pregnancy === item ? 'selected' : ''} onClick={() => setProfileData({ ...profileData, pregnancy: item })} key={item}>{item}</button>)}</div>
@@ -775,9 +934,9 @@ function App() {
               <aside className="panel profile-aside">
                 <h2 className="titled"><span className="title-icon green"><Icon name="shield" size={17} /></span>Đang áp dụng</h2>
                 <dl>
-                  <div><dt>Calo mỗi ngày</dt><dd>1.850 kcal</dd></div>
+                  <div><dt>Calo mỗi ngày</dt><dd>{fmt(targets.kcal)} kcal</dd></div>
                   <div><dt>Bệnh lý</dt><dd>{conditions.length ? conditions.join(', ') : 'Không'}</dd></div>
-                  <div><dt>Dị ứng</dt><dd>{allergies.length ? allergies.join(', ') : 'Không'}</dd></div>
+                  <div><dt>Dị ứng</dt><dd>{[...allergies, ...customAllergyTerms].length ? [...allergies, ...customAllergyTerms].join(', ') : 'Không'}</dd></div>
                   {profileData.pregnancy !== 'Không áp dụng' && <div><dt>Thai kỳ</dt><dd>{profileData.pregnancy} · {profileData.pregnancyTime} {profileData.pregnancy === 'Đang mang thai' ? 'tuần' : 'tháng'}</dd></div>}
                 </dl>
                 <p>Món không phù hợp sẽ tự bị loại khỏi gợi ý.</p>
@@ -787,7 +946,7 @@ function App() {
 
           {profileTab === 'Thông tin cá nhân' && <section className="panel profile-section personal-panel"><div className="profile-fields two"><label>Họ và tên<input disabled={!profileEditing} value={profileData.name} onChange={(e) => setProfileData({ ...profileData, name: e.target.value })} /></label><label>Ngày sinh<input type="date" disabled={!profileEditing} value={profileData.birth} onChange={(e) => setProfileData({ ...profileData, birth: e.target.value })} /></label><label>Giới tính<select disabled={!profileEditing} value={profileData.gender} onChange={(e) => setProfileData({ ...profileData, gender: e.target.value })}><option>Nữ</option><option>Nam</option><option>Khác</option></select></label><label>Số điện thoại<input type="tel" disabled={!profileEditing} value={profileData.phone} onChange={(e) => setProfileData({ ...profileData, phone: e.target.value })} /></label></div></section>}
 
-          {profileTab === 'Quyền riêng tư' && <section className="panel profile-section privacy-panel"><span className="privacy-badge"><Icon name="shield" size={26} /></span><h2>Dữ liệu chỉ nằm trên thiết bị này</h2><p>Hồ sơ sức khỏe và dị ứng được lưu và xử lý ngay trong trình duyệt, không gửi lên máy chủ.</p><button className="danger-button" onClick={() => { if (window.confirm('Xóa toàn bộ hồ sơ trên thiết bị này? Không thể hoàn tác.')) { localStorage.removeItem('nutrimate-profile'); notify('Đã xóa dữ liệu hồ sơ') } }}>Xóa dữ liệu hồ sơ</button></section>}
+          {profileTab === 'Quyền riêng tư' && <section className="panel profile-section privacy-panel"><span className="privacy-badge"><Icon name="shield" size={26} /></span><h2>Dữ liệu chỉ nằm trên thiết bị này</h2><p>Hồ sơ sức khỏe và dị ứng được lưu và xử lý ngay trong trình duyệt, không gửi lên máy chủ.</p><button className="danger-button" onClick={() => { if (window.confirm('Xóa toàn bộ hồ sơ trên thiết bị này? Không thể hoàn tác.')) { localStorage.removeItem('nutrimate-profile'); localStorage.removeItem('nutrimate-menu'); setScheduledDrops({}); notify('Đã xóa hồ sơ và thực đơn trên thiết bị') } }}>Xóa dữ liệu hồ sơ</button></section>}
         </div>
       )}
 
@@ -831,11 +990,8 @@ function App() {
           <p>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
         </div>
         <div className="head-actions">
-          <button className="secondary-button" onClick={() => {
-            navigator.clipboard?.writeText(window.location.href)
-            notify('Đã sao chép liên kết thực đơn')
-          }}><Icon name="share" size={17} /> Chia sẻ</button>
-          <button className="secondary-button" onClick={() => window.print()}><Icon name="download" size={17} /> Xuất danh sách</button>
+          <button className="secondary-button" onClick={shareMenu}><Icon name="share" size={17} /> Chia sẻ</button>
+          <button className="secondary-button" onClick={exportShopping}><Icon name="download" size={17} /> Đi chợ (PDF)</button>
         </div>
       </section>
 
@@ -882,7 +1038,7 @@ function App() {
             ))}
           </div>
           <div className="selected-summary">
-            <span><Icon name="calendar" size={16} /> {activeDay === 0 ? 'Hôm nay' : `${days[activeDay].label}, ${days[activeDay].date}/06`}</span>
+            <span><Icon name="calendar" size={16} /> {days[activeDay].isToday ? 'Hôm nay' : `${days[activeDay].label}, ${dm(days[activeDay])}`}</span>
             <span>3 bữa · {totals.kcal.toLocaleString('vi-VN')} kcal</span>
           </div>
           <div className="meal-list">
@@ -904,7 +1060,7 @@ function App() {
         <div className="library-backdrop" onMouseDown={() => setShowLibrary(false)}>
           <section className="food-library" onMouseDown={(e) => e.stopPropagation()}>
             <header className="library-head">
-              <h2>Thêm món · {days[activeDay].label}, {days[activeDay].date}/06</h2>
+              <h2>Thêm món · {days[activeDay].label}, {dm(days[activeDay])}</h2>
               <button className="modal-close" onClick={() => setShowLibrary(false)} aria-label="Đóng"><Icon name="close" /></button>
             </header>
             <div className="library-tools">
@@ -952,12 +1108,44 @@ function App() {
             <h2>Điều chỉnh mục tiêu</h2>
             <p>NutriMate sẽ tính mức năng lượng an toàn dựa trên sinh trắc và thời gian của bạn.</p>
             <div className="goal-options">
-              {['Giảm cân', 'Giữ cân', 'Tăng cân'].map((item) => <button className={goal === item ? 'active' : ''} onClick={() => setGoal(item)} key={item}>{item}</button>)}
+              {(['Giảm cân', 'Giữ cân', 'Tăng cân'] as GoalType[]).map((item) => <button className={goalDraft.goal === item ? 'active' : ''} aria-pressed={goalDraft.goal === item} onClick={() => setGoalDraft({ ...goalDraft, goal: item })} key={item}>{item}</button>)}
             </div>
-            <label>Mục tiêu thay đổi <strong>3 kg</strong><input type="range" min="1" max="10" defaultValue="3" /></label>
-            <label>Thời gian dự kiến <strong>8 tuần</strong><input type="range" min="2" max="24" defaultValue="8" /></label>
-            <div className="safe-target"><Icon name="check" size={18} /><span><strong>Lộ trình an toàn</strong><small>Mục tiêu đề xuất: 1.850 kcal/ngày</small></span></div>
-            <button className="primary-button full" onClick={() => { setShowGoal(false); notify(`Đã cập nhật mục tiêu: ${goal}`) }}>Lưu mục tiêu</button>
+            {goalDraft.goal !== 'Giữ cân' && <>
+              <label>{goalDraft.goal === 'Giảm cân' ? 'Số kg muốn giảm' : 'Số kg muốn tăng'} <strong>{String(goalDraft.kg).replace('.', ',')} kg</strong><input type="range" min="0.5" max="20" step="0.5" value={goalDraft.kg} onChange={(e) => setGoalDraft({ ...goalDraft, kg: Number(e.target.value) })} /></label>
+              <label>Thời gian thực hiện <strong>{goalDraft.weeks} tuần ({goalDraft.weeks * 7} ngày)</strong><input type="range" min="1" max="52" value={goalDraft.weeks} onChange={(e) => setGoalDraft({ ...goalDraft, weeks: Number(e.target.value) })} /></label>
+            </>}
+            {draftPlan ? (
+              <div className={`safe-target ${draftPlan.status}`}>
+                <Icon name={draftPlan.status === 'ok' ? 'check' : 'warn'} size={18} />
+                <span>
+                  <strong>{draftPlan.status === 'ok' ? 'Lộ trình an toàn' : draftPlan.status === 'warn' ? 'Nên điều chỉnh lộ trình' : 'Không thể thiết lập'} · {fmt(draftPlan.dailyKcal)} kcal/ngày</strong>
+                  <small>{draftPlan.message} (TDEE {fmt(tdeeValue)} kcal)</small>
+                </span>
+              </div>
+            ) : <div className="safe-target block"><Icon name="warn" size={18} /><span><strong>Thiếu chỉ số cơ thể</strong><small>Cập nhật chiều cao, cân nặng và ngày sinh trong Hồ sơ trước.</small></span></div>}
+            <button className="primary-button full" disabled={!draftPlan || draftPlan.status === 'block'} onClick={saveGoal}>Lưu lộ trình</button>
+          </section>
+        </div>
+      )}
+      {sharedMenu && (
+        <div className="modal-backdrop" onMouseDown={closeShared}>
+          <section className="goal-modal shared-menu" role="dialog" aria-label={sharedMenu.title} onMouseDown={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={closeShared} aria-label="Đóng"><Icon name="close" /></button>
+            <p className="eyebrow">THỰC ĐƠN ĐƯỢC CHIA SẺ</p>
+            <h2>{sharedMenu.title}</h2>
+            <p>Nhãn cảnh báo được tính theo hồ sơ sức khỏe trên máy của bạn.</p>
+            <div className="shared-days">
+              {sharedMenu.days.map((day) => {
+                const foods = day.dishes.map((code) => (code ? library.find((m) => m.code === code) : undefined)).filter((m): m is NonNullable<typeof m> => Boolean(m))
+                return (
+                  <article key={day.label}>
+                    <header><strong>{day.label}</strong><span>{fmt(foods.reduce((sum, f) => sum + f.kcal, 0))} kcal</span></header>
+                    <ul>{foods.map((f, i) => <li key={i}>{f.name}{!f.safe && <span className={badgeClass(f.level)}>{LEVEL_LABEL[f.level]}</span>}</li>)}</ul>
+                  </article>
+                )
+              })}
+            </div>
+            <button className="primary-button full" onClick={useSharedMenu}>Dùng thực đơn này cho tuần hiện tại</button>
           </section>
         </div>
       )}
