@@ -156,7 +156,7 @@ export async function POST(request: Request) {
       lastStatus === 401 || lastStatus === 403 ? 'Khóa Gemini trên máy chủ không hợp lệ. Nhóm cần kiểm tra GEMINI_API_KEY.'
       : lastStatus === 429 ? 'Trợ lý đã dùng hết lượt hỏi miễn phí trong lúc này, thử lại sau ít phút nhé.'
       : lastStatus === 504 ? 'Không kết nối được trợ lý, thử lại sau nhé.'
-      : 'Trợ lý đang bận, thử lại sau nhé.'
+      : `Trợ lý đang bận, thử lại sau nhé. (mã lỗi Gemini ${lastStatus || '?'})`
     return json(lastStatus === 429 ? 429 : 502, { error }, headers)
   }
 

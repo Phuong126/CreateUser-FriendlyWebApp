@@ -14,7 +14,7 @@ export type Intent =
   | 'menu.share' | 'menu.pdf' | 'goal.open'
   | 'info.kcal' | 'info.protein' | 'info.bmi'
   | 'dish.add' | 'dish.info' | 'dish.remove'
-  | 'suggest.protein' | 'suggest.lowcal' | 'suggest.vegan' | 'suggest.safe'
+  | 'suggest.protein' | 'suggest.lowcal' | 'suggest.vegan' | 'suggest.safe' | 'suggest.day'
   | 'consult'
 
 export type Slot = 'main-0' | 'main-1' | 'main-2' | 'snack-0' | 'snack-1'
@@ -32,7 +32,7 @@ const CORPUS: Record<Intent, string[]> = {
   greet: ['xin chào', 'chào bạn', 'hello', 'hi nutri', 'chào buổi sáng'],
   help: ['bạn làm được gì', 'hướng dẫn sử dụng', 'tôi có thể hỏi gì', 'giúp tôi với', 'trợ giúp'],
   'nav.overview': ['mở trang tổng quan', 'về trang chủ', 'xem tổng quan', 'quay lại trang đầu'],
-  'nav.menu': ['mở thực đơn', 'xem thực đơn', 'chuyển sang trang thực đơn', 'xem lịch ăn', 'mở kế hoạch bữa ăn'],
+  'nav.menu': ['mở thực đơn', 'xem thực đơn', 'tôi muốn xem thực đơn', 'chuyển sang trang thực đơn', 'xem lịch ăn', 'mở kế hoạch bữa ăn'],
   'nav.catalog': ['mở danh sách món ăn', 'xem thư viện món', 'xem tất cả các món', 'mở trang món ăn'],
   'nav.progress': ['mở trang tiến độ', 'xem tiến độ của tôi', 'xem biểu đồ cân nặng', 'xem kết quả giảm cân'],
   'nav.profile': ['mở hồ sơ', 'xem hồ sơ của tôi', 'sửa hồ sơ sức khỏe', 'cập nhật dị ứng', 'đổi cân nặng chiều cao'],
@@ -55,6 +55,7 @@ const CORPUS: Record<Intent, string[]> = {
   'suggest.protein': ['gợi ý món giàu đạm', 'món nào nhiều protein', 'tìm món nhiều đạm', 'muốn ăn thêm đạm'],
   'suggest.lowcal': ['gợi ý món ít calo', 'món nào ít kcal', 'món ăn kiêng nhẹ', 'món giảm cân'],
   'suggest.vegan': ['gợi ý món chay', 'món thuần chay', 'hôm nay ăn chay', 'món không có thịt'],
+  'suggest.day': ['gợi ý thực đơn', 'gợi ý thực đơn hôm nay', 'lên thực đơn cho tôi', 'gợi ý thực đơn cả ngày', 'xếp thực đơn hôm nay giúp tôi', 'tạo thực đơn tự động', 'gợi ý bữa sáng trưa tối', 'lập thực đơn ngày mai'],
   'suggest.safe': ['gợi ý', 'gợi ý món', 'gợi ý cho tôi', 'gợi ý món ăn', 'có món nào ngon', 'hôm nay ăn gì', 'ăn gì bây giờ', 'món nào an toàn cho tôi', 'gợi ý món phù hợp hồ sơ', 'món ăn tốt cho tôi', 'đổi bữa tối ít natri', 'gợi ý món thay thế'],
   // Câu tư vấn chuyên sâu → luôn chuyển lên Gemini
   consult: [
