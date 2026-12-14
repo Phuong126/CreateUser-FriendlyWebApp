@@ -1,4 +1,7 @@
 import { DragEvent, FocusEvent, FormEvent, MouseEvent, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { allergens as allergenList, conditions as conditionList, dishes, drugCodesFromText, ingredientByCode, type Dish } from './data'
+import { bmiAsian } from './logic/nutrition'
+import { checkDish, type HealthProfile, type SafetyLevel, type Warning } from './logic/ruleEngine'
 
 type IconProps = { name: string; size?: number }
 
@@ -48,13 +51,11 @@ function PageHero({ eyebrow, title, subtitle, children }: { eyebrow: string; tit
   )
 }
 
-// BMI theo chuẩn WHO; vị trí kim trên thang 15 → 35
+// BMI theo chuẩn châu Á (IDI & WPRO); vị trí kim trên thang 15 → 35
 const bmiInfo = (height: string, weight: string) => {
-  const h = parseFloat(height.replace(',', '.')) / 100
-  const w = parseFloat(weight.replace(',', '.'))
-  const bmi = h > 0 && w > 0 ? w / (h * h) : 0
-  const label = !bmi ? '—' : bmi < 18.5 ? 'Thiếu cân' : bmi < 25 ? 'Bình thường' : bmi < 30 ? 'Thừa cân' : 'Béo phì'
-  const stops: [number, number][] = [[15, 0], [18.5, 20], [25, 55], [30, 80], [35, 100]]
+  const result = bmiAsian(parseFloat(height.replace(',', '.')), parseFloat(weight.replace(',', '.')))
+  const bmi = result?.value ?? 0
+  const stops: [number, number][] = [[15, 0], [18.5, 20], [23, 55], [25, 80], [35, 100]]
   let pos = 0
   for (let i = 1; i < stops.length; i++) {
     const [b0, p0] = stops[i - 1]
@@ -62,7 +63,7 @@ const bmiInfo = (height: string, weight: string) => {
     if (bmi <= b1) { pos = p0 + ((Math.max(bmi, b0) - b0) / (b1 - b0)) * (p1 - p0); break }
     pos = 100
   }
-  return { value: bmi ? bmi.toFixed(1).replace('.', ',') : '—', label, pos }
+  return { value: bmi ? bmi.toFixed(1).replace('.', ',') : '—', label: result?.label ?? 'Chưa hợp lệ', pos }
 }
 
 const days = [
@@ -73,32 +74,47 @@ const days = [
 const mealImage = 'https://images.unsplash.com/photo-1555243896-c709bfa0b564?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=800'
 const bowlImage = 'https://images.unsplash.com/photo-1636044992119-be0892f9de94?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=800'
 
-const baseMeals = [
-  { type: 'Bữa sáng', time: '07:30', name: 'Yến mạch chuối & hạt', detail: 'Yến mạch, chuối, hạt chia, sữa hạnh nhân', kcal: 420, protein: 18, carb: 62, fat: 12, image: mealImage, status: 'safe' },
-  { type: 'Bữa trưa', time: '12:00', name: 'Cơm gạo lứt & cá hồi', detail: 'Cá hồi áp chảo, gạo lứt, bông cải xanh', kcal: 685, protein: 42, carb: 74, fat: 24, image: bowlImage, status: 'safe' },
-  { type: 'Bữa tối', time: '18:30', name: 'Gà nướng rau củ', detail: 'Ức gà, bí ngòi, cà rốt, khoai lang', kcal: 535, protein: 48, carb: 51, fat: 17, image: mealImage, status: 'warn' },
+// Ảnh minh họa theo nhóm món (file CSDL chưa có link_anh)
+const CATEGORY_IMAGES: [string, string][] = [
+  ['Cá & hải sản', mealImage],
+  ['Trái cây', 'https://images.unsplash.com/photo-1631215060641-b9e8e55859a8?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600'],
+  ['Rau củ', 'https://images.unsplash.com/photo-1604259597308-5321e8e4789c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600'],
+  ['Ngũ cốc', 'https://images.unsplash.com/photo-1604259596863-57153177d40b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600'],
 ]
+const imageFor = (dish: Dish) => dish.image || CATEGORY_IMAGES.find(([category]) => dish.categories.includes(category))?.[1] || bowlImage
 
-const libraryMeals = [
-  { name: 'Bún gạo lứt ức gà', tags: ['Bữa trưa', 'Giàu đạm'], ingredients: ['Thịt gà', 'Ngũ cốc'], detail: 'Bún gạo lứt, ức gà luộc, rau thơm, giá đỗ', kcal: 480, protein: 36, carb: 53, fat: 17, time: 25, image: bowlImage, safe: true },
-  { name: 'Cá hồi áp chảo', tags: ['Bữa tối', 'Omega-3'], ingredients: ['Cá & hải sản', 'Rau củ'], detail: 'Cá hồi, măng tây, chanh, dầu ô liu', kcal: 520, protein: 39, carb: 57, fat: 18, time: 30, image: mealImage, safe: true },
-  { name: 'Salad quinoa bơ', tags: ['Bữa trưa', 'Thuần chay'], ingredients: ['Rau củ', 'Ngũ cốc'], detail: 'Hạt quinoa, bơ, cà chua bi, dưa leo, rau mầm', kcal: 395, protein: 30, carb: 43, fat: 14, time: 15, image: 'https://images.unsplash.com/photo-1604259597308-5321e8e4789c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: true },
-  { name: 'Sữa chua trái cây', tags: ['Bữa phụ', 'Ít calo'], ingredients: ['Trứng & sữa', 'Trái cây'], detail: 'Sữa chua không đường, việt quất, chuối, yến mạch', kcal: 210, protein: 16, carb: 23, fat: 7, time: 8, image: 'https://images.unsplash.com/photo-1631215060641-b9e8e55859a8?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: true },
-  { name: 'Mì soba rau củ', tags: ['Bữa tối', 'Nhiều chất xơ'], ingredients: ['Rau củ', 'Ngũ cốc'], detail: 'Mì soba, cải thìa, nấm, nước tương', kcal: 445, protein: 33, carb: 49, fat: 16, time: 20, image: 'https://images.unsplash.com/photo-1604259596863-57153177d40b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600', safe: false },
-  { name: 'Trứng nướng rau bina', tags: ['Bữa sáng', 'Giàu đạm'], ingredients: ['Trứng & sữa', 'Rau củ'], detail: 'Trứng gà, rau bina, phô mai feta, cà chua', kcal: 345, protein: 26, carb: 38, fat: 12, time: 18, image: bowlImage, safe: true },
-]
+const COOKING_LABELS: Record<string, string> = { nuong: 'Nướng', chien_ran: 'Chiên rán', cay: 'Cay', song_tai: 'Sống/tái', len_men: 'Lên men', co_con: 'Có cồn' }
 
-type Food = { name: string; image: string; detail: string; kcal: number; protein: number; carb: number; fat: number; safe: boolean; time?: number; meta?: string }
-
-const foodFromBase = ({ name, image, detail, kcal, protein, carb, fat, status, type, time }: (typeof baseMeals)[number]): Food => ({
-  name, image, detail, kcal, protein, carb, fat, safe: status === 'safe', meta: `${type} · ${time}`,
+const mealOf = (dish: Dish) => ({
+  code: dish.code,
+  name: dish.name,
+  tags: [...dish.categories.filter((c) => ['Giàu đạm', 'Ít calo', 'Thuần chay'].includes(c)), ...dish.tags.filter((t) => t in COOKING_LABELS).map((t) => COOKING_LABELS[t])],
+  ingredients: dish.categories,
+  detail: dish.recipe.map((r) => ingredientByCode.get(r.ingredient)?.name).filter(Boolean).join(', '),
+  kcal: dish.nutrition.kcal,
+  protein: Math.round(dish.nutrition.protein_g),
+  carb: Math.round(dish.nutrition.carb_g),
+  fat: Math.round(dish.nutrition.fat_g),
+  time: dish.cookMinutes ?? 0,
+  image: imageFor(dish),
 })
-const foodByName = (name: string): Food | undefined => {
-  const item = libraryMeals.find((meal) => meal.name === name)
-  if (item) return { ...item, meta: item.tags.join(' · ') }
-  const base = baseMeals.find((meal) => meal.name === name)
-  return base && foodFromBase(base)
-}
+type Meal = ReturnType<typeof mealOf>
+
+const libraryMeals = dishes.map(mealOf)
+const mealByCode = new Map(libraryMeals.map((meal) => [meal.code, meal]))
+
+// Thực đơn mặc định của ngày (món lấy từ CSDL)
+const baseMeals = [
+  { ...mealByCode.get('M079')!, type: 'Bữa sáng', slotTime: '07:30' },
+  { ...mealByCode.get('M038')!, type: 'Bữa trưa', slotTime: '12:00' },
+  { ...mealByCode.get('M054')!, type: 'Bữa tối', slotTime: '18:30' },
+]
+
+type Safety = { level: SafetyLevel; warnings: Warning[]; safe: boolean }
+type Food = { name: string; image: string; detail: string; kcal: number; protein: number; carb: number; fat: number; time?: number; meta?: string } & Safety
+
+const LEVEL_LABEL: Record<SafetyLevel, string> = { 1: 'Không phù hợp', 2: 'Cần lưu ý', 3: 'An toàn' }
+const badgeClass = (level: SafetyLevel) => (level === 1 ? 'warn-badge danger' : 'warn-badge')
 
 type HoverState = { food: Food; rect: DOMRect } | null
 
@@ -142,7 +158,7 @@ function FoodPopover({ hover }: { hover: NonNullable<HoverState> }) {
       <div className="food-popover-body">
         <div className="food-popover-title">
           <h4>{food.name}</h4>
-          {!food.safe && <span className="warn-badge">Natri cao</span>}
+          {!food.safe && <span className={badgeClass(food.level)}>{LEVEL_LABEL[food.level]}</span>}
         </div>
         <p className="food-popover-meta">{[food.meta, food.time && `${food.time} phút`].filter(Boolean).join(' · ')}</p>
         <div className="food-popover-kcal"><strong>{food.kcal}</strong> kcal</div>
@@ -157,7 +173,12 @@ function FoodPopover({ hover }: { hover: NonNullable<HoverState> }) {
           <div><dt><i className="dot-fat" />Chất béo</dt><dd>{food.fat}g</dd></div>
         </dl>
         <div className="food-popover-ingredients"><span>Nguyên liệu</span><p>{food.detail}</p></div>
-        {!food.safe && <p className="food-popover-warn">Không phù hợp với hồ sơ cao huyết áp — nên giảm nước sốt.</p>}
+        {food.warnings.length > 0 && (
+          <ul className={food.level === 1 ? 'food-popover-warn danger' : 'food-popover-warn'}>
+            {food.warnings.slice(0, 3).map((w) => <li key={w.rule}>{w.reason}</li>)}
+            {food.warnings.length > 3 && <li>…và {food.warnings.length - 3} lưu ý khác</li>}
+          </ul>
+        )}
       </div>
     </div>
   )
@@ -185,8 +206,8 @@ function App() {
   const [progressRange, setProgressRange] = useState('30 ngày')
   const [profileTab, setProfileTab] = useState('Sức khỏe')
   const [profileEditing, setProfileEditing] = useState(false)
-  const [conditions, setConditions] = useState(['Cao huyết áp'])
-  const [allergies, setAllergies] = useState(['Đậu phộng', 'Hải sản'])
+  const [conditions, setConditions] = useState(['Tăng huyết áp'])
+  const [allergies, setAllergies] = useState(['Đậu phộng', 'Động vật giáp xác'])
   const [profileData, setProfileData] = useState({
     name: 'Ngọc Anh', birth: '1997-08-18', gender: 'Nữ', phone: '0912 345 678',
     height: '162', weight: '62.4', activity: 'Vận động vừa', goal: 'Giảm cân',
@@ -216,9 +237,51 @@ function App() {
     }
   }), [weekOffset])
 
-  const totals = useMemo(() => baseMeals.reduce((a, m) => ({
+  // Hồ sơ sức khỏe → mã để đối chiếu với Rule Engine (chạy trên máy, không gửi đi)
+  const healthProfile = useMemo<HealthProfile>(() => {
+    const time = Number(profileData.pregnancyTime)
+    return {
+      conditions: conditionList.filter((c) => conditions.includes(c.name)).map((c) => c.code),
+      allergens: allergenList.filter((a) => allergies.includes(a.name)).map((a) => a.code),
+      drugs: drugCodesFromText(profileData.medicine),
+      pregnancyWeek: profileData.pregnancy === 'Đang mang thai' ? time : undefined,
+      postpartumMonth: profileData.pregnancy === 'Sau sinh / Cho con bú' ? time : undefined,
+    }
+  }, [conditions, allergies, profileData.medicine, profileData.pregnancy, profileData.pregnancyTime])
+
+  const safetyByCode = useMemo(() => new Map(dishes.map((dish) => {
+    const { level, warnings } = checkDish(dish, healthProfile)
+    return [dish.code, { level, warnings, safe: level === 3 }]
+  })), [healthProfile])
+  const withSafety = <T extends Meal>(meal: T): T & Safety => ({ ...meal, ...safetyByCode.get(meal.code)! })
+  const library = useMemo(() => libraryMeals.map(withSafety), [safetyByCode])
+  const planMeals = useMemo(() => baseMeals.map(withSafety), [safetyByCode])
+
+  const foodFromBase = (meal: (typeof planMeals)[number]): Food => ({ ...meal, meta: `${meal.type} · ${meal.slotTime}` })
+  const foodByName = (name: string): Food | undefined => {
+    const item = library.find((meal) => meal.name === name)
+    if (item) return { ...item, meta: item.tags.join(' · ') }
+    const base = planMeals.find((meal) => meal.name === name)
+    return base && foodFromBase(base)
+  }
+
+  // Tổng calo / macro của ngày đang xem (bữa chính + bữa phụ đã xếp)
+  const dayFoods = planMeals.flatMap((meal, index) => {
+    const main = scheduledDrops[`${activeDay}-main-${index}`]
+    const snack = scheduledDrops[`${activeDay}-snack-${index}`]
+    return [(main && foodByName(main)) || foodFromBase(meal), snack ? foodByName(snack) : undefined]
+  }).filter((food): food is Food => Boolean(food))
+  const totals = dayFoods.reduce((a, m) => ({
     kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carb: a.carb + m.carb, fat: a.fat + m.fat,
-  }), { kcal: 0, protein: 0, carb: 0, fat: 0 }), [])
+  }), { kcal: 0, protein: 0, carb: 0, fat: 0 })
+  const targets = { kcal: 1850, protein: 120, carb: 210, fat: 62 }
+  const pct = (value: number, target: number) => `${Math.min((value / target) * 100, 100)}%`
+
+  /** Cảnh báo Cấp 1 (Đỏ) chặn thao tác thêm món. */
+  const blockedReason = (name: string) => {
+    const food = foodByName(name)
+    return food?.level === 1 ? food.warnings[0].reason : null
+  }
 
   const [hover, setHover] = useState<HoverState>(null)
   const hoverTimer = useRef<number>(undefined)
@@ -264,34 +327,38 @@ function App() {
     setMessage('')
   }
 
-  const filteredMeals = libraryMeals.filter((meal) => {
+  const filteredMeals = library.filter((meal) => {
     const matchesQuery = meal.name.toLowerCase().includes(foodQuery.toLowerCase())
     const matchesCategory = foodCategory === 'Tất cả' || meal.ingredients.includes(foodCategory)
     return matchesQuery && matchesCategory
   })
 
   const addMeal = (name: string) => {
+    const reason = blockedReason(name)
+    if (reason) { notify(`Không thể thêm ${name}: ${reason}`); return }
     setAddedMeals((items) => [...items, name])
     notify(`Đã thêm ${name} vào ${days[activeDay].label}`)
   }
 
-  const draggableMeals = libraryMeals.filter((meal) => {
+  const draggableMeals = library.filter((meal) => {
     const matchesQuery = meal.name.toLowerCase().includes(dragQuery.toLowerCase())
     return matchesQuery && (dragFilter === 'Tất cả' || meal.ingredients.includes(dragFilter))
   })
 
-  const catalogMeals = libraryMeals
+  const catalogMeals = library
     .filter((meal) => {
       const query = catalogQuery.toLowerCase()
       const matchesQuery = meal.name.toLowerCase().includes(query) || meal.ingredients.some((ingredient) => ingredient.toLowerCase().includes(query))
       return matchesQuery && (catalogCategory === 'Tất cả' || meal.ingredients.includes(catalogCategory) || meal.tags.includes(catalogCategory))
     })
-    .sort((a, b) => catalogSort === 'Calo thấp nhất' ? a.kcal - b.kcal : catalogSort === 'Nhanh nhất' ? a.time - b.time : Number(b.safe) - Number(a.safe))
+    .sort((a, b) => catalogSort === 'Calo thấp nhất' ? a.kcal - b.kcal : catalogSort === 'Nhanh nhất' ? a.time - b.time : b.level - a.level)
 
   const handleMealDrop = (event: DragEvent, slot: string, label: string) => {
     event.preventDefault()
     const mealName = event.dataTransfer.getData('text/plain') || draggedMeal
     if (!mealName) return
+    const reason = blockedReason(mealName)
+    if (reason) { setDraggedMeal(''); setDropTarget(''); notify(`Không thể xếp ${mealName}: ${reason}`); return }
     setScheduledDrops((current) => ({ ...current, [`${activeDay}-${slot}`]: mealName }))
     setDraggedMeal('')
     setDropTarget('')
@@ -299,6 +366,8 @@ function App() {
   }
 
   const quickScheduleMeal = (mealName: string) => {
+    const reason = blockedReason(mealName)
+    if (reason) { notify(`Không thể thêm ${mealName}: ${reason}`); return }
     const firstEmptySnack = ['snack-0', 'snack-1'].find((slot) => !scheduledDrops[`${activeDay}-${slot}`])
     const slot = firstEmptySnack || 'snack-0'
     setScheduledDrops((current) => ({ ...current, [`${activeDay}-${slot}`]: mealName }))
@@ -364,12 +433,12 @@ function App() {
           <PageHero eyebrow="KẾ HOẠCH BỮA ĂN" title="Thực đơn tuần" subtitle="Kéo món từ danh sách vào lịch để sắp xếp từng bữa trong ngày." />
           <section className="menu-targets">
             <article className="goal-card">
-              <div className="macro-top"><span><i className="target-icon kcal"><Icon name="flame" size={15} /></i>Calo hôm nay</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ 1.850 kcal</small></strong></div>
-              <div className="mini-track kcal"><span style={{ width: `${Math.min(totals.kcal / 18.5, 100)}%` }} /></div>
+              <div className="macro-top"><span><i className="target-icon kcal"><Icon name="flame" size={15} /></i>Calo hôm nay</span><strong>{totals.kcal.toLocaleString('vi-VN')} <small>/ {targets.kcal.toLocaleString('vi-VN')} kcal</small></strong></div>
+              <div className="mini-track kcal"><span style={{ width: pct(totals.kcal, targets.kcal) }} /></div>
             </article>
-            <article className="macro-card protein"><div className="macro-top"><span><i className="target-icon protein"><Icon name="target" size={15} /></i>Đạm</span><strong>{totals.protein}g <small>/ 120g</small></strong></div><div className="mini-track"><span style={{ width: '90%' }} /></div></article>
-            <article className="macro-card carbs"><div className="macro-top"><span><i className="target-icon carbs"><Icon name="bowl" size={15} /></i>Tinh bột</span><strong>{totals.carb}g <small>/ 210g</small></strong></div><div className="mini-track"><span style={{ width: '89%' }} /></div></article>
-            <article className="macro-card fat"><div className="macro-top"><span><i className="target-icon fat"><Icon name="drop" size={15} /></i>Chất béo</span><strong>{totals.fat}g <small>/ 62g</small></strong></div><div className="mini-track"><span style={{ width: '85%' }} /></div></article>
+            <article className="macro-card protein"><div className="macro-top"><span><i className="target-icon protein"><Icon name="target" size={15} /></i>Đạm</span><strong>{totals.protein}g <small>/ {targets.protein}g</small></strong></div><div className="mini-track"><span style={{ width: pct(totals.protein, targets.protein) }} /></div></article>
+            <article className="macro-card carbs"><div className="macro-top"><span><i className="target-icon carbs"><Icon name="bowl" size={15} /></i>Tinh bột</span><strong>{totals.carb}g <small>/ {targets.carb}g</small></strong></div><div className="mini-track"><span style={{ width: pct(totals.carb, targets.carb) }} /></div></article>
+            <article className="macro-card fat"><div className="macro-top"><span><i className="target-icon fat"><Icon name="drop" size={15} /></i>Chất béo</span><strong>{totals.fat}g <small>/ {targets.fat}g</small></strong></div><div className="mini-track"><span style={{ width: pct(totals.fat, targets.fat) }} /></div></article>
           </section>
 
           <section className="menu-layout">
@@ -406,7 +475,7 @@ function App() {
               </div>
               {mealView === 'day' ? (
                 <div className="day-plan" style={{ paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 }}>
-                  {baseMeals.map((meal, index) => {
+                  {planMeals.map((meal, index) => {
                     const dropped = scheduledDrops[`${activeDay}-main-${index}`]
                     const food = (dropped && foodByName(dropped)) || foodFromBase(meal)
                     const snackName = scheduledDrops[`${activeDay}-snack-${index}`]
@@ -421,13 +490,13 @@ function App() {
                           onDrop={(event) => handleMealDrop(event, `main-${index}`, meal.type)}
                           {...foodHover(food)}
                         >
-                          <div className="plan-time"><strong>{meal.time}</strong><span>{meal.type}</span></div>
+                          <div className="plan-time"><strong>{meal.slotTime}</strong><span>{meal.type}</span></div>
                           <img src={food.image} alt="" />
                           <h3>{food.name}</h3>
-                          {!food.safe && <span className="warn-badge">Natri cao</span>}
+                          {!food.safe && <span className={badgeClass(food.level)}>{LEVEL_LABEL[food.level]}</span>}
                           {dropTarget === `main-${index}` && <div className="drop-hint">Thả để thay món</div>}
                         </article>
-                        {index < baseMeals.length - 1 && (
+                        {index < planMeals.length - 1 && (
                           <div
                             className={`snack-dropzone ${snack ? 'filled' : ''} ${dropTarget === `snack-${index}` ? 'drag-over' : ''}`}
                             onDragOver={(event) => event.preventDefault()}
@@ -453,7 +522,7 @@ function App() {
                   {days.map((day, dayIndex) => (
                     <article className={dayIndex === activeDay ? 'active' : ''} key={day.date} onClick={() => setActiveDay(dayIndex)}>
                       <header><div><span>{day.label}</span><strong>{day.date}/06</strong></div><b>{1650 + dayIndex * 35} kcal</b></header>
-                      {baseMeals.map((meal, mealIndex) => <div className="week-meal" key={meal.type}><img src={meal.image} alt="" /><span><strong>{meal.name}</strong><small>{meal.type} · {meal.kcal} kcal</small></span>{dayIndex === 4 && mealIndex === 2 ? <Icon name="warn" size={14} /> : <Icon name="check" size={14} />}</div>)}
+                      {planMeals.map((meal, mealIndex) => <div className="week-meal" key={meal.type}><img src={meal.image} alt="" /><span><strong>{meal.name}</strong><small>{meal.type} · {meal.kcal} kcal</small></span>{meal.safe ? <Icon name="check" size={14} /> : <Icon name="warn" size={14} />}</div>)}
                       <button onClick={(event) => { event.stopPropagation(); setActiveDay(dayIndex); setShowLibrary(true) }}><Icon name="plus" size={14} /> Thêm món</button>
                     </article>
                   ))}
@@ -466,7 +535,7 @@ function App() {
               <div className="drag-tools">
                 <label className="drag-search"><Icon name="search" size={15} /><input value={dragQuery} onChange={(event) => setDragQuery(event.target.value)} placeholder="Tìm món…" aria-label="Tìm món ăn" /></label>
                 <select className="drag-select" value={dragFilter} onChange={(event) => setDragFilter(event.target.value)} aria-label="Lọc theo nhóm">
-                  {['Tất cả', 'Thịt gà', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((filter) => <option value={filter} key={filter}>{filter}</option>)}
+                  {['Tất cả', 'Thịt heo', 'Thịt bò', 'Thịt gà', 'Thịt vịt', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((filter) => <option value={filter} key={filter}>{filter}</option>)}
                 </select>
               </div>
               <div className="draggable-foods">
@@ -481,7 +550,7 @@ function App() {
                   >
                     <img src={meal.image} alt="" />
                     <strong>{meal.name}</strong>
-                    {!meal.safe && <i className="caution-dot" aria-label="Lưu ý natri" />}
+                    {!meal.safe && <i className={meal.level === 1 ? 'caution-dot danger' : 'caution-dot'} aria-label={LEVEL_LABEL[meal.level]} />}
                     <button onClick={() => { closeHover(); quickScheduleMeal(meal.name) }} aria-label={`Thêm ${meal.name} vào bữa phụ`}><Icon name="plus" size={14} /></button>
                   </article>
                 ))}
@@ -505,7 +574,7 @@ function App() {
           </div>
 
           <div className="catalog-chips" role="group" aria-label="Phân loại">
-            {['Tất cả', 'Thịt gà', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây', 'Giàu đạm', 'Ít calo', 'Thuần chay'].map((item) => (
+            {['Tất cả', 'Thịt heo', 'Thịt bò', 'Thịt gà', 'Thịt vịt', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây', 'Giàu đạm', 'Ít calo', 'Thuần chay'].map((item) => (
               <button className={catalogCategory === item ? 'active' : ''} aria-pressed={catalogCategory === item} onClick={() => setCatalogCategory(item)} key={item}>{item}</button>
             ))}
           </div>
@@ -518,7 +587,7 @@ function App() {
                 <div className="catalog-photo">
                   <img src={meal.image} alt="" loading="lazy" />
                   <button className={favorite ? 'favorite' : ''} aria-pressed={favorite} onClick={() => setFavoriteFoods((items) => favorite ? items.filter((item) => item !== meal.name) : [...items, meal.name])} aria-label={`Yêu thích ${meal.name}`}><Icon name="heart" size={16} /></button>
-                  {!meal.safe && <span className="warn-badge">Natri cao</span>}
+                  {!meal.safe && <span className={badgeClass(meal.level)}>{LEVEL_LABEL[meal.level]}</span>}
                 </div>
                 <div className="catalog-card-body">
                   <h3>{meal.name}</h3>
@@ -654,7 +723,7 @@ function App() {
                   <div className="bmi-scale" role="img" aria-label={`BMI ${bmiInfo(profileData.height, profileData.weight).value}, ${bmiInfo(profileData.height, profileData.weight).label}`}>
                     <span className="bmi-pointer" style={{ left: `${bmiInfo(profileData.height, profileData.weight).pos}%` }} />
                     <div><i /><i /><i /><i /></div>
-                    <p><span>Thiếu cân</span><span>Bình thường</span><span>Thừa cân</span><span>Béo phì</span></p>
+                    <p><span>&lt; 18,5</span><span>18,5–22,9</span><span>23–24,9</span><span>≥ 25</span></p>
                   </div>
                 </article>
 
@@ -670,8 +739,8 @@ function App() {
 
                 <article className="panel profile-section">
                   <h2 className="titled"><span className="title-icon rose"><Icon name="heart" size={17} /></span>Sức khỏe & dị ứng</h2>
-                  <div className="health-group"><strong>Bệnh lý nền</strong><div className="health-options">{['Đái tháo đường', 'Cao huyết áp', 'Gout', 'Suy thận', 'Viêm dạ dày', 'Mỡ máu cao'].map((item) => <button disabled={!profileEditing} aria-pressed={conditions.includes(item)} className={conditions.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'condition')} key={item}>{item}</button>)}</div></div>
-                  <div className="health-group"><strong>Dị ứng thực phẩm</strong><div className="health-options">{['Đậu phộng', 'Hải sản', 'Sữa', 'Trứng', 'Đậu nành', 'Gluten', 'Hạt cây'].map((item) => <button disabled={!profileEditing} aria-pressed={allergies.includes(item)} className={allergies.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'allergy')} key={item}>{item}</button>)}</div></div>
+                  <div className="health-group"><strong>Bệnh lý nền</strong><div className="health-options">{conditionList.map((c) => c.name).map((item) => <button disabled={!profileEditing} aria-pressed={conditions.includes(item)} className={conditions.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'condition')} key={item}>{item}</button>)}</div></div>
+                  <div className="health-group"><strong>Dị ứng thực phẩm</strong><div className="health-options">{allergenList.map((a) => a.name).map((item) => <button disabled={!profileEditing} aria-pressed={allergies.includes(item)} className={allergies.includes(item) ? 'selected' : ''} onClick={() => toggleHealthItem(item, 'allergy')} key={item}>{item}</button>)}</div></div>
                   <div className="health-group">
                     <strong>Thai kỳ</strong>
                     <div className="health-options">{['Không áp dụng', 'Đang mang thai', 'Sau sinh / Cho con bú'].map((item) => <button disabled={!profileEditing} aria-pressed={profileData.pregnancy === item} className={profileData.pregnancy === item ? 'selected' : ''} onClick={() => setProfileData({ ...profileData, pregnancy: item })} key={item}>{item}</button>)}</div>
@@ -792,12 +861,12 @@ function App() {
             <span>3 bữa · {totals.kcal.toLocaleString('vi-VN')} kcal</span>
           </div>
           <div className="meal-list">
-            {baseMeals.map((meal) => (
-              <article className={`meal-card ${meal.status}`} key={meal.type} {...foodHover(foodFromBase(meal))}>
-                <div className="meal-time"><strong>{meal.time}</strong><span>{meal.type}</span></div>
+            {planMeals.map((meal) => (
+              <article className={`meal-card ${meal.safe ? 'safe' : 'warn'}`} key={meal.type} {...foodHover(foodFromBase(meal))}>
+                <div className="meal-time"><strong>{meal.slotTime}</strong><span>{meal.type}</span></div>
                 <img src={meal.image} alt="" />
                 <div className="meal-copy">
-                  <div className="meal-title"><h3>{meal.name}</h3>{meal.status !== 'safe' && <span className="warn-badge">Natri cao</span>}</div>
+                  <div className="meal-title"><h3>{meal.name}</h3>{!meal.safe && <span className={badgeClass(meal.level)}>{LEVEL_LABEL[meal.level]}</span>}</div>
                 </div>
               </article>
             ))}
@@ -817,7 +886,7 @@ function App() {
               <label className="food-search"><Icon name="search" size={18} /><input autoFocus value={foodQuery} onChange={(e) => setFoodQuery(e.target.value)} placeholder="Tìm món…" aria-label="Tìm món ăn" /></label>
             </div>
             <div className="category-pills">
-              {['Tất cả', 'Thịt gà', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((category) => (
+              {['Tất cả', 'Thịt heo', 'Thịt bò', 'Thịt gà', 'Thịt vịt', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((category) => (
                 <button className={foodCategory === category ? 'active' : ''} onClick={() => setFoodCategory(category)} key={category}>{category}</button>
               ))}
             </div>
@@ -828,7 +897,7 @@ function App() {
                   <article className="food-card" key={meal.name} {...foodHover(foodByName(meal.name))}>
                     <div className="food-photo">
                       <img src={meal.image} alt="" loading="lazy" />
-                      {!meal.safe && <span className="warn-badge">Natri cao</span>}
+                      {!meal.safe && <span className={badgeClass(meal.level)}>{LEVEL_LABEL[meal.level]}</span>}
                     </div>
                     <div className="food-info">
                       <h3>{meal.name}</h3>
