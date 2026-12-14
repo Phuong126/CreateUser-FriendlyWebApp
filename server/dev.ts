@@ -1,7 +1,7 @@
 // Chạy thử backend trên máy: `pnpm dev` trong thư mục server/ (cần Node 22.18+).
 // Đọc biến môi trường từ server/.env, mở http://localhost:8787/api/chat
 import { createServer } from 'node:http'
-import { OPTIONS, POST } from './api/chat.ts'
+import { OPTIONS, POST } from '../api/chat.ts'
 
 const port = Number(process.env.PORT ?? 8787)
 

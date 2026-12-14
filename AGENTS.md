@@ -43,5 +43,6 @@ Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascad
 - `src/logic/menu.ts` — weekly shopping list (print to PDF) and share-link encoding (dish codes only, no health data).
 - `src/logic/assistant.ts` — hybrid NLP, offline part: nlp.js intent classifier trained in the browser (lazy-loaded). Add example sentences to `CORPUS`; intent `consult` or low confidence goes to Gemini.
 - `src/logic/ruleEngine.ts` — medical rule engine, runs fully in the browser; health profile never leaves the device.
-- `src/api/chat.ts` — client for the chatbot backend; set `CHAT_API_URL` after deploying `server/`.
-- `server/` — separate chatbot backend (Gemini proxy) deployed on its own; Figma Make ignores it.
+- `src/api/chat.ts` — client for the chatbot; calls same-origin `/api/chat` (disabled on figma.site, override with `VITE_CHAT_API_URL`).
+- `api/chat.ts` — Vercel serverless function (Gemini proxy). The whole repo deploys as one Vercel project (`vercel.json`); see `server/README.md`. Figma Make ignores `api/` and `server/`.
+- `server/` — local dev runner (`server/dev.ts`), `.env.example` and deploy guide for the chatbot.

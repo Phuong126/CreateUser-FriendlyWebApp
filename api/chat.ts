@@ -1,9 +1,9 @@
-// POST /api/chat — chuyển câu hỏi của người dùng tới Gemini.
-// Chạy được trên Vercel (Root Directory = server) hoặc local bằng `pnpm dev`.
+// POST /api/chat — hàm serverless của Vercel: chuyển câu hỏi của người dùng tới Gemini.
+// Chạy thử trên máy: `pnpm dev` trong thư mục server/ (server/dev.ts gọi file này).
 //
 // Bảo mật:
 // - Khóa GEMINI_API_KEY chỉ nằm trên server (biến môi trường), không bao giờ gửi về trình duyệt.
-// - CORS chỉ cho các origin trong ALLOWED_ORIGIN (+ localhost khi chạy thử).
+// - Chỉ nhận yêu cầu từ chính web NutriMate (cùng địa chỉ), các origin trong ALLOWED_ORIGIN và localhost.
 // - Giới hạn số lần gọi theo IP; kiểm tra kích thước và kiểu dữ liệu đầu vào.
 // - Không lưu, không ghi log nội dung câu hỏi hay hồ sơ sức khỏe.
 
@@ -51,16 +51,18 @@ function parseBody(raw: unknown): ChatBody | null {
 }
 
 // ---------- CORS ----------
-function allowedOrigin(origin: string | null) {
+function allowedOrigin(origin: string | null, requestHost: string | null) {
   if (!origin) return null
+  // Web và API cùng một địa chỉ (deploy chung trên Vercel) → luôn cho phép
+  try { if (requestHost && new URL(origin).host === requestHost) return origin } catch { return null }
   const list = (process.env.ALLOWED_ORIGIN ?? '').split(',').map((s) => s.trim()).filter(Boolean)
   if (list.includes(origin)) return origin
   if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin
   return null
 }
 
-function corsHeaders(origin: string | null): Record<string, string> {
-  const allowed = allowedOrigin(origin)
+function corsHeaders(request: Request): Record<string, string> {
+  const allowed = allowedOrigin(request.headers.get('origin'), request.headers.get('x-forwarded-host') ?? request.headers.get('host'))
   return allowed
     ? { 'Access-Control-Allow-Origin': allowed, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600', Vary: 'Origin' }
     : { Vary: 'Origin' }
@@ -81,13 +83,12 @@ const json = (status: number, data: unknown, headers: Record<string, string>) =>
   new Response(JSON.stringify(data), { status, headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } })
 
 export function OPTIONS(request: Request) {
-  const headers = corsHeaders(request.headers.get('origin'))
+  const headers = corsHeaders(request)
   return new Response(null, { status: headers['Access-Control-Allow-Origin'] ? 204 : 403, headers })
 }
 
 export async function POST(request: Request) {
-  const origin = request.headers.get('origin')
-  const headers = corsHeaders(origin)
+  const headers = corsHeaders(request)
   if (!headers['Access-Control-Allow-Origin']) return json(403, { error: 'Origin không được phép.' }, headers)
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local'

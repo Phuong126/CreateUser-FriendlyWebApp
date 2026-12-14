@@ -1,12 +1,14 @@
-// Gọi backend chatbot (thư mục server/). Bản publish trên figma.site chỉ là web tĩnh,
-// nên backend được deploy riêng và địa chỉ của nó đặt ở CHAT_API_URL bên dưới.
+// Gọi backend chatbot. Khi web deploy trên Vercel, API nằm cùng địa chỉ tại /api/chat
+// (file api/chat.ts ở thư mục gốc, code trong server/api/chat.ts).
 
 /**
- * Địa chỉ backend chat. Sau khi deploy server/ (ví dụ lên Vercel), dán địa chỉ vào đây,
- * ví dụ 'https://nutrimate-server.vercel.app/api/chat'.
- * Có thể ghi đè bằng biến môi trường VITE_CHAT_API_URL khi chạy trên máy.
+ * Địa chỉ backend chat:
+ * - Mặc định '/api/chat' (cùng địa chỉ với web trên Vercel).
+ * - Bản xem trước / publish trong Figma Make không có backend → báo "chưa kết nối".
+ * - Chạy trên máy: đặt VITE_CHAT_API_URL=http://localhost:8787/api/chat trong .env.local.
  */
-const CHAT_API_URL: string = import.meta.env.VITE_CHAT_API_URL || ''
+const onFigma = typeof window !== 'undefined' && /(^|\.)figma\.(site|com)$|figmaiframepreview/.test(window.location.hostname)
+const CHAT_API_URL: string = import.meta.env.VITE_CHAT_API_URL || (onFigma ? '' : '/api/chat')
 
 export type ChatTurn = { role: 'user' | 'model'; text: string }
 
