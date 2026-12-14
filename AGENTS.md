@@ -38,7 +38,7 @@ Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascad
 
 ## NutriMate additions
 
-- `src/data/*.json` — generated from the team's Excel database by `pnpm data:build <file.xlsx>` (`scripts/xlsx-to-json.mjs`). Do not edit the JSON by hand; `src/data/index.ts` holds the types.
+- `src/data/*.json` — the app's food database (dishes, ingredients, allergens, conditions, drugs, medical rules), converted once from the team's Excel file. Edit these JSON files directly to add or fix data; `src/data/index.ts` holds the types. A dish's `nutrition` is the sum of its `recipe` ingredients (per 100 g × grams / 100).
 - `src/logic/nutrition.ts` — BMI (Asian cut-offs), BMR (Mifflin-St Jeor), TDEE, Goal Setter with safety limits.
 - `src/logic/ruleEngine.ts` — medical rule engine, runs fully in the browser; health profile never leaves the device.
 - `src/api/chat.ts` — client for the chatbot backend; set `CHAT_API_URL` after deploying `server/`.
