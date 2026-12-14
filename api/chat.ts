@@ -14,6 +14,14 @@ type ChatBody = {
 }
 
 const MAX_MESSAGES = 12
+const GEMINI_BASE = process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta'
+
+/** Câu hỏi dinh dưỡng ngắn không cần suy luận sâu: giảm mức "suy nghĩ" để trả lời nhanh. */
+function fastThinking(model: string) {
+  if (/^gemini-2\.5-flash/.test(model)) return { thinkingBudget: 0 }
+  if (/^gemini-2\.5-pro/.test(model)) return { thinkingBudget: 128 }
+  return { thinkingLevel: 'LOW' } // Gemini 3 trở lên
+}
 const MAX_TEXT = 1000
 const RATE_LIMIT = { windowMs: 60_000, max: 10 }
 
@@ -111,25 +119,62 @@ export async function POST(request: Request) {
   ].filter(Boolean)
 
   const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
+  const callGemini = (thinking: boolean) => fetch(`${GEMINI_BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (contextLines.length ? `\n\nThông tin người dùng:\n${contextLines.join('\n')}` : '') }] },
+      contents: body.messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+      generationConfig: { maxOutputTokens: 500, temperature: 0.6, ...(thinking ? { thinkingConfig: fastThinking(model) } : {}) },
+    }),
+    signal: AbortSignal.timeout(25_000),
+  })
+
+  let res: Response
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (contextLines.length ? `\n\nThông tin người dùng:\n${contextLines.join('\n')}` : '') }] },
-        contents: body.messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-        generationConfig: { maxOutputTokens: 600, temperature: 0.6 },
-      }),
-      signal: AbortSignal.timeout(25_000),
-    })
-    if (!res.ok) {
-      console.error('Gemini lỗi', res.status) // chỉ ghi mã lỗi, không ghi nội dung
-      return json(502, { error: 'Trợ lý đang bận, thử lại sau nhé.' }, headers)
-    }
-    const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] }
-    const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('').trim()
-    return json(200, { reply: reply || 'Mình chưa có câu trả lời phù hợp, bạn hỏi lại theo cách khác nhé.' }, headers)
+    res = await callGemini(true)
+    // Model không nhận cấu hình "suy nghĩ ít" → gọi lại không kèm cấu hình đó
+    if (res.status === 400) res = await callGemini(false)
   } catch {
     return json(504, { error: 'Không kết nối được trợ lý, thử lại sau nhé.' }, headers)
   }
+  if (!res.ok || !res.body) {
+    // Chỉ ghi mã lỗi và câu báo lỗi của Google, không ghi nội dung câu hỏi
+    const detail = await res.json().then((d: { error?: { message?: string } }) => d.error?.message ?? '').catch(() => '')
+    console.error('Gemini lỗi', res.status, model, detail.slice(0, 200))
+    return json(502, { error: 'Trợ lý đang bận, thử lại sau nhé.' }, headers)
+  }
+
+  // Trả chữ về web dần dần (stream) ngay khi Gemini viết, thay vì chờ cả câu
+  const upstream = res.body.pipeThrough(new TextDecoderStream()).getReader()
+  const encoder = new TextEncoder()
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let buffer = ''
+      let sent = false
+      try {
+        for (;;) {
+          const { value, done } = await upstream.read()
+          if (done) break
+          buffer += value
+          const lines = buffer.split('\n')
+          buffer = lines.pop() ?? ''
+          for (const line of lines) {
+            if (!line.startsWith('data:')) continue
+            try {
+              const chunk = JSON.parse(line.slice(5)) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] }
+              const text = chunk.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text ?? '').join('') ?? ''
+              if (text) { controller.enqueue(encoder.encode(text)); sent = true }
+            } catch { /* bỏ qua dòng hỏng */ }
+          }
+        }
+        if (!sent) controller.enqueue(encoder.encode('Mình chưa có câu trả lời phù hợp, bạn hỏi lại theo cách khác nhé.'))
+      } catch {
+        controller.enqueue(encoder.encode(sent ? ' …' : 'Trợ lý phản hồi quá lâu, thử lại sau nhé.'))
+      } finally {
+        controller.close()
+      }
+    },
+  })
+  return new Response(stream, { status: 200, headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } })
 }

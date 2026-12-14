@@ -49,7 +49,7 @@ const CORPUS: Record<Intent, string[]> = {
   'info.kcal': ['hôm nay bao nhiêu calo', 'tổng calo hôm nay', 'tôi đã ăn bao nhiêu kcal', 'còn bao nhiêu calo', 'calo hôm nay thế nào'],
   'info.protein': ['tôi còn thiếu bao nhiêu đạm', 'lượng protein hôm nay', 'đạm hôm nay đủ chưa', 'macro hôm nay'],
   'info.bmi': ['chỉ số bmi của tôi', 'bmi bao nhiêu', 'tdee của tôi là bao nhiêu', 'mỗi ngày tôi cần bao nhiêu calo', 'bmr của tôi'],
-  'dish.add': ['thêm phở bò vào bữa sáng', 'cho cháo gà vào bữa tối', 'xếp bún chả vào bữa trưa', 'thêm món này vào thực đơn', 'bữa phụ ăn chuối', 'đổi bữa tối thành cá kho tộ'],
+  'dish.add': ['thêm phở bò', 'thêm bún chả', 'xếp cháo gà', 'thêm món cá kho tộ', 'thêm phở bò vào bữa sáng', 'cho cháo gà vào bữa tối', 'xếp bún chả vào bữa trưa', 'thêm món này vào thực đơn', 'bữa phụ ăn chuối', 'đổi bữa tối thành cá kho tộ'],
   'dish.info': ['phở bò bao nhiêu calo', 'cháo gà có bao nhiêu đạm', 'món này có hợp với tôi không', 'bún chả có an toàn không', 'thành phần của cơm tấm', 'cá kho tộ ăn được không'],
   'dish.remove': ['bỏ bữa phụ', 'xóa món ở bữa phụ', 'không ăn bữa phụ nữa'],
   'suggest.protein': ['gợi ý món giàu đạm', 'món nào nhiều protein', 'tìm món nhiều đạm', 'muốn ăn thêm đạm'],
@@ -122,6 +122,8 @@ export async function createAssistant(dishes: Dish[]) {
     if (dish && (!intent || score < THRESHOLD) && /calo|kcal|dam|protein|an toan|an duoc|thanh phan|bao nhieu/.test(fold(text))) {
       return { intent: 'dish.info', score: 0.75, dish, slot }
     }
+    // "thêm/xếp <tên món> …" có tên món rõ ràng → xếp món, kể cả khi mô hình chưa chắc
+    if (dish && /^(them|xep|cho|bo sung)\b/.test(fold(text)) && intent !== 'dish.info') return { intent: 'dish.add', score: Math.max(score, 0.8), dish, slot }
     if (!intent || intent === 'consult' || score < THRESHOLD) return { intent: null, score, dish, slot }
     return { intent, score, dish, slot }
   }
