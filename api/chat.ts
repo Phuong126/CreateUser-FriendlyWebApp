@@ -10,7 +10,7 @@
 type Turn = { role: 'user' | 'model'; text: string }
 type ChatBody = {
   messages: Turn[]
-  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number }
+  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dishes?: string[] }
 }
 
 const MAX_MESSAGES = 12
@@ -26,11 +26,21 @@ const MAX_TEXT = 1000
 const RATE_LIMIT = { windowMs: 60_000, max: 10 }
 
 const SYSTEM_PROMPT = `Bạn là Nutri, trợ lý dinh dưỡng của web NutriMate (Việt Nam).
-- Trả lời bằng tiếng Việt, ngắn gọn (tối đa khoảng 120 từ), thân thiện.
+- Trả lời bằng tiếng Việt, ngắn gọn (tối đa khoảng 120 từ), thân thiện. Không tự giới thiệu, không chào lại ở mỗi câu trả lời.
+- Định dạng: câu ngắn, gạch đầu dòng bằng "- ", in đậm bằng **…** thật ít. Không dùng tiêu đề, bảng hay emoji.
 - Chỉ tư vấn về dinh dưỡng, thực đơn, món ăn Việt Nam và thói quen ăn uống.
 - Luôn tôn trọng dị ứng và bệnh lý người dùng cung cấp; không gợi ý món có thành phần dị ứng.
 - Không chẩn đoán bệnh, không kê đơn hay đổi liều thuốc. Với triệu chứng bất thường hoặc câu hỏi về thuốc, khuyên hỏi bác sĩ.
 - Nếu câu hỏi ngoài phạm vi dinh dưỡng, lịch sự từ chối và quay lại chủ đề.`
+
+/** Luật gợi ý món: chỉ lấy từ CSDL của app, đánh dấu bằng mã để web hiện thẻ món kéo thả được. */
+const DISH_RULES = `
+Khi gợi ý món ăn cụ thể:
+- CHỈ chọn món trong DANH SÁCH MÓN bên dưới (đã lọc theo hồ sơ sức khỏe của người dùng). Không bịa món ngoài danh sách.
+- Viết tên món rồi ghi mã trong ngoặc vuông kép ngay sau, ví dụ: Cháo gà [[M004]]. Tối đa 4 món mỗi câu trả lời.
+- Món đánh dấu "lưu ý" chỉ gợi ý khi thật phù hợp, và nói ngắn gọn điều cần lưu ý.
+- Có thể nêu nguyên tắc chung (VD: ưu tiên rau, đạm nạc), nhưng ví dụ món phải lấy từ danh sách.
+DANH SÁCH MÓN (mã | tên | kcal/phần | đạm g | trạng thái):`
 
 // ---------- Kiểm tra dữ liệu đầu vào ----------
 const isStr = (v: unknown, max: number): v is string => typeof v === 'string' && v.trim().length > 0 && v.length <= max
@@ -54,6 +64,8 @@ function parseBody(raw: unknown): ChatBody | null {
     if (c.conditions !== undefined && !isStrList(c.conditions)) return null
     if (c.dayKcal !== undefined && !isNum(c.dayKcal)) return null
     if (c.targetKcal !== undefined && !isNum(c.targetKcal)) return null
+    // Danh sách món: "M001|Phở bò|455|34|an toàn"
+    if (c.dishes !== undefined && !(Array.isArray(c.dishes) && c.dishes.length <= 150 && c.dishes.every((d) => typeof d === 'string' && /^M\d{1,4}\|[^|\n]{1,80}\|\d{1,5}\|\d{1,4}\|(an toàn|lưu ý)$/.test(d)))) return null
   }
   return raw as ChatBody
 }
@@ -105,7 +117,7 @@ export async function POST(request: Request) {
   const key = process.env.GEMINI_API_KEY
   if (!key) return json(503, { error: 'Server chưa cấu hình GEMINI_API_KEY.' }, headers)
 
-  if (Number(request.headers.get('content-length') ?? 0) > 20_000) return json(413, { error: 'Yêu cầu quá lớn.' }, headers)
+  if (Number(request.headers.get('content-length') ?? 0) > 40_000) return json(413, { error: 'Yêu cầu quá lớn.' }, headers)
   let body: ChatBody | null = null
   try { body = parseBody(await request.json()) } catch { body = null }
   if (!body) return json(400, { error: 'Dữ liệu gửi lên không hợp lệ.' }, headers)
@@ -124,7 +136,7 @@ export async function POST(request: Request) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (contextLines.length ? `\n\nThông tin người dùng:\n${contextLines.join('\n')}` : '') }] },
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (contextLines.length ? `\n\nThông tin người dùng:\n${contextLines.join('\n')}` : '') + (c.dishes?.length ? `\n${DISH_RULES}\n${c.dishes.join('\n')}` : '') }] },
       contents: body.messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
       generationConfig: { maxOutputTokens: 500, temperature: 0.6, ...(thinking ? { thinkingConfig: fastThinking(model) } : {}) },
     }),
