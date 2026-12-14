@@ -1,0 +1,2402 @@
+[
+ {
+  "code": "NL001",
+  "name": "Bánh phở",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 141,
+   "protein_g": 3.2,
+   "carb_g": 31,
+   "fat_g": 0.4,
+   "chat_xo_g": 0.5,
+   "duong_g": 0,
+   "natri_mg": 10,
+   "kali_mg": 30
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL002",
+  "name": "Thịt bò nạc",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "thit_do"
+  ],
+  "per100g": {
+   "kcal": 118,
+   "protein_g": 21,
+   "carb_g": 0,
+   "fat_g": 3.8,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 60,
+   "kali_mg": 350
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL003",
+  "name": "Nước dùng xương",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 15,
+   "protein_g": 2,
+   "carb_g": 0,
+   "fat_g": 0.5,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 350,
+   "kali_mg": 50
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL004",
+  "name": "Hành lá, rau thơm, gừng",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 30,
+   "protein_g": 1.8,
+   "carb_g": 6,
+   "fat_g": 0.2,
+   "chat_xo_g": 2,
+   "duong_g": 2,
+   "natri_mg": 15,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL005",
+  "name": "Nước mắm",
+  "marketGroup": "Gia vị",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 35,
+   "protein_g": 5,
+   "carb_g": 3,
+   "fat_g": 0,
+   "chat_xo_g": 0,
+   "duong_g": 3,
+   "natri_mg": 7800,
+   "kali_mg": 290
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL006",
+  "name": "Bún tươi",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 110,
+   "protein_g": 1.7,
+   "carb_g": 25,
+   "fat_g": 0.1,
+   "chat_xo_g": 0.5,
+   "duong_g": 0,
+   "natri_mg": 5,
+   "kali_mg": 20
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL007",
+  "name": "Thịt ba chỉ heo",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "thit_do"
+  ],
+  "per100g": {
+   "kcal": 260,
+   "protein_g": 16.5,
+   "carb_g": 0,
+   "fat_g": 21.5,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 60,
+   "kali_mg": 280
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL008",
+  "name": "Thịt heo nạc",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "thit_do"
+  ],
+  "per100g": {
+   "kcal": 139,
+   "protein_g": 19,
+   "carb_g": 0,
+   "fat_g": 7,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 60,
+   "kali_mg": 340
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL009",
+  "name": "Rau sống các loại",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 20,
+   "protein_g": 1.5,
+   "carb_g": 3.5,
+   "fat_g": 0.2,
+   "chat_xo_g": 2,
+   "duong_g": 1.5,
+   "natri_mg": 20,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL010",
+  "name": "Gạo tẻ",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 344,
+   "protein_g": 7.9,
+   "carb_g": 76,
+   "fat_g": 1,
+   "chat_xo_g": 0.4,
+   "duong_g": 0,
+   "natri_mg": 5,
+   "kali_mg": 100
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL011",
+  "name": "Sườn heo",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "thit_do"
+  ],
+  "per100g": {
+   "kcal": 187,
+   "protein_g": 17.9,
+   "carb_g": 0,
+   "fat_g": 12.8,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 60,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL012",
+  "name": "Đồ chua (cà rốt, củ cải)",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 30,
+   "protein_g": 0.6,
+   "carb_g": 7,
+   "fat_g": 0,
+   "chat_xo_g": 1.5,
+   "duong_g": 5,
+   "natri_mg": 400,
+   "kali_mg": 150
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL013",
+  "name": "Thịt gà",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 199,
+   "protein_g": 20.3,
+   "carb_g": 0,
+   "fat_g": 13.1,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 70,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL014",
+  "name": "Bánh mì",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [
+   "GLUTEN"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 249,
+   "protein_g": 7.9,
+   "carb_g": 52.6,
+   "fat_g": 0.8,
+   "chat_xo_g": 2,
+   "duong_g": 4,
+   "natri_mg": 500,
+   "kali_mg": 100
+  },
+  "gramsPerUnit": 80,
+  "buyUnit": "ổ"
+ },
+ {
+  "code": "NL015",
+  "name": "Trứng gà",
+  "marketGroup": "Trứng sữa",
+  "allergens": [
+   "TRUNG"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 166,
+   "protein_g": 14.8,
+   "carb_g": 0.5,
+   "fat_g": 11.6,
+   "chat_xo_g": 0,
+   "duong_g": 0.5,
+   "natri_mg": 140,
+   "kali_mg": 130
+  },
+  "gramsPerUnit": 50,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL016",
+  "name": "Dầu ăn",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 900,
+   "protein_g": 0,
+   "carb_g": 0,
+   "fat_g": 100,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 0,
+   "kali_mg": 0
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL017",
+  "name": "Dưa leo",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 15,
+   "protein_g": 0.7,
+   "carb_g": 3,
+   "fat_g": 0.1,
+   "chat_xo_g": 0.5,
+   "duong_g": 1.7,
+   "natri_mg": 2,
+   "kali_mg": 150
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL018",
+  "name": "Cá lóc",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 97,
+   "protein_g": 18.2,
+   "carb_g": 0,
+   "fat_g": 2.7,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 60,
+   "kali_mg": 300
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL019",
+  "name": "Dứa (thơm)",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 50,
+   "protein_g": 0.5,
+   "carb_g": 13,
+   "fat_g": 0.1,
+   "chat_xo_g": 1.4,
+   "duong_g": 10,
+   "natri_mg": 1,
+   "kali_mg": 110
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL020",
+  "name": "Cà chua",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 20,
+   "protein_g": 0.9,
+   "carb_g": 4,
+   "fat_g": 0.2,
+   "chat_xo_g": 1.2,
+   "duong_g": 2.6,
+   "natri_mg": 5,
+   "kali_mg": 240
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL021",
+  "name": "Giá đỗ",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 43,
+   "protein_g": 5.5,
+   "carb_g": 5.3,
+   "fat_g": 0.2,
+   "chat_xo_g": 1.8,
+   "duong_g": 4,
+   "natri_mg": 6,
+   "kali_mg": 150
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL022",
+  "name": "Me chua",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 239,
+   "protein_g": 2.8,
+   "carb_g": 62.5,
+   "fat_g": 0.6,
+   "chat_xo_g": 5,
+   "duong_g": 57,
+   "natri_mg": 28,
+   "kali_mg": 630
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL023",
+  "name": "Cá basa",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 124,
+   "protein_g": 16,
+   "carb_g": 0,
+   "fat_g": 6.6,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 60,
+   "kali_mg": 300
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL024",
+  "name": "Đường",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [
+   "nhieu_duong"
+  ],
+  "per100g": {
+   "kcal": 400,
+   "protein_g": 0,
+   "carb_g": 100,
+   "fat_g": 0,
+   "chat_xo_g": 0,
+   "duong_g": 100,
+   "natri_mg": 1,
+   "kali_mg": 2
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL025",
+  "name": "Rau muống",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "per100g": {
+   "kcal": 23,
+   "protein_g": 3,
+   "carb_g": 2.5,
+   "fat_g": 0.2,
+   "chat_xo_g": 1,
+   "duong_g": 0.4,
+   "natri_mg": 40,
+   "kali_mg": 330
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL026",
+  "name": "Tỏi",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "nhieu_fodmap"
+  ],
+  "per100g": {
+   "kcal": 121,
+   "protein_g": 6,
+   "carb_g": 23.5,
+   "fat_g": 0.5,
+   "chat_xo_g": 1.5,
+   "duong_g": 1,
+   "natri_mg": 17,
+   "kali_mg": 400
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL027",
+  "name": "Đậu phụ",
+  "marketGroup": "Đậu hạt",
+  "allergens": [
+   "DAU_NANH"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 95,
+   "protein_g": 10.9,
+   "carb_g": 0.7,
+   "fat_g": 5.4,
+   "chat_xo_g": 0.4,
+   "duong_g": 0,
+   "natri_mg": 7,
+   "kali_mg": 120
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL028",
+  "name": "Trứng vịt",
+  "marketGroup": "Trứng sữa",
+  "allergens": [
+   "TRUNG"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 184,
+   "protein_g": 13,
+   "carb_g": 1,
+   "fat_g": 14.2,
+   "chat_xo_g": 0,
+   "duong_g": 1,
+   "natri_mg": 150,
+   "kali_mg": 140
+  },
+  "gramsPerUnit": 70,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL029",
+  "name": "Nước dừa",
+  "marketGroup": "Đồ uống",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 19,
+   "protein_g": 0.7,
+   "carb_g": 3.7,
+   "fat_g": 0.2,
+   "chat_xo_g": 1.1,
+   "duong_g": 2.6,
+   "natri_mg": 105,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL030",
+  "name": "Bánh tráng",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 333,
+   "protein_g": 4,
+   "carb_g": 78.9,
+   "fat_g": 0.2,
+   "chat_xo_g": 0.5,
+   "duong_g": 0,
+   "natri_mg": 200,
+   "kali_mg": 30
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL031",
+  "name": "Tôm",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "GIAP_XAC"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 82,
+   "protein_g": 18.4,
+   "carb_g": 0,
+   "fat_g": 1.8,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 150,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL032",
+  "name": "Tương đậu phộng",
+  "marketGroup": "Gia vị",
+  "allergens": [
+   "DAU_PHONG"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 588,
+   "protein_g": 25,
+   "carb_g": 20,
+   "fat_g": 50,
+   "chat_xo_g": 6,
+   "duong_g": 9,
+   "natri_mg": 450,
+   "kali_mg": 650
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL033",
+  "name": "Giò heo",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "thit_do"
+  ],
+  "per100g": {
+   "kcal": 230,
+   "protein_g": 15.7,
+   "carb_g": 0,
+   "fat_g": 18.6,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 80,
+   "kali_mg": 200
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL034",
+  "name": "Mắm ruốc / mắm tôm",
+  "marketGroup": "Gia vị",
+  "allergens": [
+   "GIAP_XAC"
+  ],
+  "tags": [
+   "nhieu_natri",
+   "len_men"
+  ],
+  "per100g": {
+   "kcal": 140,
+   "protein_g": 25,
+   "carb_g": 3,
+   "fat_g": 2,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 7000,
+   "kali_mg": 300
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL035",
+  "name": "Sả, ớt",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [
+   "cay"
+  ],
+  "per100g": {
+   "kcal": 40,
+   "protein_g": 1.5,
+   "carb_g": 9,
+   "fat_g": 0.5,
+   "chat_xo_g": 3,
+   "duong_g": 2,
+   "natri_mg": 5,
+   "kali_mg": 400
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL036",
+  "name": "Rau ngót",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "rau_ngot"
+  ],
+  "per100g": {
+   "kcal": 35,
+   "protein_g": 5.3,
+   "carb_g": 3.4,
+   "fat_g": 0.3,
+   "chat_xo_g": 1.5,
+   "duong_g": 0.5,
+   "natri_mg": 40,
+   "kali_mg": 450
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL037",
+  "name": "Sữa chua không đường",
+  "marketGroup": "Trứng sữa",
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 61,
+   "protein_g": 3.5,
+   "carb_g": 4.7,
+   "fat_g": 3.3,
+   "chat_xo_g": 0,
+   "duong_g": 4.7,
+   "natri_mg": 46,
+   "kali_mg": 155
+  },
+  "gramsPerUnit": 100,
+  "buyUnit": "hộp"
+ },
+ {
+  "code": "NL038",
+  "name": "Chuối",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [
+   "giau_kali"
+  ],
+  "per100g": {
+   "kcal": 89,
+   "protein_g": 1.1,
+   "carb_g": 22.8,
+   "fat_g": 0.3,
+   "chat_xo_g": 2.6,
+   "duong_g": 12.2,
+   "natri_mg": 1,
+   "kali_mg": 358
+  },
+  "gramsPerUnit": 120,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL039",
+  "name": "Gạo lứt",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [],
+  "tags": [
+   "ngu_coc_nguyen_hat"
+  ],
+  "per100g": {
+   "kcal": 362,
+   "protein_g": 7.5,
+   "carb_g": 76,
+   "fat_g": 2.7,
+   "chat_xo_g": 3.5,
+   "duong_g": 0.7,
+   "natri_mg": 4,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL040",
+  "name": "Cá hồi",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "omega3"
+  ],
+  "per100g": {
+   "kcal": 208,
+   "protein_g": 20,
+   "carb_g": 0,
+   "fat_g": 13,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 60,
+   "kali_mg": 360
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL041",
+  "name": "Dầu ô liu",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 884,
+   "protein_g": 0,
+   "carb_g": 0,
+   "fat_g": 100,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 2,
+   "kali_mg": 1
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL042",
+  "name": "Lòng heo",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "noi_tang",
+   "nhieu_purin"
+  ],
+  "per100g": {
+   "kcal": 180,
+   "protein_g": 12,
+   "carb_g": 0,
+   "fat_g": 14.5,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 120,
+   "kali_mg": 150
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL043",
+  "name": "Mực ống",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "NHUYEN_THE"
+  ],
+  "tags": [
+   "nhieu_purin"
+  ],
+  "per100g": {
+   "kcal": 73,
+   "protein_g": 16.3,
+   "carb_g": 0,
+   "fat_g": 0.9,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 260,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL044",
+  "name": "Cần tây",
+  "marketGroup": "Rau củ",
+  "allergens": [
+   "CAN_TAY"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 16,
+   "protein_g": 0.7,
+   "carb_g": 3,
+   "fat_g": 0.2,
+   "chat_xo_g": 1.6,
+   "duong_g": 1.3,
+   "natri_mg": 80,
+   "kali_mg": 260
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL045",
+  "name": "Hành tây, ớt chuông",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "nhieu_fodmap"
+  ],
+  "per100g": {
+   "kcal": 35,
+   "protein_g": 1,
+   "carb_g": 8,
+   "fat_g": 0.2,
+   "chat_xo_g": 1.8,
+   "duong_g": 4.5,
+   "natri_mg": 4,
+   "kali_mg": 170
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL046",
+  "name": "Dầu hào",
+  "marketGroup": "Gia vị",
+  "allergens": [
+   "NHUYEN_THE"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 51,
+   "protein_g": 1.4,
+   "carb_g": 11,
+   "fat_g": 0.3,
+   "chat_xo_g": 0.3,
+   "duong_g": 5,
+   "natri_mg": 2700,
+   "kali_mg": 50
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL047",
+  "name": "Bơ (quả)",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [
+   "giau_kali"
+  ],
+  "per100g": {
+   "kcal": 160,
+   "protein_g": 2,
+   "carb_g": 8.5,
+   "fat_g": 14.7,
+   "chat_xo_g": 6.7,
+   "duong_g": 0.7,
+   "natri_mg": 7,
+   "kali_mg": 485
+  },
+  "gramsPerUnit": 250,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL048",
+  "name": "Sữa đặc",
+  "marketGroup": "Trứng sữa",
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [
+   "nhieu_duong",
+   "nhieu_fodmap",
+   "giau_lactose"
+  ],
+  "per100g": {
+   "kcal": 321,
+   "protein_g": 7.9,
+   "carb_g": 54,
+   "fat_g": 8.7,
+   "chat_xo_g": 0,
+   "duong_g": 54,
+   "natri_mg": 127,
+   "kali_mg": 371
+  },
+  "gramsPerUnit": 380,
+  "buyUnit": "lon"
+ },
+ {
+  "code": "NL049",
+  "name": "Sữa tươi",
+  "marketGroup": "Trứng sữa",
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [
+   "nhieu_fodmap",
+   "giau_lactose"
+  ],
+  "per100g": {
+   "kcal": 61,
+   "protein_g": 3.2,
+   "carb_g": 4.8,
+   "fat_g": 3.3,
+   "chat_xo_g": 0,
+   "duong_g": 4.8,
+   "natri_mg": 43,
+   "kali_mg": 150
+  },
+  "gramsPerUnit": 1000,
+  "buyUnit": "hộp 1 lít"
+ },
+ {
+  "code": "NL050",
+  "name": "Cải bó xôi",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k",
+   "giau_kali",
+   "giau_oxalat"
+  ],
+  "per100g": {
+   "kcal": 23,
+   "protein_g": 2.9,
+   "carb_g": 3.6,
+   "fat_g": 0.4,
+   "chat_xo_g": 2.2,
+   "duong_g": 0.4,
+   "natri_mg": 79,
+   "kali_mg": 558
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL051",
+  "name": "Nước mía",
+  "marketGroup": "Đồ uống",
+  "allergens": [],
+  "tags": [
+   "nhieu_duong"
+  ],
+  "per100g": {
+   "kcal": 70,
+   "protein_g": 0,
+   "carb_g": 18,
+   "fat_g": 0,
+   "chat_xo_g": 0,
+   "duong_g": 18,
+   "natri_mg": 4,
+   "kali_mg": 40
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL052",
+  "name": "Bưởi",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [
+   "buoi"
+  ],
+  "per100g": {
+   "kcal": 38,
+   "protein_g": 0.8,
+   "carb_g": 9.6,
+   "fat_g": 0,
+   "chat_xo_g": 1,
+   "duong_g": 7,
+   "natri_mg": 1,
+   "kali_mg": 216
+  },
+  "gramsPerUnit": 1000,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL053",
+  "name": "Thịt vịt",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 267,
+   "protein_g": 17.8,
+   "carb_g": 0,
+   "fat_g": 21.8,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 70,
+   "kali_mg": 210
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL054",
+  "name": "Chim cút",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 192,
+   "protein_g": 19.6,
+   "carb_g": 0,
+   "fat_g": 12.1,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 53,
+   "kali_mg": 216
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL055",
+  "name": "Chim bồ câu",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 142,
+   "protein_g": 17.5,
+   "carb_g": 0,
+   "fat_g": 7.5,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 51,
+   "kali_mg": 237
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL056",
+  "name": "Ức gà bỏ da",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 120,
+   "protein_g": 22.5,
+   "carb_g": 0,
+   "fat_g": 2.6,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 45,
+   "kali_mg": 370
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL057",
+  "name": "Đùi gà có da",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 221,
+   "protein_g": 16,
+   "carb_g": 0,
+   "fat_g": 17,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 84,
+   "kali_mg": 200
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL058",
+  "name": "Thịt bò xay",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "thit_do"
+  ],
+  "per100g": {
+   "kcal": 254,
+   "protein_g": 17.2,
+   "carb_g": 0,
+   "fat_g": 20,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 66,
+   "kali_mg": 270
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL059",
+  "name": "Gan heo",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "noi_tang",
+   "nhieu_purin"
+  ],
+  "per100g": {
+   "kcal": 134,
+   "protein_g": 21.4,
+   "carb_g": 2.5,
+   "fat_g": 3.7,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 87,
+   "kali_mg": 273
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL060",
+  "name": "Chả lụa",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 136,
+   "protein_g": 21.5,
+   "carb_g": 0,
+   "fat_g": 5.5,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 800,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL061",
+  "name": "Lạp xưởng",
+  "marketGroup": "Thịt cá",
+  "allergens": [],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 585,
+   "protein_g": 23,
+   "carb_g": 10,
+   "fat_g": 50.2,
+   "chat_xo_g": 0,
+   "duong_g": 9,
+   "natri_mg": 1000,
+   "kali_mg": 260
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL062",
+  "name": "Cá thu",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "giau_histamin"
+  ],
+  "per100g": {
+   "kcal": 139,
+   "protein_g": 19.3,
+   "carb_g": 0,
+   "fat_g": 6.3,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 59,
+   "kali_mg": 446
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL063",
+  "name": "Cá ngừ",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "giau_histamin"
+  ],
+  "per100g": {
+   "kcal": 109,
+   "protein_g": 24.4,
+   "carb_g": 0,
+   "fat_g": 0.5,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 45,
+   "kali_mg": 441
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL064",
+  "name": "Cá rô phi",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 96,
+   "protein_g": 20.1,
+   "carb_g": 0,
+   "fat_g": 1.7,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 52,
+   "kali_mg": 302
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL065",
+  "name": "Cua đồng",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "GIAP_XAC"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 87,
+   "protein_g": 12.3,
+   "carb_g": 2,
+   "fat_g": 3.3,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 300,
+   "kali_mg": 200
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL066",
+  "name": "Nghêu",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "NHUYEN_THE"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 86,
+   "protein_g": 14.7,
+   "carb_g": 3.6,
+   "fat_g": 1,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 600,
+   "kali_mg": 300
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL067",
+  "name": "Bạch tuộc",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "NHUYEN_THE"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 82,
+   "protein_g": 14.9,
+   "carb_g": 2.2,
+   "fat_g": 1,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 230,
+   "kali_mg": 350
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL068",
+  "name": "Lươn",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 184,
+   "protein_g": 18.4,
+   "carb_g": 0,
+   "fat_g": 11.7,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 51,
+   "kali_mg": 272
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL069",
+  "name": "Chả cá",
+  "marketGroup": "Thịt cá",
+  "allergens": [
+   "CA"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 119,
+   "protein_g": 15,
+   "carb_g": 7,
+   "fat_g": 3.5,
+   "chat_xo_g": 0,
+   "duong_g": 1,
+   "natri_mg": 700,
+   "kali_mg": 200
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL070",
+  "name": "Trứng cút",
+  "marketGroup": "Trứng sữa",
+  "allergens": [
+   "TRUNG"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 158,
+   "protein_g": 13,
+   "carb_g": 0.4,
+   "fat_g": 11.1,
+   "chat_xo_g": 0,
+   "duong_g": 0.4,
+   "natri_mg": 141,
+   "kali_mg": 132
+  },
+  "gramsPerUnit": 10,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL071",
+  "name": "Phô mai",
+  "marketGroup": "Trứng sữa",
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 403,
+   "protein_g": 24.9,
+   "carb_g": 1.3,
+   "fat_g": 33.1,
+   "chat_xo_g": 0,
+   "duong_g": 0.5,
+   "natri_mg": 621,
+   "kali_mg": 98
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL072",
+  "name": "Bơ lạt",
+  "marketGroup": "Trứng sữa",
+  "allergens": [
+   "SUA"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 717,
+   "protein_g": 0.9,
+   "carb_g": 0.1,
+   "fat_g": 81,
+   "chat_xo_g": 0,
+   "duong_g": 0.1,
+   "natri_mg": 11,
+   "kali_mg": 24
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL073",
+  "name": "Miến dong",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 351,
+   "protein_g": 0.6,
+   "carb_g": 86,
+   "fat_g": 0.1,
+   "chat_xo_g": 0.5,
+   "duong_g": 0,
+   "natri_mg": 10,
+   "kali_mg": 10
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL074",
+  "name": "Mì trứng khô",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [
+   "GLUTEN",
+   "TRUNG"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 384,
+   "protein_g": 14,
+   "carb_g": 71,
+   "fat_g": 4.4,
+   "chat_xo_g": 3.3,
+   "duong_g": 2,
+   "natri_mg": 21,
+   "kali_mg": 223
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL075",
+  "name": "Gạo nếp",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 346,
+   "protein_g": 8.6,
+   "carb_g": 74.9,
+   "fat_g": 1.5,
+   "chat_xo_g": 0.6,
+   "duong_g": 0,
+   "natri_mg": 5,
+   "kali_mg": 120
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL076",
+  "name": "Yến mạch",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [
+   "GLUTEN"
+  ],
+  "tags": [
+   "ngu_coc_nguyen_hat"
+  ],
+  "per100g": {
+   "kcal": 379,
+   "protein_g": 13.2,
+   "carb_g": 67.7,
+   "fat_g": 6.5,
+   "chat_xo_g": 10.1,
+   "duong_g": 1,
+   "natri_mg": 6,
+   "kali_mg": 362
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL077",
+  "name": "Bánh mì nguyên cám",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [
+   "GLUTEN"
+  ],
+  "tags": [
+   "ngu_coc_nguyen_hat"
+  ],
+  "per100g": {
+   "kcal": 252,
+   "protein_g": 12.4,
+   "carb_g": 42.7,
+   "fat_g": 3.5,
+   "chat_xo_g": 6,
+   "duong_g": 4.4,
+   "natri_mg": 450,
+   "kali_mg": 250
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL078",
+  "name": "Khoai lang",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 86,
+   "protein_g": 1.6,
+   "carb_g": 20.1,
+   "fat_g": 0.1,
+   "chat_xo_g": 3,
+   "duong_g": 4.2,
+   "natri_mg": 55,
+   "kali_mg": 337
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL079",
+  "name": "Bánh cuốn (bánh ướt)",
+  "marketGroup": "Ngũ cốc",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 126,
+   "protein_g": 2.5,
+   "carb_g": 28,
+   "fat_g": 0.4,
+   "chat_xo_g": 0.5,
+   "duong_g": 0,
+   "natri_mg": 20,
+   "kali_mg": 30
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL080",
+  "name": "Bắp ngọt",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 86,
+   "protein_g": 3.3,
+   "carb_g": 19,
+   "fat_g": 1.4,
+   "chat_xo_g": 2.7,
+   "duong_g": 6.3,
+   "natri_mg": 15,
+   "kali_mg": 270
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL081",
+  "name": "Đậu xanh hạt",
+  "marketGroup": "Đậu hạt",
+  "allergens": [],
+  "tags": [
+   "giau_kali",
+   "nhieu_fodmap"
+  ],
+  "per100g": {
+   "kcal": 347,
+   "protein_g": 23.9,
+   "carb_g": 62.6,
+   "fat_g": 1.2,
+   "chat_xo_g": 16.3,
+   "duong_g": 6.6,
+   "natri_mg": 15,
+   "kali_mg": 1246
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL082",
+  "name": "Đậu đen hạt",
+  "marketGroup": "Đậu hạt",
+  "allergens": [],
+  "tags": [
+   "giau_kali",
+   "nhieu_fodmap"
+  ],
+  "per100g": {
+   "kcal": 341,
+   "protein_g": 21.6,
+   "carb_g": 62.4,
+   "fat_g": 1.4,
+   "chat_xo_g": 15.5,
+   "duong_g": 2.1,
+   "natri_mg": 5,
+   "kali_mg": 1483
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL083",
+  "name": "Đậu phộng",
+  "marketGroup": "Đậu hạt",
+  "allergens": [
+   "DAU_PHONG"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 567,
+   "protein_g": 25.8,
+   "carb_g": 16.1,
+   "fat_g": 49.2,
+   "chat_xo_g": 8.5,
+   "duong_g": 4,
+   "natri_mg": 18,
+   "kali_mg": 705
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL084",
+  "name": "Mè",
+  "marketGroup": "Đậu hạt",
+  "allergens": [
+   "ME"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 573,
+   "protein_g": 17.7,
+   "carb_g": 23.4,
+   "fat_g": 49.7,
+   "chat_xo_g": 11.8,
+   "duong_g": 0.3,
+   "natri_mg": 11,
+   "kali_mg": 468
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL085",
+  "name": "Sữa đậu nành",
+  "marketGroup": "Đồ uống",
+  "allergens": [
+   "DAU_NANH"
+  ],
+  "tags": [],
+  "per100g": {
+   "kcal": 54,
+   "protein_g": 3.3,
+   "carb_g": 6,
+   "fat_g": 1.8,
+   "chat_xo_g": 0.6,
+   "duong_g": 4,
+   "natri_mg": 51,
+   "kali_mg": 118
+  },
+  "gramsPerUnit": 250,
+  "buyUnit": "ly"
+ },
+ {
+  "code": "NL086",
+  "name": "Nấm rơm",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 32,
+   "protein_g": 3.6,
+   "carb_g": 4.5,
+   "fat_g": 0.5,
+   "chat_xo_g": 2.5,
+   "duong_g": 1,
+   "natri_mg": 10,
+   "kali_mg": 300
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL087",
+  "name": "Nấm đông cô tươi",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 34,
+   "protein_g": 2.2,
+   "carb_g": 6.8,
+   "fat_g": 0.5,
+   "chat_xo_g": 2.5,
+   "duong_g": 2.4,
+   "natri_mg": 9,
+   "kali_mg": 304
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL088",
+  "name": "Bông cải xanh",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "per100g": {
+   "kcal": 34,
+   "protein_g": 2.8,
+   "carb_g": 6.6,
+   "fat_g": 0.4,
+   "chat_xo_g": 2.6,
+   "duong_g": 1.7,
+   "natri_mg": 33,
+   "kali_mg": 316
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL089",
+  "name": "Cải thìa",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "per100g": {
+   "kcal": 13,
+   "protein_g": 1.5,
+   "carb_g": 2.2,
+   "fat_g": 0.2,
+   "chat_xo_g": 1,
+   "duong_g": 1.2,
+   "natri_mg": 65,
+   "kali_mg": 252
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL090",
+  "name": "Cà rốt",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 41,
+   "protein_g": 0.9,
+   "carb_g": 9.6,
+   "fat_g": 0.2,
+   "chat_xo_g": 2.8,
+   "duong_g": 4.7,
+   "natri_mg": 69,
+   "kali_mg": 320
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL091",
+  "name": "Bí đỏ",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 26,
+   "protein_g": 1,
+   "carb_g": 6.5,
+   "fat_g": 0.1,
+   "chat_xo_g": 0.5,
+   "duong_g": 2.8,
+   "natri_mg": 1,
+   "kali_mg": 340
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL092",
+  "name": "Bí xanh (bí đao)",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 13,
+   "protein_g": 0.4,
+   "carb_g": 3,
+   "fat_g": 0.2,
+   "chat_xo_g": 2.9,
+   "duong_g": 0,
+   "natri_mg": 111,
+   "kali_mg": 6
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL093",
+  "name": "Mướp",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 20,
+   "protein_g": 1.2,
+   "carb_g": 4.4,
+   "fat_g": 0.2,
+   "chat_xo_g": 1.1,
+   "duong_g": 2,
+   "natri_mg": 3,
+   "kali_mg": 139
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL094",
+  "name": "Mồng tơi",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_kali",
+   "giau_oxalat"
+  ],
+  "per100g": {
+   "kcal": 19,
+   "protein_g": 1.8,
+   "carb_g": 3.4,
+   "fat_g": 0.3,
+   "chat_xo_g": 1.5,
+   "duong_g": 0,
+   "natri_mg": 24,
+   "kali_mg": 510
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL095",
+  "name": "Cải bắp",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "per100g": {
+   "kcal": 25,
+   "protein_g": 1.3,
+   "carb_g": 5.8,
+   "fat_g": 0.1,
+   "chat_xo_g": 2.5,
+   "duong_g": 3.2,
+   "natri_mg": 18,
+   "kali_mg": 170
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL096",
+  "name": "Đậu que",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 31,
+   "protein_g": 1.8,
+   "carb_g": 7,
+   "fat_g": 0.2,
+   "chat_xo_g": 2.7,
+   "duong_g": 3.3,
+   "natri_mg": 6,
+   "kali_mg": 211
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL097",
+  "name": "Khổ qua",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 17,
+   "protein_g": 1,
+   "carb_g": 3.7,
+   "fat_g": 0.2,
+   "chat_xo_g": 2.8,
+   "duong_g": 0,
+   "natri_mg": 5,
+   "kali_mg": 296
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL098",
+  "name": "Cà tím",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 25,
+   "protein_g": 1,
+   "carb_g": 5.9,
+   "fat_g": 0.2,
+   "chat_xo_g": 3,
+   "duong_g": 3.5,
+   "natri_mg": 2,
+   "kali_mg": 229
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL099",
+  "name": "Đậu bắp",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "per100g": {
+   "kcal": 33,
+   "protein_g": 1.9,
+   "carb_g": 7.5,
+   "fat_g": 0.2,
+   "chat_xo_g": 3.2,
+   "duong_g": 1.5,
+   "natri_mg": 7,
+   "kali_mg": 299
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL100",
+  "name": "Rau dền",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k",
+   "giau_kali",
+   "giau_oxalat"
+  ],
+  "per100g": {
+   "kcal": 23,
+   "protein_g": 2.5,
+   "carb_g": 4,
+   "fat_g": 0.3,
+   "chat_xo_g": 2.2,
+   "duong_g": 0,
+   "natri_mg": 20,
+   "kali_mg": 611
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL101",
+  "name": "Dưa cải muối chua",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "len_men",
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 20,
+   "protein_g": 1,
+   "carb_g": 3,
+   "fat_g": 0.2,
+   "chat_xo_g": 2,
+   "duong_g": 1,
+   "natri_mg": 1100,
+   "kali_mg": 150
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL102",
+  "name": "Măng tươi",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_kali"
+  ],
+  "per100g": {
+   "kcal": 27,
+   "protein_g": 2.6,
+   "carb_g": 5.2,
+   "fat_g": 0.3,
+   "chat_xo_g": 2.2,
+   "duong_g": 3,
+   "natri_mg": 4,
+   "kali_mg": 533
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL103",
+  "name": "Xà lách",
+  "marketGroup": "Rau củ",
+  "allergens": [],
+  "tags": [
+   "giau_vitamin_k"
+  ],
+  "per100g": {
+   "kcal": 15,
+   "protein_g": 1.4,
+   "carb_g": 2.9,
+   "fat_g": 0.2,
+   "chat_xo_g": 1.3,
+   "duong_g": 0.8,
+   "natri_mg": 28,
+   "kali_mg": 194
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL104",
+  "name": "Dưa hấu",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [
+   "nhieu_fodmap"
+  ],
+  "per100g": {
+   "kcal": 30,
+   "protein_g": 0.6,
+   "carb_g": 7.6,
+   "fat_g": 0.2,
+   "chat_xo_g": 0.4,
+   "duong_g": 6.2,
+   "natri_mg": 1,
+   "kali_mg": 112
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL105",
+  "name": "Xoài chín",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [
+   "nhieu_fodmap"
+  ],
+  "per100g": {
+   "kcal": 60,
+   "protein_g": 0.8,
+   "carb_g": 15,
+   "fat_g": 0.4,
+   "chat_xo_g": 1.6,
+   "duong_g": 13.7,
+   "natri_mg": 1,
+   "kali_mg": 168
+  },
+  "gramsPerUnit": 300,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL106",
+  "name": "Đu đủ chín",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 43,
+   "protein_g": 0.5,
+   "carb_g": 10.8,
+   "fat_g": 0.3,
+   "chat_xo_g": 1.7,
+   "duong_g": 7.8,
+   "natri_mg": 8,
+   "kali_mg": 182
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL107",
+  "name": "Cam",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 47,
+   "protein_g": 0.9,
+   "carb_g": 11.8,
+   "fat_g": 0.1,
+   "chat_xo_g": 2.4,
+   "duong_g": 9.4,
+   "natri_mg": 0,
+   "kali_mg": 181
+  },
+  "gramsPerUnit": 150,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL108",
+  "name": "Thanh long",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 60,
+   "protein_g": 1.2,
+   "carb_g": 13,
+   "fat_g": 0,
+   "chat_xo_g": 3,
+   "duong_g": 8,
+   "natri_mg": 0,
+   "kali_mg": 116
+  },
+  "gramsPerUnit": 350,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL109",
+  "name": "Ổi",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 68,
+   "protein_g": 2.6,
+   "carb_g": 14.3,
+   "fat_g": 1,
+   "chat_xo_g": 5.4,
+   "duong_g": 8.9,
+   "natri_mg": 2,
+   "kali_mg": 417
+  },
+  "gramsPerUnit": 150,
+  "buyUnit": "quả"
+ },
+ {
+  "code": "NL110",
+  "name": "Dừa nạo",
+  "marketGroup": "Trái cây",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 354,
+   "protein_g": 3.3,
+   "carb_g": 15.2,
+   "fat_g": 33.5,
+   "chat_xo_g": 9,
+   "duong_g": 6.2,
+   "natri_mg": 20,
+   "kali_mg": 356
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL111",
+  "name": "Nước cốt dừa",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [],
+  "per100g": {
+   "kcal": 230,
+   "protein_g": 2.3,
+   "carb_g": 5.5,
+   "fat_g": 23.8,
+   "chat_xo_g": 2.2,
+   "duong_g": 3.3,
+   "natri_mg": 15,
+   "kali_mg": 263
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL112",
+  "name": "Nước tương",
+  "marketGroup": "Gia vị",
+  "allergens": [
+   "GLUTEN",
+   "DAU_NANH"
+  ],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 53,
+   "protein_g": 8.1,
+   "carb_g": 4.9,
+   "fat_g": 0.6,
+   "chat_xo_g": 0.8,
+   "duong_g": 0.4,
+   "natri_mg": 5493,
+   "kali_mg": 435
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL113",
+  "name": "Muối",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 0,
+   "protein_g": 0,
+   "carb_g": 0,
+   "fat_g": 0,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 38758,
+   "kali_mg": 8
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL114",
+  "name": "Tương ớt",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [
+   "cay",
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 93,
+   "protein_g": 1.9,
+   "carb_g": 19,
+   "fat_g": 0.9,
+   "chat_xo_g": 2.2,
+   "duong_g": 15,
+   "natri_mg": 2124,
+   "kali_mg": 321
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL115",
+  "name": "Mật ong",
+  "marketGroup": "Gia vị",
+  "allergens": [],
+  "tags": [
+   "nhieu_duong"
+  ],
+  "per100g": {
+   "kcal": 304,
+   "protein_g": 0.3,
+   "carb_g": 82.4,
+   "fat_g": 0,
+   "chat_xo_g": 0.2,
+   "duong_g": 82.1,
+   "natri_mg": 4,
+   "kali_mg": 52
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ },
+ {
+  "code": "NL116",
+  "name": "Chao",
+  "marketGroup": "Gia vị",
+  "allergens": [
+   "DAU_NANH"
+  ],
+  "tags": [
+   "len_men",
+   "nhieu_natri"
+  ],
+  "per100g": {
+   "kcal": 116,
+   "protein_g": 8.2,
+   "carb_g": 5.2,
+   "fat_g": 8,
+   "chat_xo_g": 0,
+   "duong_g": 0,
+   "natri_mg": 2873,
+   "kali_mg": 75
+  },
+  "gramsPerUnit": null,
+  "buyUnit": null
+ }
+]

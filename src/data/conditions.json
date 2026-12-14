@@ -1,0 +1,102 @@
+[
+ {
+  "code": "DTD",
+  "name": "Đái tháo đường type 2",
+  "group": "Chuyển hóa"
+ },
+ {
+  "code": "CHA",
+  "name": "Tăng huyết áp",
+  "group": "Tim mạch"
+ },
+ {
+  "code": "GOUT",
+  "name": "Gout",
+  "group": "Chuyển hóa"
+ },
+ {
+  "code": "STM",
+  "name": "Suy thận mạn",
+  "group": "Thận"
+ },
+ {
+  "code": "VLDD",
+  "name": "Viêm loét dạ dày – tá tràng",
+  "group": "Tiêu hóa"
+ },
+ {
+  "code": "GERD",
+  "name": "Trào ngược dạ dày – thực quản",
+  "group": "Tiêu hóa"
+ },
+ {
+  "code": "RLMM",
+  "name": "Rối loạn mỡ máu",
+  "group": "Tim mạch"
+ },
+ {
+  "code": "GNM",
+  "name": "Gan nhiễm mỡ",
+  "group": "Gan mật"
+ },
+ {
+  "code": "BMV",
+  "name": "Bệnh mạch vành",
+  "group": "Tim mạch"
+ },
+ {
+  "code": "SUY_TIM",
+  "name": "Suy tim",
+  "group": "Tim mạch"
+ },
+ {
+  "code": "CELIAC",
+  "name": "Bệnh Celiac (không dung nạp gluten)",
+  "group": "Tiêu hóa"
+ },
+ {
+  "code": "IBS",
+  "name": "Hội chứng ruột kích thích",
+  "group": "Tiêu hóa"
+ },
+ {
+  "code": "THIEU_MAU",
+  "name": "Thiếu máu thiếu sắt",
+  "group": "Huyết học"
+ },
+ {
+  "code": "LOANG_XUONG",
+  "name": "Loãng xương",
+  "group": "Cơ xương khớp"
+ },
+ {
+  "code": "SOI_THAN",
+  "name": "Sỏi thận",
+  "group": "Thận"
+ },
+ {
+  "code": "SUY_GIAP",
+  "name": "Suy giáp",
+  "group": "Nội tiết"
+ },
+ {
+  "code": "BEO_PHI",
+  "name": "Béo phì",
+  "group": "Chuyển hóa"
+ },
+ {
+  "code": "VIEM_TUY",
+  "name": "Viêm tụy mạn",
+  "group": "Tiêu hóa"
+ },
+ {
+  "code": "TIEN_DTD",
+  "name": "Tiền đái tháo đường",
+  "group": "Chuyển hóa"
+ },
+ {
+  "code": "BTM_DO_DTD",
+  "name": "Bệnh thận do đái tháo đường",
+  "group": "Thận"
+ }
+]
