@@ -1010,3 +1010,7 @@ ul.food-popover-warn { padding-left: 26px; display: grid; gap: 4px; }
 .shared-days ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
 .shared-days li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .shared-days .warn-badge { font-size: 11px; padding: 1px 6px; }
+
+/* Trợ lý: NLP lai */
+.chat-action { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid var(--c-line); border-radius: 8px; background: white; color: var(--c-primary); font-size: 13px; font-weight: 600; cursor: pointer; }
+.chat-source { display: block; margin-top: 6px; color: var(--c-muted); font-size: 11px; }

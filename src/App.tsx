@@ -4,6 +4,7 @@ import { ACTIVITY_LEVELS, MIN_KCAL, ageFrom, bmiAsian, bmr, isValidHeight, isVal
 import { SHARE_PARAM, decodeShare, printShoppingList, shareUrl, shoppingList, type SharedMenu } from './logic/menu'
 import { checkDish, type HealthProfile, type SafetyLevel, type Warning } from './logic/ruleEngine'
 import { askNutri, chatAvailable, type ChatTurn } from './api/chat'
+import type { Interpret, Interpretation } from './logic/assistant'
 
 type IconProps = { name: string; size?: number }
 
@@ -135,6 +136,13 @@ const defaultProfile = {
 type ProfileData = typeof defaultProfile
 type SavedProfile = Partial<ProfileData> & { conditions?: string[]; allergies?: string[] }
 const savedProfile = loadJson<SavedProfile>('nutrimate-profile')
+
+/** Tin nhắn trong khung chat: `local` = trả lời ngay trên máy (nlp.js), không qua Gemini. */
+type UiTurn = ChatTurn & { local?: boolean; action?: 'pdf' | 'goal' }
+
+// NLP offline: tải và huấn luyện nlp.js một lần, khi người dùng hỏi lần đầu
+let interpreter: Promise<Interpret> | null = null
+const getInterpreter = () => (interpreter ??= import('./logic/assistant').then((m) => m.createAssistant(dishes)))
 type Food = { code: string; name: string; image: string; detail: string; kcal: number; protein: number; carb: number; fat: number; time?: number; meta?: string } & Safety
 
 const LEVEL_LABEL: Record<SafetyLevel, string> = { 1: 'Không phù hợp', 2: 'Cần lưu ý', 3: 'An toàn' }
@@ -212,7 +220,7 @@ function App() {
   const [activeDay, setActiveDay] = useState(() => (new Date().getDay() + 6) % 7)
   const [activeNav, setActiveNav] = useState('Thực đơn')
   const [message, setMessage] = useState('')
-  const [chat, setChat] = useState<ChatTurn[]>([])
+  const [chat, setChat] = useState<UiTurn[]>([])
   const [chatBusy, setChatBusy] = useState(false)
   const [toast, setToast] = useState('')
   const [showGoal, setShowGoal] = useState(false)
@@ -382,18 +390,106 @@ function App() {
   }
 
   // Gửi câu hỏi tới trợ lý. Chỉ kèm dị ứng, bệnh lý và calo — không gửi tên, tuổi, số điện thoại.
+  // ---------- Trợ lý: NLP lai ----------
+  // 1) nlp.js trên máy hiểu lệnh thao tác / tra cứu nhanh → làm ngay, không gửi gì đi.
+  // 2) Câu tư vấn chuyên sâu hoặc không chắc chắn → gửi Gemini qua backend
+  //    (chỉ kèm dị ứng, bệnh lý và calo — không gửi tên, tuổi, số điện thoại).
+  const NAV: Partial<Record<NonNullable<Interpretation['intent']>, string>> = {
+    'nav.overview': 'Tổng quan', 'nav.menu': 'Thực đơn', 'nav.catalog': 'Món ăn', 'nav.progress': 'Tiến độ', 'nav.profile': 'Hồ sơ', 'nav.settings': 'Cài đặt',
+  }
+  const SLOT_LABEL: Record<string, string> = { 'main-0': 'bữa sáng', 'snack-0': 'bữa phụ sáng', 'main-1': 'bữa trưa', 'snack-1': 'bữa phụ chiều', 'main-2': 'bữa tối' }
+
+  const describeDish = (code: string) => {
+    const meal = library.find((m) => m.code === code)
+    if (!meal) return ''
+    const head = `${meal.name}: ${meal.kcal} kcal · đạm ${meal.protein}g · tinh bột ${meal.carb}g · béo ${meal.fat}g.`
+    if (meal.level === 3) return `${head} Phù hợp với hồ sơ của bạn.`
+    return `${head} ${meal.level === 1 ? 'Không phù hợp' : 'Cần lưu ý'}: ${meal.warnings.slice(0, 2).map((w) => w.reason).join(' ')}`
+  }
+
+  const suggest = (filter: (m: (typeof library)[number]) => boolean, sort: (a: (typeof library)[number], b: (typeof library)[number]) => number, title: string) => {
+    const picks = library.filter((m) => m.level === 3 && filter(m)).sort(sort).slice(0, 4)
+    if (!picks.length) return `Chưa tìm thấy ${title} phù hợp với hồ sơ của bạn trong CSDL.`
+    return `${title[0].toUpperCase()}${title.slice(1)} an toàn với hồ sơ của bạn:\n${picks.map((m) => `• ${m.name} — ${m.kcal} kcal, đạm ${m.protein}g`).join('\n')}\nNói "thêm ${picks[0].name} vào bữa phụ" để xếp vào thực đơn.`
+  }
+
+  const runLocal = (r: Interpretation): Omit<UiTurn, 'role'> => {
+    const intent = r.intent!
+    const day = days[activeDay]
+    if (NAV[intent]) { setActiveNav(NAV[intent]!); return { text: `Đã mở trang ${NAV[intent]}.` } }
+    switch (intent) {
+      case 'greet': return { text: `Chào ${profileData.name}! Mình có thể xếp món, tra calo, gợi ý món an toàn hoặc trả lời câu hỏi dinh dưỡng.` }
+      case 'help': return { text: 'Bạn có thể nói, ví dụ:\n• "thêm phở bò vào bữa sáng"\n• "bún chả bao nhiêu calo"\n• "gợi ý món giàu đạm"\n• "hôm nay bao nhiêu calo", "BMI của tôi"\n• "xem cả tuần", "tuần sau", "xuất danh sách đi chợ", "chia sẻ thực đơn"\nCâu hỏi tư vấn sâu hơn sẽ được chuyển cho trợ lý AI.' }
+      case 'view.week': case 'view.day':
+        setActiveNav('Thực đơn'); setMealView(intent === 'view.week' ? 'week' : 'day')
+        return { text: intent === 'view.week' ? 'Đã chuyển sang xem cả tuần.' : 'Đã chuyển sang xem theo ngày.' }
+      case 'day.next': case 'day.prev': {
+        const next = activeDay + (intent === 'day.next' ? 1 : -1)
+        if (next > 6) { setWeekOffset((w) => w + 1); setActiveDay(0) } else if (next < 0) { setWeekOffset((w) => w - 1); setActiveDay(6) } else setActiveDay(next)
+        setActiveNav('Thực đơn')
+        return { text: intent === 'day.next' ? 'Đã chuyển sang ngày tiếp theo.' : 'Đã quay lại ngày trước.' }
+      }
+      case 'week.next': case 'week.prev':
+        setWeekOffset((w) => w + (intent === 'week.next' ? 1 : -1)); setActiveNav('Thực đơn')
+        return { text: intent === 'week.next' ? 'Đã chuyển sang tuần sau.' : 'Đã quay lại tuần trước.' }
+      case 'menu.share': void shareMenu(); return { text: 'Đã tạo liên kết thực đơn tuần (chỉ chứa tên món, không kèm hồ sơ sức khỏe).' }
+      case 'menu.pdf': return { text: 'Danh sách đi chợ 7 ngày đã sẵn sàng, bấm nút bên dưới để mở và lưu PDF.', action: 'pdf' }
+      case 'goal.open': openGoal(); return { text: 'Mình đã mở cửa sổ Lộ trình. Chọn số kg và số tuần, mình sẽ tính mức calo an toàn.', action: 'goal' }
+      case 'info.kcal': {
+        const left = targets.kcal - totals.kcal
+        return { text: `Ngày ${dm(day)}: ${fmt(totals.kcal)} / ${fmt(targets.kcal)} kcal. ${left >= 0 ? `Còn ${fmt(left)} kcal.` : `Đã vượt ${fmt(-left)} kcal.`}` }
+      }
+      case 'info.protein':
+        return { text: `Ngày ${dm(day)}: đạm ${totals.protein}/${targets.protein}g · tinh bột ${totals.carb}/${targets.carb}g · béo ${totals.fat}/${targets.fat}g.${targets.protein - totals.protein > 5 ? ` Còn thiếu khoảng ${targets.protein - totals.protein}g đạm.` : ''}` }
+      case 'info.bmi': {
+        const b = bmiInfo(profileData.height, profileData.weight)
+        return { text: metricsValid ? `BMI ${b.value} (${b.label}, chuẩn châu Á). BMR ${fmt(bmrValue)} kcal, TDEE ${fmt(tdeeValue)} kcal. Mục tiêu hiện tại: ${fmt(targets.kcal)} kcal/ngày.` : 'Hồ sơ chưa có chiều cao, cân nặng hoặc ngày sinh hợp lệ.' }
+      }
+      case 'dish.info':
+        return { text: r.dish ? describeDish(r.dish.code) : 'Bạn muốn hỏi món nào? Ví dụ: "phở bò bao nhiêu calo".' }
+      case 'dish.add': {
+        if (!r.dish) return { text: 'Bạn muốn thêm món nào? Ví dụ: "thêm cháo gà vào bữa tối".' }
+        const reason = blockedReason(r.dish.name)
+        if (reason) return { text: `Không thể thêm ${r.dish.name}: ${reason}` }
+        const slot = r.slot ?? (['snack-0', 'snack-1'].find((s) => !scheduledDrops[`${dayKey}-${s}`]) || 'snack-0')
+        setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: r.dish!.name }))
+        setActiveNav('Thực đơn')
+        const meal = library.find((m) => m.code === r.dish!.code)
+        return { text: `Đã xếp ${r.dish.name} vào ${SLOT_LABEL[slot]} ngày ${dm(day)} (${meal?.kcal ?? r.dish.nutrition.kcal} kcal).${meal && meal.level === 2 ? ` Lưu ý: ${meal.warnings[0].reason}` : ''}` }
+      }
+      case 'dish.remove': {
+        const slots = r.slot?.startsWith('snack') ? [r.slot] : ['snack-0', 'snack-1']
+        setScheduledDrops((current) => { const next = { ...current }; slots.forEach((s) => delete next[`${dayKey}-${s}`]); return next })
+        return { text: `Đã bỏ ${slots.length > 1 ? 'các bữa phụ' : SLOT_LABEL[slots[0]]} ngày ${dm(day)}.` }
+      }
+      case 'suggest.protein': return { text: suggest((m) => m.protein >= 20, (a, b) => b.protein - a.protein, 'món giàu đạm') }
+      case 'suggest.lowcal': return { text: suggest((m) => m.kcal <= 300, (a, b) => a.kcal - b.kcal, 'món ít calo') }
+      case 'suggest.vegan': return { text: suggest((m) => m.ingredients.includes('Thuần chay'), (a, b) => b.protein - a.protein, 'món thuần chay') }
+      case 'suggest.safe': return { text: suggest((m) => (dishByCode.get(m.code)?.nutrition.natri_mg ?? 0) < 800 && m.kcal >= 200, (a, b) => b.protein - a.protein, 'món ít natri') }
+      default: return { text: 'Mình chưa hiểu, bạn nói rõ hơn nhé.' }
+    }
+  }
+
   const ask = async (text: string) => {
-    const question = text.trim()
+    const question = text.trim().slice(0, 1000)
     if (!question || chatBusy) return
-    const history: ChatTurn[] = [...chat, { role: 'user', text: question }]
+    const history: UiTurn[] = [...chat, { role: 'user', text: question }]
     setChat(history)
     setMessage('')
-    if (!chatAvailable()) {
-      setChat([...history, { role: 'model', text: 'Trợ lý chưa được kết nối với máy chủ. Bạn vẫn có thể kéo món vào lịch; cảnh báo dị ứng và bệnh lý vẫn hoạt động trên máy.' }])
-      return
-    }
     setChatBusy(true)
     try {
+      // Bước 1: hiểu câu tại máy
+      let local: Interpretation | null = null
+      try { local = await (await getInterpreter())(question) } catch { local = null }
+      if (local?.intent) {
+        setChat([...history, { role: 'model', local: true, ...runLocal(local) }])
+        return
+      }
+      // Bước 2: câu tư vấn → Gemini
+      if (!chatAvailable()) {
+        setChat([...history, { role: 'model', local: true, text: 'Câu này cần trợ lý AI nhưng máy chủ chưa được kết nối. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món an toàn, xem BMI… Gõ "trợ giúp" để xem ví dụ.' }])
+        return
+      }
       const reply = await askNutri(history, { allergies, conditions, dayKcal: totals.kcal, targetKcal: targets.kcal })
       setChat([...history, { role: 'model', text: reply }])
     } catch (error) {
@@ -402,6 +498,7 @@ function App() {
       setChatBusy(false)
     }
   }
+
 
   const sendMessage = (event?: FormEvent) => {
     event?.preventDefault()
@@ -628,7 +725,7 @@ function App() {
                 </div>
                 {chat.map((turn, index) => turn.role === 'user'
                   ? <div className="meal-user-bubble" key={index}>{turn.text}</div>
-                  : <div className="assistant-bubble short" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p></div>)}
+                  : <div className="assistant-bubble short" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p>{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
                 {chatBusy && <div className="assistant-bubble short"><p>Nutri đang trả lời…</p></div>}
                 {chat.length === 0 && (
                   <div className="meal-quick-prompts">
@@ -1010,7 +1107,7 @@ function App() {
             <span className="message-time">Nutri · 08:32</span>
             {chat.map((turn, index) => turn.role === 'user'
               ? <div className="user-message" key={index}>{turn.text}</div>
-              : <div className="bot-message" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p></div>)}
+              : <div className="bot-message" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p>{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
             {chatBusy && <div className="bot-message"><p>Nutri đang trả lời…</p></div>}
             <div className="quick-actions">
               <button onClick={() => quickAsk('Gợi ý món thay thế ít natri')}><Icon name="spark" size={15} /> Gợi ý món thay thế</button>
