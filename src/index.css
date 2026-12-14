@@ -1014,3 +1014,53 @@ ul.food-popover-warn { padding-left: 26px; display: grid; gap: 4px; }
 /* Trợ lý: NLP lai */
 .chat-action { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid var(--c-line); border-radius: 8px; background: white; color: var(--c-primary); font-size: 13px; font-weight: 600; cursor: pointer; }
 .chat-source { display: block; margin-top: 6px; color: var(--c-muted); font-size: 11px; }
+
+/* ===== Hồ sơ, Tiến độ: dữ liệu người dùng tự nhập ===== */
+/* Trạng thái trống dùng chung */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 200px; padding: 20px; text-align: center; color: #8b968f; border: 1px dashed var(--c-line); border-radius: var(--radius); background: #fbfcfb; }
+.empty-state strong { color: #44524a; font-size: 15px; }
+.empty-state span { max-width: 360px; font-size: 13.5px; line-height: 1.45; }
+.empty-state button { margin-top: 6px; }
+.empty-state.compact { min-height: 170px; margin-top: 14px; }
+.empty-line { margin: 10px 0 0; color: #8b968f; font-size: 14px; }
+
+/* Hồ sơ */
+.basic-fields { padding-top: 12px; margin-bottom: 4px; }
+.basic-fields select, .basic-fields input { width: 100%; height: 40px; margin-top: 6px; padding: 0 10px; border: 1px solid #dfe5e1; border-radius: 9px; background: white; color: #3d4942; font-size: 14px; }
+.basic-fields select:disabled, .basic-fields input:disabled { background: #fafbfa; opacity: 1; }
+.field-note { margin: 12px 0 0; color: var(--c-muted); font-size: 13px; }
+.profile-fields input::placeholder, .body-metrics input::placeholder, .medicine-field input::placeholder { color: #a9b3ad; font-weight: 400; }
+
+/* Tiến độ: ghi cân nặng + biểu đồ */
+.weight-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; margin-top: 14px; }
+.weight-form label { display: flex; flex-direction: column; gap: 6px; color: #66736b; font-size: 12px; font-weight: 600; }
+.weight-form input[type=date] { height: 40px; padding: 0 10px; border: 1px solid #dfe5e1; border-radius: 9px; color: #3d4942; background: white; }
+.weight-form .unit-input { margin-top: 0; }
+.weight-form .primary-button { height: 40px; }
+.weight-form .primary-button:disabled { opacity: .45; cursor: not-allowed; }
+.wchart { margin-top: 16px; }
+.wchart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.wchart-grid { stroke: #edf1ee; stroke-width: 1; }
+.wchart-axis { fill: #9aa59e; font-size: 11px; }
+.wchart-goal { stroke: #e0a25a; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.wchart-goal-label { fill: #b07a35; font-size: 11px; font-weight: 600; }
+.wchart-line { fill: none; stroke: #3c8e65; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.wchart-dot { fill: white; stroke: #3c8e65; stroke-width: 2.5; }
+.wchart-x { display: flex; justify-content: space-between; margin-top: 4px; color: #9aa59e; font-size: 11.5px; padding-left: 20px; }
+.weight-log { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; }
+.weight-log li { display: grid; grid-template-columns: 70px 1fr 28px; align-items: center; padding: 6px 8px; border-radius: 8px; background: #f7f9f8; font-size: 13.5px; }
+.weight-log li span { color: var(--c-muted); }
+.weight-log li button { width: 26px; height: 26px; border: 0; border-radius: 7px; background: transparent; color: #a0aaa4; display: grid; place-items: center; cursor: pointer; }
+.weight-log li button:hover { background: #fdecea; color: #b3261e; }
+.kcal-bars { height: 220px; margin-top: 20px; display: flex; align-items: stretch; gap: 6px; position: relative; border-bottom: 1px solid #e7ece8; padding-bottom: 20px; }
+.kcal-bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+.kcal-bars > div > span { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: #78ae90; min-height: 0; }
+.kcal-bars > div > span.over { background: #e3a25b; }
+.kcal-bars > div > small { position: absolute; bottom: -18px; font-size: 10.5px; color: #9aa59e; white-space: nowrap; }
+.kcal-bars.dense { gap: 2px; }
+.kcal-bars.dense > div > span { border-radius: 2px; }
+.kcal-target { position: absolute; left: 0; right: 0; border-top: 1.5px dashed #e0a25a; pointer-events: none; z-index: 1; }
+.progress-stats article p { color: var(--c-muted); }
+@media (max-width: 720px) { .weight-form { grid-template-columns: 1fr 1fr; } .weight-form .primary-button { grid-column: 1 / -1; } .setup-banner { flex-wrap: wrap; } }
+.progress-grid { align-items: start; }
+.macro-progress .macro-list { margin-top: 16px; }
