@@ -49,6 +49,8 @@ export const tdee = (bmrValue: number, pal: number) => bmrValue * pal
 export const KCAL_PER_KG = 7700
 export const MIN_KCAL = { Nữ: 1200, Nam: 1500 } as const
 
+const vn = (n: number, digits = 0) => n.toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+
 export type GoalPlan = {
   dailyKcal: number
   kgPerWeek: number
@@ -64,7 +66,7 @@ export type GoalPlan = {
  */
 export function planGoal(goal: GoalType, tdeeValue: number, sex: Sex, kg: number, days: number): GoalPlan {
   if (goal === 'Giữ cân' || kg <= 0) {
-    return { dailyKcal: Math.round(tdeeValue), kgPerWeek: 0, status: 'ok', message: `Giữ quanh ${Math.round(tdeeValue * 0.95)}–${Math.round(tdeeValue * 1.05)} kcal/ngày.` }
+    return { dailyKcal: Math.round(tdeeValue), kgPerWeek: 0, status: 'ok', message: `Giữ quanh ${vn(tdeeValue * 0.95)}–${vn(tdeeValue * 1.05)} kcal/ngày.` }
   }
   if (days <= 0) return { dailyKcal: Math.round(tdeeValue), kgPerWeek: 0, status: 'block', message: 'Số ngày thực hiện phải lớn hơn 0.' }
 
@@ -74,17 +76,17 @@ export function planGoal(goal: GoalType, tdeeValue: number, sex: Sex, kg: number
   if (goal === 'Giảm cân') {
     const dailyKcal = Math.round(tdeeValue - delta)
     if (dailyKcal < MIN_KCAL[sex]) {
-      return { dailyKcal, kgPerWeek, status: 'block', message: `Mức ${dailyKcal} kcal/ngày thấp hơn ngưỡng an toàn ${MIN_KCAL[sex]} kcal. Hãy kéo dài thời gian hoặc giảm số kg.` }
+      return { dailyKcal, kgPerWeek, status: 'block', message: `Mức ${vn(dailyKcal)} kcal/ngày thấp hơn ngưỡng an toàn ${vn(MIN_KCAL[sex])} kcal. Hãy kéo dài thời gian hoặc giảm số kg.` }
     }
     if (kgPerWeek > 1) {
-      return { dailyKcal, kgPerWeek, status: 'warn', message: `Giảm ${kgPerWeek.toFixed(1)} kg/tuần là quá nhanh (khuyến nghị ≤ 1 kg/tuần). Nên điều chỉnh lại lộ trình.` }
+      return { dailyKcal, kgPerWeek, status: 'warn', message: `Giảm ${vn(kgPerWeek, 1)} kg/tuần là quá nhanh (khuyến nghị ≤ 1 kg/tuần). Nên điều chỉnh lại lộ trình.` }
     }
-    return { dailyKcal, kgPerWeek, status: 'ok', message: `Nạp khoảng ${dailyKcal} kcal/ngày để giảm ${kgPerWeek.toFixed(2)} kg/tuần.` }
+    return { dailyKcal, kgPerWeek, status: 'ok', message: `Nạp khoảng ${vn(dailyKcal)} kcal/ngày để giảm ${vn(kgPerWeek, 2)} kg/tuần.` }
   }
 
   const dailyKcal = Math.round(tdeeValue + delta)
   if (kgPerWeek > 0.5) {
-    return { dailyKcal, kgPerWeek, status: 'warn', message: `Tăng ${kgPerWeek.toFixed(1)} kg/tuần là quá nhanh, dễ tích mỡ và quá tải tiêu hóa. Khuyến nghị 0,25–0,5 kg/tuần.` }
+    return { dailyKcal, kgPerWeek, status: 'warn', message: `Tăng ${vn(kgPerWeek, 1)} kg/tuần là quá nhanh, dễ tích mỡ và quá tải tiêu hóa. Khuyến nghị 0,25–0,5 kg/tuần.` }
   }
-  return { dailyKcal, kgPerWeek, status: 'ok', message: `Nạp khoảng ${dailyKcal} kcal/ngày để tăng ${kgPerWeek.toFixed(2)} kg/tuần.` }
+  return { dailyKcal, kgPerWeek, status: 'ok', message: `Nạp khoảng ${vn(dailyKcal)} kcal/ngày để tăng ${vn(kgPerWeek, 2)} kg/tuần.` }
 }

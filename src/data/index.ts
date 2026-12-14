@@ -1,5 +1,6 @@
-// Dữ liệu tĩnh sinh từ file CSDL Excel bằng `pnpm data:build <file.xlsx>`.
-// Không sửa tay các file .json trong thư mục này — sửa file Excel rồi chạy lại script.
+// Cơ sở dữ liệu của app (đã chuyển sẵn từ file CSDL Excel của nhóm).
+// Thêm / sửa món, nguyên liệu, quy tắc trực tiếp trong các file .json ở thư mục này.
+// Lưu ý: `nutrition` của món = tổng các nguyên liệu trong `recipe` (per100g × grams / 100).
 
 import foodsJson from './foods.json'
 import ingredientsJson from './ingredients.json'

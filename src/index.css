@@ -989,3 +989,28 @@ select {
 .caution-dot.danger { background: #d64533; }
 ul.food-popover-warn { padding-left: 26px; display: grid; gap: 4px; }
 .food-popover-warn.danger { color: #b3261e; background: #fde7e4; }
+
+/* Lộ trình (Goal Setter) */
+.safe-target.warn { background: var(--c-warn-soft); color: var(--c-warn); }
+.safe-target.block { background: #fde7e4; color: #b3261e; }
+.goal-modal .primary-button:disabled { opacity: .45; cursor: not-allowed; }
+.plan-note { margin: 8px 0 0; padding: 8px 11px; border-radius: 9px; font-size: 13px; line-height: 1.45; background: var(--c-primary-soft); color: var(--c-primary); }
+.plan-note.warn { background: var(--c-warn-soft); color: var(--c-warn); }
+.plan-note.block { background: #fde7e4; color: #b3261e; }
+.link-button { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.hero-actions { flex-wrap: wrap; justify-content: flex-end; }
+
+/* Thực đơn được chia sẻ */
+.goal-modal.shared-menu { width: min(620px, 100%); max-height: 88vh; overflow: auto; }
+.goal-modal.shared-menu h2 { font-size: 26px; }
+.shared-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; }
+.shared-days article { border: 1px solid var(--c-line); border-radius: 10px; padding: 10px 12px; }
+.shared-days header { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--c-muted); margin-bottom: 6px; }
+.shared-days header strong { color: var(--c-text); }
+.shared-days ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+.shared-days li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.shared-days .warn-badge { font-size: 11px; padding: 1px 6px; }
+
+/* Trợ lý: NLP lai */
+.chat-action { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid var(--c-line); border-radius: 8px; background: white; color: var(--c-primary); font-size: 13px; font-weight: 600; cursor: pointer; }
+.chat-source { display: block; margin-top: 6px; color: var(--c-muted); font-size: 11px; }
