@@ -143,7 +143,10 @@ const initialsOf = (name: string) => name.trim().split(/\s+/).filter(Boolean).sl
 type WeightEntry = { date: string; kg: number }
 
 /** Tin nhắn trong khung chat: `local` = trả lời ngay trên máy (nlp.js), không qua Gemini. */
-type UiTurn = ChatTurn & { local?: boolean; action?: 'pdf' | 'goal' | 'applyDay'; plan?: { dayKey: string; names: string[] } }
+type UiTurn = ChatTurn & { local?: boolean; action?: 'pdf' | 'goal' | 'applyDay'; plan?: { dayKey: string; names: string[] }; dishes?: string[] }
+
+/** Mã món Gemini chèn vào câu trả lời, VD "Cháo gà [[M004]]". */
+const DISH_TOKEN = /\s*\[\[(M\d{1,4})\]\]/g
 
 // NLP offline: tải và huấn luyện nlp.js một lần, khi người dùng hỏi lần đầu
 let interpreter: Promise<Interpret> | null = null
@@ -405,6 +408,66 @@ function App() {
   }
 
   // Gửi câu hỏi tới trợ lý. Chỉ kèm dị ứng, bệnh lý và calo — không gửi tên, tuổi, số điện thoại.
+  // ---------- Hiển thị câu trả lời: markdown tối giản + thẻ món kéo thả được ----------
+  const inlineMd = (text: string, keyBase: string) => text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? <strong key={`${keyBase}-${i}`}>{part.slice(2, -2)}</strong> : <span key={`${keyBase}-${i}`}>{part}</span>)
+
+  const parseReply = (raw: string) => {
+    const codes: string[] = []
+    const text = raw
+      .replace(/\s*\[\[[^\]]*$/, '') // mã món đang stream dở
+      .replace(DISH_TOKEN, (match, code: string, offset: number, whole: string) => {
+        const dish = dishByCode.get(code)
+        if (!dish) return ''
+        if (!codes.includes(code)) codes.push(code)
+        // Gemini thường đã viết tên món ngay trước mã; nếu chưa thì chèn tên
+        return whole.slice(Math.max(0, offset - dish.name.length - 3), offset).toLowerCase().includes(dish.name.toLowerCase()) ? '' : ` ${dish.name}`
+      })
+    return { text, codes }
+  }
+
+  const dishChip = (code: string) => {
+    const meal = library.find((m) => m.code === code)
+    if (!meal) return null
+    const blocked = meal.level === 1
+    return (
+      <article
+        key={code}
+        className={`chat-dish ${draggedMeal === meal.name ? 'dragging' : ''} ${blocked ? 'blocked' : ''}`}
+        draggable={!blocked}
+        onDragStart={(event) => { closeHover(); event.dataTransfer.setData('text/plain', meal.name); event.dataTransfer.effectAllowed = 'copy'; setDraggedMeal(meal.name) }}
+        onDragEnd={() => { setDraggedMeal(''); setDropTarget('') }}
+        {...foodHover(foodByName(meal.name))}
+      >
+        <img src={meal.image} alt="" />
+        <span><strong>{meal.name}</strong><small>{meal.kcal} kcal · đạm {meal.protein}g{!meal.safe && <b className={blocked ? 'danger' : ''}> · {LEVEL_LABEL[meal.level]}</b>}</small></span>
+        {!blocked && <button onClick={() => { closeHover(); quickScheduleMeal(meal.name) }} aria-label={`Thêm ${meal.name} vào thực đơn`} title="Thêm vào thực đơn"><Icon name="plus" size={14} /></button>}
+      </article>
+    )
+  }
+
+  const renderReply = (turn: UiTurn) => {
+    const { text, codes } = parseReply(turn.text)
+    const allCodes = [...new Set([...(turn.dishes ?? []), ...codes])]
+    const blocks: ReactNode[] = []
+    let list: ReactNode[] = []
+    const flush = () => { if (list.length) { blocks.push(<ul key={`ul-${blocks.length}`}>{list}</ul>); list = [] } }
+    text.split('\n').forEach((line, i) => {
+      const bullet = /^\s*(?:[-*•]|\d+\.)\s+(.*)$/.exec(line)
+      if (bullet) { list.push(<li key={i}>{inlineMd(bullet[1], `l${i}`)}</li>); return }
+      flush()
+      const clean = line.replace(/^#+\s*/, '').trim()
+      if (clean) blocks.push(<p key={i}>{inlineMd(clean, `p${i}`)}</p>)
+    })
+    flush()
+    return (
+      <>
+        <div className="chat-md">{blocks}</div>
+        {allCodes.length > 0 && <div className="chat-dishes">{allCodes.slice(0, 6).map(dishChip)}</div>}
+      </>
+    )
+  }
+
   // ---------- Trợ lý: NLP lai ----------
   // 1) nlp.js trên máy hiểu lệnh thao tác / tra cứu nhanh → làm ngay, không gửi gì đi.
   // 2) Câu tư vấn chuyên sâu hoặc không chắc chắn → gửi Gemini qua backend
@@ -424,8 +487,8 @@ function App() {
 
   const suggest = (filter: (m: (typeof library)[number]) => boolean, sort: (a: (typeof library)[number], b: (typeof library)[number]) => number, title: string) => {
     const picks = library.filter((m) => m.level === 3 && filter(m)).sort(sort).slice(0, 4)
-    if (!picks.length) return `Chưa tìm thấy ${title} phù hợp với hồ sơ của bạn trong CSDL.`
-    return `${title[0].toUpperCase()}${title.slice(1)} an toàn với hồ sơ của bạn:\n${picks.map((m) => `• ${m.name} — ${m.kcal} kcal, đạm ${m.protein}g`).join('\n')}\nNói "thêm ${picks[0].name} vào bữa phụ" để xếp vào thực đơn.`
+    if (!picks.length) return { text: `Chưa tìm thấy ${title} phù hợp với hồ sơ của bạn trong CSDL.` }
+    return { text: `${title[0].toUpperCase()}${title.slice(1)} an toàn với hồ sơ của bạn. Kéo món vào lịch hoặc bấm + để thêm:`, dishes: picks.map((m) => m.code) }
   }
 
   // Gợi ý thực đơn cả ngày ngay trên máy: chọn món an toàn gần với calo từng bữa (sáng 25%, trưa 40%, tối 35%)
@@ -448,6 +511,7 @@ function App() {
     return {
       text: `Gợi ý thực đơn ngày ${dm(days[activeDay])} (${fmt(total)}${targetsReady ? ` / ${fmt(targets.kcal)}` : ''} kcal, đều an toàn với hồ sơ):\n${lines.join('\n')}`,
       action: 'applyDay',
+      dishes: picks.map((m) => m!.code),
       plan: { dayKey, names: picks.map((m) => m!.name) },
     }
   }
@@ -492,7 +556,7 @@ function App() {
         return { text: metricsValid ? `BMI ${b.value} (${b.label}, chuẩn châu Á). BMR ${fmt(bmrValue)} kcal, TDEE ${fmt(tdeeValue)} kcal. Mục tiêu hiện tại: ${fmt(targets.kcal)} kcal/ngày.` : 'Hồ sơ chưa có chiều cao, cân nặng hoặc ngày sinh hợp lệ.' }
       }
       case 'dish.info':
-        return { text: r.dish ? describeDish(r.dish.code) : 'Bạn muốn hỏi món nào? Ví dụ: "phở bò bao nhiêu calo".' }
+        return r.dish ? { text: describeDish(r.dish.code), dishes: [r.dish.code] } : { text: 'Bạn muốn hỏi món nào? Ví dụ: "phở bò bao nhiêu calo".' }
       case 'dish.add': {
         if (!r.dish) return { text: 'Bạn muốn thêm món nào? Ví dụ: "thêm cháo gà vào bữa tối".' }
         const reason = blockedReason(r.dish.name)
@@ -508,11 +572,11 @@ function App() {
         setScheduledDrops((current) => { const next = { ...current }; slots.forEach((s) => delete next[`${dayKey}-${s}`]); return next })
         return { text: `Đã bỏ ${slots.length > 1 ? 'các bữa phụ' : SLOT_LABEL[slots[0]]} ngày ${dm(day)}.` }
       }
-      case 'suggest.protein': return { text: suggest((m) => m.protein >= 20, (a, b) => b.protein - a.protein, 'món giàu đạm') }
-      case 'suggest.lowcal': return { text: suggest((m) => m.kcal <= 300, (a, b) => a.kcal - b.kcal, 'món ít calo') }
-      case 'suggest.vegan': return { text: suggest((m) => m.ingredients.includes('Thuần chay'), (a, b) => b.protein - a.protein, 'món thuần chay') }
+      case 'suggest.protein': return suggest((m) => m.protein >= 20, (a, b) => b.protein - a.protein, 'món giàu đạm')
+      case 'suggest.lowcal': return suggest((m) => m.kcal <= 300, (a, b) => a.kcal - b.kcal, 'món ít calo')
+      case 'suggest.vegan': return suggest((m) => m.ingredients.includes('Thuần chay'), (a, b) => b.protein - a.protein, 'món thuần chay')
       case 'suggest.day': return suggestDay()
-      case 'suggest.safe': return { text: suggest((m) => (dishByCode.get(m.code)?.nutrition.natri_mg ?? 0) < 800 && m.kcal >= 200, (a, b) => b.protein - a.protein, 'món ít natri') }
+      case 'suggest.safe': return suggest((m) => (dishByCode.get(m.code)?.nutrition.natri_mg ?? 0) < 800 && m.kcal >= 200, (a, b) => b.protein - a.protein, 'món ít natri')
       default: return { text: 'Mình chưa hiểu, bạn nói rõ hơn nhé.' }
     }
   }
@@ -537,7 +601,9 @@ function App() {
         setChat([...history, { role: 'model', local: true, text: 'Câu này cần trợ lý AI nhưng máy chủ chưa được kết nối. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món an toàn, xem BMI… Gõ "trợ giúp" để xem ví dụ.' }])
         return
       }
-      const reply = await askNutri(history, { allergies, conditions, dayKcal: totals.kcal, targetKcal: targets.kcal }, (soFar) => {
+      // Danh sách món cho Gemini: chỉ món không bị chặn theo hồ sơ (Rule Engine đã lọc)
+      const dishCatalog = library.filter((m) => m.level !== 1).map((m) => `${m.code}|${m.name.replace(/\|/g, '/').slice(0, 80)}|${Math.round(m.kcal)}|${Math.round(m.protein)}|${m.level === 2 ? 'lưu ý' : 'an toàn'}`)
+      const reply = await askNutri(history, { allergies, conditions, dayKcal: totals.kcal, targetKcal: targetsReady ? targets.kcal : undefined, dishes: dishCatalog }, (soFar) => {
         setChat([...history, { role: 'model', text: soFar }])
       })
       setChat([...history, { role: 'model', text: reply }])
@@ -832,7 +898,7 @@ function App() {
                 </div>
                 {chat.map((turn, index) => turn.role === 'user'
                   ? <div className="meal-user-bubble" key={index}>{turn.text}</div>
-                  : <div className="assistant-bubble short" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p>{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.action === 'applyDay' && turn.plan && <button className="chat-action" onClick={() => applyDayPlan(turn.plan!)}><Icon name="check" size={14} /> Áp dụng vào thực đơn</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
+                  : <div className="assistant-bubble short" key={index}>{renderReply(turn)}{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.action === 'applyDay' && turn.plan && <button className="chat-action" onClick={() => applyDayPlan(turn.plan!)}><Icon name="check" size={14} /> Áp dụng vào thực đơn</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
                 {chatBusy && chat[chat.length - 1]?.role === 'user' && <div className="assistant-bubble short"><p>Nutri đang trả lời…</p></div>}
                 {chat.length === 0 && (
                   <div className="meal-quick-prompts">
@@ -1225,7 +1291,7 @@ function App() {
             </div>
             {chat.map((turn, index) => turn.role === 'user'
               ? <div className="user-message" key={index}>{turn.text}</div>
-              : <div className="bot-message" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p>{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.action === 'applyDay' && turn.plan && <button className="chat-action" onClick={() => applyDayPlan(turn.plan!)}><Icon name="check" size={14} /> Áp dụng vào thực đơn</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
+              : <div className="bot-message" key={index}>{renderReply(turn)}{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.action === 'applyDay' && turn.plan && <button className="chat-action" onClick={() => applyDayPlan(turn.plan!)}><Icon name="check" size={14} /> Áp dụng vào thực đơn</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
             {chatBusy && chat[chat.length - 1]?.role === 'user' && <div className="bot-message"><p>Nutri đang trả lời…</p></div>}
             <div className="quick-actions">
               <button onClick={() => quickAsk('Gợi ý món phù hợp hồ sơ')}><Icon name="spark" size={15} /> Gợi ý món phù hợp</button>
