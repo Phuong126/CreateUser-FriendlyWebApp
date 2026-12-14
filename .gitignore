@@ -22,3 +22,4 @@ logs/
 
 # Tệp tạm của công cụ
 .tmp/
+!.env.example

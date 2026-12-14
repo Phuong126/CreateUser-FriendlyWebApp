@@ -2,6 +2,7 @@ import { DragEvent, FocusEvent, FormEvent, MouseEvent, ReactNode, useEffect, use
 import { allergens as allergenList, conditions as conditionList, dishes, drugCodesFromText, ingredientByCode, type Dish } from './data'
 import { bmiAsian } from './logic/nutrition'
 import { checkDish, type HealthProfile, type SafetyLevel, type Warning } from './logic/ruleEngine'
+import { askNutri, chatAvailable, type ChatTurn } from './api/chat'
 
 type IconProps = { name: string; size?: number }
 
@@ -188,7 +189,8 @@ function App() {
   const [activeDay, setActiveDay] = useState(0)
   const [activeNav, setActiveNav] = useState('Thực đơn')
   const [message, setMessage] = useState('')
-  const [chat, setChat] = useState<string[]>([])
+  const [chat, setChat] = useState<ChatTurn[]>([])
+  const [chatBusy, setChatBusy] = useState(false)
   const [toast, setToast] = useState('')
   const [showGoal, setShowGoal] = useState(false)
   const [showLibrary, setShowLibrary] = useState(false)
@@ -320,12 +322,33 @@ function App() {
     window.setTimeout(() => setToast(''), 2600)
   }
 
+  // Gửi câu hỏi tới trợ lý. Chỉ kèm dị ứng, bệnh lý và calo — không gửi tên, tuổi, số điện thoại.
+  const ask = async (text: string) => {
+    const question = text.trim()
+    if (!question || chatBusy) return
+    const history: ChatTurn[] = [...chat, { role: 'user', text: question }]
+    setChat(history)
+    setMessage('')
+    if (!chatAvailable()) {
+      setChat([...history, { role: 'model', text: 'Trợ lý chưa được kết nối với máy chủ. Bạn vẫn có thể kéo món vào lịch; cảnh báo dị ứng và bệnh lý vẫn hoạt động trên máy.' }])
+      return
+    }
+    setChatBusy(true)
+    try {
+      const reply = await askNutri(history, { allergies, conditions, dayKcal: totals.kcal, targetKcal: targets.kcal })
+      setChat([...history, { role: 'model', text: reply }])
+    } catch (error) {
+      setChat([...history, { role: 'model', text: error instanceof Error ? error.message : 'Không kết nối được trợ lý.' }])
+    } finally {
+      setChatBusy(false)
+    }
+  }
+
   const sendMessage = (event?: FormEvent) => {
     event?.preventDefault()
-    if (!message.trim()) return
-    setChat((items) => [...items, message.trim()])
-    setMessage('')
+    void ask(message)
   }
+
 
   const filteredMeals = library.filter((meal) => {
     const matchesQuery = meal.name.toLowerCase().includes(foodQuery.toLowerCase())
@@ -402,11 +425,8 @@ function App() {
     notify('Đã xuất dữ liệu NutriMate')
   }
 
-  const quickAsk = (text: string) => {
-    setMessage(text)
-    window.setTimeout(() => setChat((items) => [...items, text]), 120)
-    window.setTimeout(() => setMessage(''), 150)
-  }
+  const quickAsk = (text: string) => { void ask(text) }
+
 
   return (
     <main className="app-shell">
@@ -451,8 +471,10 @@ function App() {
                 <div className="assistant-bubble">
                   <p>Thực đơn ngày <strong>{days[activeDay].date}/06</strong> khá cân bằng. Bạn còn thiếu khoảng <strong>12g đạm</strong> — muốn mình gợi ý món bổ sung không?</p>
                 </div>
-                {chat.map((item, index) => <div className="meal-user-bubble" key={`${item}-${index}`}>{item}</div>)}
-                {chat.length > 0 && <div className="assistant-bubble short"><p>Đã ghi nhận. Bạn có thể kéo món từ danh sách bên phải vào lịch, hoặc để mình đề xuất.</p></div>}
+                {chat.map((turn, index) => turn.role === 'user'
+                  ? <div className="meal-user-bubble" key={index}>{turn.text}</div>
+                  : <div className="assistant-bubble short" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p></div>)}
+                {chatBusy && <div className="assistant-bubble short"><p>Nutri đang trả lời…</p></div>}
                 {chat.length === 0 && (
                   <div className="meal-quick-prompts">
                     {['Gợi ý món giàu đạm', 'Đổi bữa tối ít natri'].map((text) => <button key={text} onClick={() => quickAsk(text)}>{text}</button>)}
@@ -461,7 +483,7 @@ function App() {
               </div>
               <form className="meal-assistant-input" onSubmit={sendMessage}>
                 <input value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Hỏi Nutri…" aria-label="Tin nhắn cho Nutri" />
-                <button aria-label="Gửi tin nhắn" disabled={!message.trim()}><Icon name="send" size={15} /></button>
+                <button aria-label="Gửi tin nhắn" disabled={!message.trim() || chatBusy}><Icon name="send" size={15} /></button>
               </form>
             </aside>
 
@@ -830,7 +852,10 @@ function App() {
               <p>Bữa tối hơi cao natri do phần sốt. Bạn muốn tôi gợi ý một lựa chọn nhẹ nhàng hơn không?</p>
             </div>
             <span className="message-time">Nutri · 08:32</span>
-            {chat.map((item, index) => <div className="user-message" key={`${item}-${index}`}>{item}</div>)}
+            {chat.map((turn, index) => turn.role === 'user'
+              ? <div className="user-message" key={index}>{turn.text}</div>
+              : <div className="bot-message" key={index}><p style={{ whiteSpace: 'pre-line' }}>{turn.text}</p></div>)}
+            {chatBusy && <div className="bot-message"><p>Nutri đang trả lời…</p></div>}
             <div className="quick-actions">
               <button onClick={() => quickAsk('Gợi ý món thay thế ít natri')}><Icon name="spark" size={15} /> Gợi ý món thay thế</button>
               <button onClick={() => quickAsk('Phân tích chi tiết thực đơn')}><Icon name="chart" size={15} /> Phân tích chi tiết</button>
@@ -838,7 +863,7 @@ function App() {
           </div>
           <form className="chat-input" onSubmit={sendMessage}>
             <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Hỏi Nutri về dinh dưỡng..." aria-label="Tin nhắn cho trợ lý" />
-            <button className="send-button" aria-label="Gửi tin nhắn"><Icon name="send" size={17} /></button>
+            <button className="send-button" aria-label="Gửi tin nhắn" disabled={!message.trim() || chatBusy}><Icon name="send" size={17} /></button>
           </form>
         </aside>
 

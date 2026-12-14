@@ -35,3 +35,11 @@ This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin con
 `src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
 
 Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+
+## NutriMate additions
+
+- `src/data/*.json` — generated from the team's Excel database by `pnpm data:build <file.xlsx>` (`scripts/xlsx-to-json.mjs`). Do not edit the JSON by hand; `src/data/index.ts` holds the types.
+- `src/logic/nutrition.ts` — BMI (Asian cut-offs), BMR (Mifflin-St Jeor), TDEE, Goal Setter with safety limits.
+- `src/logic/ruleEngine.ts` — medical rule engine, runs fully in the browser; health profile never leaves the device.
+- `src/api/chat.ts` — client for the chatbot backend; set `CHAT_API_URL` after deploying `server/`.
+- `server/` — separate chatbot backend (Gemini proxy) deployed on its own; Figma Make ignores it.
