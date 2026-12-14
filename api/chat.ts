@@ -118,8 +118,8 @@ export async function POST(request: Request) {
     c.targetKcal !== undefined ? `Mục tiêu calo: ${Math.round(c.targetKcal)} kcal/ngày` : '',
   ].filter(Boolean)
 
-  // Model chính (mặc định Flash-Lite: nhanh nhất) và model dự phòng khi model chính lỗi / hết lượt
-  const models = [...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-2.5-flash'])]
+  // Model chính (mặc định Flash-Lite: nhanh nhất) và các model dự phòng khi model chính quá tải / không có / hết lượt
+  const models = [...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.1-flash-lite'])]
   const callGemini = (model: string, thinking: boolean) => fetch(`${GEMINI_BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
@@ -128,7 +128,7 @@ export async function POST(request: Request) {
       contents: body.messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
       generationConfig: { maxOutputTokens: 500, temperature: 0.6, ...(thinking ? { thinkingConfig: fastThinking(model) } : {}) },
     }),
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(9_000),
   })
 
   let res: Response | null = null
@@ -138,6 +138,8 @@ export async function POST(request: Request) {
       res = await callGemini(model, true)
       // Model không nhận cấu hình "suy nghĩ ít" → gọi lại không kèm cấu hình đó
       if (res.status === 400) res = await callGemini(model, false)
+      // Quá tải tạm thời (503) → chờ chút rồi thử lại một lần trước khi đổi model
+      if (res.status === 503) { await new Promise((r) => setTimeout(r, 700)); res = await callGemini(model, true) }
     } catch {
       res = null
       lastStatus = 504
@@ -156,7 +158,8 @@ export async function POST(request: Request) {
       lastStatus === 401 || lastStatus === 403 ? 'Khóa Gemini trên máy chủ không hợp lệ. Nhóm cần kiểm tra GEMINI_API_KEY.'
       : lastStatus === 429 ? 'Trợ lý đã dùng hết lượt hỏi miễn phí trong lúc này, thử lại sau ít phút nhé.'
       : lastStatus === 504 ? 'Không kết nối được trợ lý, thử lại sau nhé.'
-      : 'Trợ lý đang bận, thử lại sau nhé.'
+      : lastStatus === 503 ? 'Máy chủ Gemini đang quá tải, bạn thử lại sau ít phút nhé.'
+      : `Trợ lý đang bận, thử lại sau nhé. (mã lỗi Gemini ${lastStatus || '?'})`
     return json(lastStatus === 429 ? 429 : 502, { error }, headers)
   }
 
