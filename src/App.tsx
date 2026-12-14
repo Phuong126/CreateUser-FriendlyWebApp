@@ -121,6 +121,32 @@ function Icon({ name, size = 20 }: IconProps) {
         <path d="m13 6 5 5M6 3v3M4.5 4.5h3M19 16v4M17 18h4" />
       </>
     ),
+    shield: (
+      <>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        <path d="m9 12 2 2 4-4" />
+      </>
+    ),
+    pill: (
+      <>
+        <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
+        <path d="m8.5 8.5 7 7" />
+      </>
+    ),
+    target: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1" />
+      </>
+    ),
+    body: (
+      <>
+        <circle cx="12" cy="4.5" r="2" />
+        <path d="M5 8.5h14M12 8.5V14m0 0-3 7m3-7 3 7" />
+      </>
+    ),
+    drop: <path d="M12 2.7S6 9 6 14a6 6 0 0 0 12 0c0-5-6-11.3-6-11.3Z" />,
     heart: (
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z" />
     ),
@@ -140,6 +166,63 @@ function Icon({ name, size = 20 }: IconProps) {
       {paths[name]}
     </svg>
   )
+}
+
+function PageHero({
+  eyebrow,
+  title,
+  subtitle,
+  children,
+}: {
+  eyebrow: string
+  title: string
+  subtitle: string
+  children?: ReactNode
+}) {
+  return (
+    <section className="hero-head">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p className="hero-sub">{subtitle}</p>
+      </div>
+      {children && <div className="hero-actions">{children}</div>}
+    </section>
+  )
+}
+
+// BMI theo chuẩn WHO; vị trí kim trên thang 15 → 35
+const bmiInfo = (height: string, weight: string) => {
+  const h = parseFloat(height.replace(",", ".")) / 100
+  const w = parseFloat(weight.replace(",", "."))
+  const bmi = h > 0 && w > 0 ? w / (h * h) : 0
+  const label = !bmi
+    ? "—"
+    : bmi < 18.5
+      ? "Thiếu cân"
+      : bmi < 25
+        ? "Bình thường"
+        : bmi < 30
+          ? "Thừa cân"
+          : "Béo phì"
+  const stops: [number, number][] = [
+    [15, 0],
+    [18.5, 20],
+    [25, 55],
+    [30, 80],
+    [35, 100],
+  ]
+  let pos = 0
+  for (let i = 1; i < stops.length; i++) {
+    const [b0, p0] = stops[i - 1]
+    const [b1, p1] = stops[i]
+    if (bmi <= b1) {
+      pos = p0 + ((Math.max(bmi, b0) - b0) / (b1 - b0)) * (p1 - p0)
+      break
+    }
+    pos = 100
+  }
+  return { value: bmi ? bmi.toFixed(1).replace(".", ",") : "—", label, pos }
 }
 
 const days = [
@@ -752,10 +835,20 @@ function App() {
 
       {activeNav === "Thực đơn" && (
         <div className="menu-page">
+          <PageHero
+            eyebrow="KẾ HOẠCH BỮA ĂN"
+            title="Thực đơn tuần"
+            subtitle="Kéo món từ danh sách vào lịch để sắp xếp từng bữa trong ngày."
+          />
           <section className="menu-targets">
             <article className="goal-card">
               <div className="macro-top">
-                <span>Calo hôm nay</span>
+                <span>
+                  <i className="target-icon kcal">
+                    <Icon name="flame" size={15} />
+                  </i>
+                  Calo hôm nay
+                </span>
                 <strong>
                   {totals.kcal.toLocaleString("vi-VN")}{" "}
                   <small>/ 1.850 kcal</small>
@@ -769,7 +862,12 @@ function App() {
             </article>
             <article className="macro-card protein">
               <div className="macro-top">
-                <span>Đạm</span>
+                <span>
+                  <i className="target-icon protein">
+                    <Icon name="target" size={15} />
+                  </i>
+                  Đạm
+                </span>
                 <strong>
                   {totals.protein}g <small>/ 120g</small>
                 </strong>
@@ -780,7 +878,12 @@ function App() {
             </article>
             <article className="macro-card carbs">
               <div className="macro-top">
-                <span>Tinh bột</span>
+                <span>
+                  <i className="target-icon carbs">
+                    <Icon name="bowl" size={15} />
+                  </i>
+                  Tinh bột
+                </span>
                 <strong>
                   {totals.carb}g <small>/ 210g</small>
                 </strong>
@@ -791,7 +894,12 @@ function App() {
             </article>
             <article className="macro-card fat">
               <div className="macro-top">
-                <span>Chất béo</span>
+                <span>
+                  <i className="target-icon fat">
+                    <Icon name="drop" size={15} />
+                  </i>
+                  Chất béo
+                </span>
                 <strong>
                   {totals.fat}g <small>/ 62g</small>
                 </strong>
@@ -873,7 +981,6 @@ function App() {
                     >
                       <span>{day.label}</span>
                       <strong>{day.date}</strong>
-                      {weekOffset === 0 && index === 0 && <i />}
                     </button>
                   ))}
                 </div>
@@ -1099,15 +1206,18 @@ function App() {
 
       {activeNav === "Món ăn" && (
         <div className="catalog-page">
-          <section className="catalog-page-head">
-            <h1>Món ăn</h1>
+          <PageHero
+            eyebrow="THƯ VIỆN DINH DƯỠNG"
+            title="Danh sách món ăn"
+            subtitle="Rê chuột vào món để xem calo, dinh dưỡng và nguyên liệu."
+          >
             <button
               className="primary-button"
               onClick={() => notify("Tính năng tạo món cá nhân đã sẵn sàng")}
             >
               <Icon name="plus" size={16} /> Tạo món
             </button>
-          </section>
+          </PageHero>
 
           <div className="catalog-toolbar">
             <label className="catalog-search">
@@ -1567,72 +1677,84 @@ function App() {
 
       {activeNav === "Hồ sơ" && (
         <div className="profile-page">
-          <section className="profile-page-head">
-            <div>
-              <p className="eyebrow">HỒ SƠ CÁ NHÂN</p>
-              <h1>Thông tin của bạn</h1>
-              <p>
-                Giúp NutriMate đưa ra gợi ý chính xác và an toàn hơn cho sức
-                khỏe.
-              </p>
-            </div>
-            <div className="profile-head-actions">
-              <span>
-                <Icon name="check" size={15} /> Lưu cục bộ trên thiết bị
-              </span>
-              {profileEditing ? (
-                <>
-                  <button
-                    className="secondary-button"
-                    onClick={() => setProfileEditing(false)}
-                  >
-                    Hủy
-                  </button>
-                  <button className="primary-button" onClick={saveProfile}>
-                    <Icon name="check" size={16} /> Lưu thay đổi
-                  </button>
-                </>
-              ) : (
+          <PageHero
+            eyebrow="HỒ SƠ CÁ NHÂN"
+            title="Thông tin của bạn"
+            subtitle="Giúp NutriMate gợi ý món ăn an toàn và phù hợp hơn với bạn."
+          >
+            {profileEditing ? (
+              <>
                 <button
-                  className="primary-button"
-                  onClick={() => setProfileEditing(true)}
+                  className="secondary-button"
+                  onClick={() => setProfileEditing(false)}
                 >
-                  <Icon name="settings" size={16} /> Chỉnh sửa hồ sơ
+                  Hủy
                 </button>
-              )}
-            </div>
-          </section>
-
-          <section className="profile-hero">
-            <div className="large-avatar">
-              NA
-              <span>
-                <Icon name="settings" size={13} />
-              </span>
-            </div>
-            <div className="profile-identity">
-              <h2>{profileData.name}</h2>
-              <p>Nữ · 28 tuổi · Thành viên từ tháng 5/2025</p>
-              <div></div>
-            </div>
-            <div className="profile-score">
-              <div className="completion-ring">
-                <span>
-                  <strong>92%</strong>
-                  <small>hoàn thiện</small>
-                </span>
-              </div>
-              <p>Hoàn thành hồ sơ để nhận gợi ý chính xác hơn.</p>
-            </div>
-          </section>
-
-          <div className="profile-tabs">
-            {["Sức khỏe", "Thông tin cá nhân", "Bảo mật dữ liệu"].map((tab) => (
+                <button className="primary-button" onClick={saveProfile}>
+                  <Icon name="check" size={16} /> Lưu
+                </button>
+              </>
+            ) : (
               <button
+                className="secondary-button"
+                onClick={() => setProfileEditing(true)}
+              >
+                Chỉnh sửa
+              </button>
+            )}
+          </PageHero>
+
+          <section className="profile-card">
+            <div className="profile-cover">
+              <img src={bowlImage} alt="" />
+            </div>
+            <div className="profile-card-body">
+              <div className="large-avatar" aria-hidden="true">
+                NA
+              </div>
+              <div className="profile-name">
+                <h2>{profileData.name}</h2>
+                <p>{profileData.gender} · Thành viên từ 5/2025</p>
+              </div>
+              <ul className="profile-chips">
+                <li>
+                  <Icon name="target" size={15} />
+                  {profileData.goal}
+                </li>
+                <li>
+                  <Icon name="flame" size={15} />
+                  1.850 kcal/ngày
+                </li>
+                {conditions.map((item) => (
+                  <li className="tone-health" key={item}>
+                    <Icon name="heart" size={15} />
+                    {item}
+                  </li>
+                ))}
+                {allergies.length > 0 && (
+                  <li className="tone-allergy">
+                    <Icon name="warn" size={15} />
+                    {allergies.length} dị ứng
+                  </li>
+                )}
+              </ul>
+            </div>
+          </section>
+
+          <div className="profile-tabs" role="tablist">
+            {[
+              ["Sức khỏe", "heart"],
+              ["Thông tin cá nhân", "user"],
+              ["Quyền riêng tư", "shield"],
+            ].map(([tab, icon]) => (
+              <button
+                role="tab"
+                aria-selected={profileTab === tab}
                 className={profileTab === tab ? "active" : ""}
                 onClick={() => setProfileTab(tab)}
                 key={tab}
               >
+                <Icon name={icon} size={16} />
                 {tab}
               </button>
             ))}
@@ -1641,24 +1763,19 @@ function App() {
           {profileTab === "Sức khỏe" && (
             <section className="profile-layout">
               <div className="profile-main">
-                <article className="profile-section">
-                  <header>
-                    <div>
-                      <span className="section-icon">
-                        <Icon name="chart" size={18} />
-                      </span>
-                      <div>
-                        <h2>Chỉ số cơ thể</h2>
-                        <p>Dùng để tính BMI và nhu cầu năng lượng hằng ngày.</p>
-                      </div>
-                    </div>
-                    <span className="updated-label">Cập nhật hôm nay</span>
-                  </header>
+                <article className="panel profile-section">
+                  <h2 className="titled">
+                    <span className="title-icon green">
+                      <Icon name="body" size={17} />
+                    </span>
+                    Chỉ số cơ thể
+                  </h2>
                   <div className="body-metrics">
                     <label>
                       Chiều cao
-                      <div>
+                      <div className="unit-input">
                         <input
+                          inputMode="decimal"
                           disabled={!profileEditing}
                           value={profileData.height}
                           onChange={(e) =>
@@ -1673,8 +1790,9 @@ function App() {
                     </label>
                     <label>
                       Cân nặng
-                      <div>
+                      <div className="unit-input">
                         <input
+                          inputMode="decimal"
                           disabled={!profileEditing}
                           value={profileData.weight}
                           onChange={(e) =>
@@ -1688,13 +1806,26 @@ function App() {
                       </div>
                     </label>
                     <div className="bmi-result">
-                      <span>BMI hiện tại</span>
-                      <strong>23,8</strong>
-                      <b>Bình thường</b>
+                      <span>BMI</span>
+                      <strong>
+                        {bmiInfo(profileData.height, profileData.weight).value}
+                      </strong>
+                      <b>
+                        {bmiInfo(profileData.height, profileData.weight).label}
+                      </b>
                     </div>
                   </div>
-                  <div className="bmi-scale">
-                    <span className="bmi-pointer" />
+                  <div
+                    className="bmi-scale"
+                    role="img"
+                    aria-label={`BMI ${bmiInfo(profileData.height, profileData.weight).value}, ${bmiInfo(profileData.height, profileData.weight).label}`}
+                  >
+                    <span
+                      className="bmi-pointer"
+                      style={{
+                        left: `${bmiInfo(profileData.height, profileData.weight).pos}%`,
+                      }}
+                    />
                     <div>
                       <i />
                       <i />
@@ -1710,18 +1841,13 @@ function App() {
                   </div>
                 </article>
 
-                <article className="profile-section">
-                  <header>
-                    <div>
-                      <span className="section-icon activity">
-                        <Icon name="flame" size={18} />
-                      </span>
-                      <div>
-                        <h2>Mục tiêu & vận động</h2>
-                        <p>Cơ sở để tính lượng calo khuyến nghị.</p>
-                      </div>
-                    </div>
-                  </header>
+                <article className="panel profile-section">
+                  <h2 className="titled">
+                    <span className="title-icon orange">
+                      <Icon name="target" size={17} />
+                    </span>
+                    Mục tiêu
+                  </h2>
                   <div className="profile-fields three">
                     <label>
                       Mục tiêu
@@ -1744,6 +1870,7 @@ function App() {
                       Cân nặng mục tiêu
                       <div className="unit-input">
                         <input
+                          inputMode="decimal"
                           disabled={!profileEditing}
                           value={profileData.targetWeight}
                           onChange={(e) =>
@@ -1757,7 +1884,7 @@ function App() {
                       </div>
                     </label>
                     <label>
-                      Mức độ vận động
+                      Mức vận động
                       <select
                         disabled={!profileEditing}
                         value={profileData.activity}
@@ -1775,38 +1902,20 @@ function App() {
                       </select>
                     </label>
                   </div>
-                  <div className="calorie-recommend">
-                    <Icon name="spark" size={17} />
-                    <div>
-                      <strong>Mức calo đề xuất</strong>
-                      <p>
-                        Dựa trên công thức Mifflin-St Jeor và mục tiêu hiện tại
-                      </p>
-                    </div>
-                    <b>
-                      1.850 <small>kcal/ngày</small>
-                    </b>
-                  </div>
+                  <p className="calorie-recommend">
+                    Calo đề xuất <strong>1.850 kcal/ngày</strong>
+                  </p>
                 </article>
 
-                <article className="profile-section">
-                  <header>
-                    <div>
-                      <span className="section-icon medical">
-                        <Icon name="check" size={18} />
-                      </span>
-                      <div>
-                        <h2>Hồ sơ y khoa</h2>
-                        <p>Đối soát món ăn và cảnh báo tương tác tự động.</p>
-                      </div>
-                    </div>
-                    <span className="private-badge">Riêng tư</span>
-                  </header>
+                <article className="panel profile-section">
+                  <h2 className="titled">
+                    <span className="title-icon rose">
+                      <Icon name="heart" size={17} />
+                    </span>
+                    Sức khỏe & dị ứng
+                  </h2>
                   <div className="health-group">
-                    <div className="health-group-head">
-                      <strong>Bệnh lý nền</strong>
-                      <span>Chọn tình trạng đang theo dõi</span>
-                    </div>
+                    <strong>Bệnh lý nền</strong>
                     <div className="health-options">
                       {[
                         "Đái tháo đường",
@@ -1818,27 +1927,20 @@ function App() {
                       ].map((item) => (
                         <button
                           disabled={!profileEditing}
+                          aria-pressed={conditions.includes(item)}
                           className={
                             conditions.includes(item) ? "selected" : ""
                           }
                           onClick={() => toggleHealthItem(item, "condition")}
                           key={item}
                         >
-                          <span>
-                            {conditions.includes(item) && (
-                              <Icon name="check" size={11} />
-                            )}
-                          </span>
                           {item}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div className="health-group">
-                    <div className="health-group-head">
-                      <strong>Dị ứng thực phẩm</strong>
-                      <span>Nhóm dị nguyên FDA/WHO</span>
-                    </div>
+                    <strong>Dị ứng thực phẩm</strong>
                     <div className="health-options">
                       {[
                         "Đậu phộng",
@@ -1851,39 +1953,19 @@ function App() {
                       ].map((item) => (
                         <button
                           disabled={!profileEditing}
+                          aria-pressed={allergies.includes(item)}
                           className={allergies.includes(item) ? "selected" : ""}
                           onClick={() => toggleHealthItem(item, "allergy")}
                           key={item}
                         >
-                          <span>
-                            {allergies.includes(item) && (
-                              <Icon name="check" size={11} />
-                            )}
-                          </span>
                           {item}
                         </button>
                       ))}
                     </div>
                   </div>
-                  <div className="pregnancy-section">
-                    <div className="pregnancy-heading">
-                      <div>
-                        <span>
-                          <Icon name="user" size={16} />
-                        </span>
-                        <div>
-                          <strong>Thai kỳ & hậu sản</strong>
-                          <small>
-                            Điều chỉnh nhu cầu năng lượng và cảnh báo thực phẩm
-                            phù hợp.
-                          </small>
-                        </div>
-                      </div>
-                      {profileData.pregnancy !== "Không áp dụng" && (
-                        <b>Đang áp dụng</b>
-                      )}
-                    </div>
-                    <div className="pregnancy-options">
+                  <div className="health-group">
+                    <strong>Thai kỳ</strong>
+                    <div className="health-options">
                       {[
                         "Không áp dụng",
                         "Đang mang thai",
@@ -1891,6 +1973,7 @@ function App() {
                       ].map((item) => (
                         <button
                           disabled={!profileEditing}
+                          aria-pressed={profileData.pregnancy === item}
                           className={
                             profileData.pregnancy === item ? "selected" : ""
                           }
@@ -1899,57 +1982,46 @@ function App() {
                           }
                           key={item}
                         >
-                          <span>
-                            {profileData.pregnancy === item && (
-                              <Icon name="check" size={11} />
-                            )}
-                          </span>
                           {item}
                         </button>
                       ))}
                     </div>
                     {profileData.pregnancy !== "Không áp dụng" && (
-                      <div className="pregnancy-detail">
-                        <label>
-                          {profileData.pregnancy === "Đang mang thai"
-                            ? "Tuần thai hiện tại"
-                            : "Thời gian sau sinh"}
-                          <div>
-                            <input
-                              type="number"
-                              min="1"
-                              max={
-                                profileData.pregnancy === "Đang mang thai"
-                                  ? "42"
-                                  : "36"
-                              }
-                              disabled={!profileEditing}
-                              value={profileData.pregnancyTime}
-                              onChange={(e) =>
-                                setProfileData({
-                                  ...profileData,
-                                  pregnancyTime: e.target.value,
-                                })
-                              }
-                            />
-                            <span>
-                              {profileData.pregnancy === "Đang mang thai"
-                                ? "tuần"
-                                : "tháng"}
-                            </span>
-                          </div>
-                        </label>
-                        <p>
-                          <Icon name="spark" size={14} />{" "}
-                          {profileData.pregnancy === "Đang mang thai"
-                            ? "NutriMate sẽ bổ sung nhu cầu vi chất và loại trừ món không phù hợp thai kỳ."
-                            : "Khuyến nghị sẽ ưu tiên phục hồi và dinh dưỡng hỗ trợ cho con bú."}
-                        </p>
-                      </div>
+                      <label className="pregnancy-detail">
+                        {profileData.pregnancy === "Đang mang thai"
+                          ? "Tuần thai"
+                          : "Thời gian sau sinh"}
+                        <div className="unit-input">
+                          <input
+                            type="number"
+                            min="1"
+                            max={
+                              profileData.pregnancy === "Đang mang thai"
+                                ? "42"
+                                : "36"
+                            }
+                            disabled={!profileEditing}
+                            value={profileData.pregnancyTime}
+                            onChange={(e) =>
+                              setProfileData({
+                                ...profileData,
+                                pregnancyTime: e.target.value,
+                              })
+                            }
+                          />
+                          <span>
+                            {profileData.pregnancy === "Đang mang thai"
+                              ? "tuần"
+                              : "tháng"}
+                          </span>
+                        </div>
+                      </label>
                     )}
                   </div>
                   <label className="medicine-field">
-                    Thuốc đang sử dụng
+                    <span className="field-label">
+                      <Icon name="pill" size={14} /> Thuốc đang dùng
+                    </span>
                     <input
                       disabled={!profileEditing}
                       value={profileData.medicine}
@@ -1959,109 +2031,53 @@ function App() {
                           medicine: e.target.value,
                         })
                       }
-                      placeholder="Ví dụ: Metformin, Statin..."
+                      placeholder="Ví dụ: Metformin"
                     />
                   </label>
                 </article>
               </div>
 
-              <aside className="profile-aside">
-                <article className="health-summary">
-                  <p className="eyebrow">TỔNG QUAN SỨC KHỎE</p>
-                  <h2>Hồ sơ đang hoạt động</h2>
-                  <div className="summary-score">
-                    <span>
-                      <Icon name="check" size={22} />
-                    </span>
-                    <div>
-                      <strong>An toàn</strong>
-                      <small>Quy tắc y khoa đã bật</small>
-                    </div>
-                  </div>
-                  <ul>
-                    <li>
-                      <span>
-                        <Icon name="check" size={12} />
-                      </span>
-                      <div>
-                        <strong>{conditions.length} bệnh lý</strong>
-                        <small>Đang được theo dõi</small>
-                      </div>
-                    </li>
-                    <li>
-                      <span>
-                        <Icon name="check" size={12} />
-                      </span>
-                      <div>
-                        <strong>{allergies.length} nhóm dị ứng</strong>
-                        <small>Tự động loại khỏi gợi ý</small>
-                      </div>
-                    </li>
-                    {profileData.pregnancy !== "Không áp dụng" && (
-                      <li>
-                        <span>
-                          <Icon name="check" size={12} />
-                        </span>
-                        <div>
-                          <strong>{profileData.pregnancy}</strong>
-                          <small>
-                            {profileData.pregnancyTime}{" "}
-                            {profileData.pregnancy === "Đang mang thai"
-                              ? "tuần"
-                              : "tháng"}{" "}
-                            · Đang đối soát
-                          </small>
-                        </div>
-                      </li>
-                    )}
-                    <li>
-                      <span>
-                        <Icon name="check" size={12} />
-                      </span>
-                      <div>
-                        <strong>1.850 kcal/ngày</strong>
-                        <small>Mục tiêu năng lượng</small>
-                      </div>
-                    </li>
-                  </ul>
-                  <button
-                    onClick={() => notify("Đã chạy lại kiểm tra hồ sơ y khoa")}
-                  >
-                    <Icon name="spark" size={15} /> Kiểm tra lại hồ sơ
-                  </button>
-                </article>
-                <article className="privacy-card">
-                  <span>
-                    <Icon name="user" size={19} />
+              <aside className="panel profile-aside">
+                <h2 className="titled">
+                  <span className="title-icon green">
+                    <Icon name="shield" size={17} />
                   </span>
+                  Đang áp dụng
+                </h2>
+                <dl>
                   <div>
-                    <h3>Dữ liệu thuộc về bạn</h3>
-                    <p>
-                      Thông tin sức khỏe chỉ được lưu trên thiết bị, không gửi
-                      lên máy chủ.
-                    </p>
-                    <button onClick={() => setProfileTab("Bảo mật dữ liệu")}>
-                      Tìm hiểu thêm <Icon name="chevron" size={12} />
-                    </button>
+                    <dt>Calo mỗi ngày</dt>
+                    <dd>1.850 kcal</dd>
                   </div>
-                </article>
+                  <div>
+                    <dt>Bệnh lý</dt>
+                    <dd>
+                      {conditions.length ? conditions.join(", ") : "Không"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Dị ứng</dt>
+                    <dd>{allergies.length ? allergies.join(", ") : "Không"}</dd>
+                  </div>
+                  {profileData.pregnancy !== "Không áp dụng" && (
+                    <div>
+                      <dt>Thai kỳ</dt>
+                      <dd>
+                        {profileData.pregnancy} · {profileData.pregnancyTime}{" "}
+                        {profileData.pregnancy === "Đang mang thai"
+                          ? "tuần"
+                          : "tháng"}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+                <p>Món không phù hợp sẽ tự bị loại khỏi gợi ý.</p>
               </aside>
             </section>
           )}
 
           {profileTab === "Thông tin cá nhân" && (
-            <section className="personal-panel profile-section">
-              <header>
-                <div>
-                  <span className="section-icon">
-                    <Icon name="user" size={18} />
-                  </span>
-                  <div>
-                    <h2>Thông tin cơ bản</h2>
-                    <p>Dùng để cá nhân hóa trải nghiệm NutriMate.</p>
-                  </div>
-                </div>
-              </header>
+            <section className="panel profile-section personal-panel">
               <div className="profile-fields two">
                 <label>
                   Họ và tên
@@ -2101,6 +2117,7 @@ function App() {
                 <label>
                   Số điện thoại
                   <input
+                    type="tel"
                     disabled={!profileEditing}
                     value={profileData.phone}
                     onChange={(e) =>
@@ -2112,39 +2129,30 @@ function App() {
             </section>
           )}
 
-          {profileTab === "Bảo mật dữ liệu" && (
-            <section className="privacy-panel">
-              <div className="privacy-illustration">
-                <Icon name="user" size={30} />
-                <span>
-                  <Icon name="check" size={16} />
-                </span>
-              </div>
-              <p className="eyebrow">QUYỀN RIÊNG TƯ THEO THIẾT KẾ</p>
-              <h2>Thông tin sức khỏe luôn ở bên bạn</h2>
+          {profileTab === "Quyền riêng tư" && (
+            <section className="panel profile-section privacy-panel">
+              <span className="privacy-badge">
+                <Icon name="shield" size={26} />
+              </span>
+              <h2>Dữ liệu chỉ nằm trên thiết bị này</h2>
               <p>
-                NutriMate xử lý hồ sơ bệnh lý, dị ứng và quy tắc đối soát ngay
-                trên trình duyệt. Dữ liệu không được tải lên máy chủ.
+                Hồ sơ sức khỏe và dị ứng được lưu và xử lý ngay trong trình
+                duyệt, không gửi lên máy chủ.
               </p>
-              <div>
-                <span>
-                  <Icon name="check" size={15} /> Lưu trữ cục bộ
-                </span>
-                <span>
-                  <Icon name="check" size={15} /> Không chia sẻ bên thứ ba
-                </span>
-                <span>
-                  <Icon name="check" size={15} /> Bạn có toàn quyền xóa
-                </span>
-              </div>
               <button
-                className="secondary-button"
+                className="danger-button"
                 onClick={() => {
-                  localStorage.removeItem("nutrimate-profile")
-                  notify("Đã xóa dữ liệu hồ sơ cục bộ")
+                  if (
+                    window.confirm(
+                      "Xóa toàn bộ hồ sơ trên thiết bị này? Không thể hoàn tác.",
+                    )
+                  ) {
+                    localStorage.removeItem("nutrimate-profile")
+                    notify("Đã xóa dữ liệu hồ sơ")
+                  }
                 }}
               >
-                Xóa dữ liệu trên thiết bị
+                Xóa dữ liệu hồ sơ
               </button>
             </section>
           )}
@@ -2536,7 +2544,9 @@ function App() {
       <div className={activeNav === "Tổng quan" ? "" : "route-hidden"}>
         <section className="page-head">
           <div>
-            <h1>Chào buổi sáng </h1>
+            <p className="eyebrow">KẾ HOẠCH DINH DƯỠNG</p>
+            <h1>Chào buổi sáng, An</h1>
+            <p>Hôm nay là một ngày tuyệt vời để chăm sóc bản thân.</p>
           </div>
           <div className="head-actions">
             <button
@@ -2628,7 +2638,6 @@ function App() {
                 >
                   <span>{day.label}</span>
                   <strong>{day.date}</strong>
-                  {index === 0 && <i />}
                 </button>
               ))}
             </div>
