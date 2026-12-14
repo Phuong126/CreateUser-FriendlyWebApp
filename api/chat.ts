@@ -118,8 +118,9 @@ export async function POST(request: Request) {
     c.targetKcal !== undefined ? `Mục tiêu calo: ${Math.round(c.targetKcal)} kcal/ngày` : '',
   ].filter(Boolean)
 
-  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
-  const callGemini = (thinking: boolean) => fetch(`${GEMINI_BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+  // Model chính (mặc định Flash-Lite: nhanh nhất) và model dự phòng khi model chính lỗi / hết lượt
+  const models = [...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-2.5-flash'])]
+  const callGemini = (model: string, thinking: boolean) => fetch(`${GEMINI_BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
@@ -127,22 +128,36 @@ export async function POST(request: Request) {
       contents: body.messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
       generationConfig: { maxOutputTokens: 500, temperature: 0.6, ...(thinking ? { thinkingConfig: fastThinking(model) } : {}) },
     }),
-    signal: AbortSignal.timeout(25_000),
+    signal: AbortSignal.timeout(20_000),
   })
 
-  let res: Response
-  try {
-    res = await callGemini(true)
-    // Model không nhận cấu hình "suy nghĩ ít" → gọi lại không kèm cấu hình đó
-    if (res.status === 400) res = await callGemini(false)
-  } catch {
-    return json(504, { error: 'Không kết nối được trợ lý, thử lại sau nhé.' }, headers)
-  }
-  if (!res.ok || !res.body) {
+  let res: Response | null = null
+  let lastStatus = 0
+  for (const model of models) {
+    try {
+      res = await callGemini(model, true)
+      // Model không nhận cấu hình "suy nghĩ ít" → gọi lại không kèm cấu hình đó
+      if (res.status === 400) res = await callGemini(model, false)
+    } catch {
+      res = null
+      lastStatus = 504
+      continue
+    }
+    if (res.ok && res.body) break
+    lastStatus = res.status
     // Chỉ ghi mã lỗi và câu báo lỗi của Google, không ghi nội dung câu hỏi
     const detail = await res.json().then((d: { error?: { message?: string } }) => d.error?.message ?? '').catch(() => '')
-    console.error('Gemini lỗi', res.status, model, detail.slice(0, 200))
-    return json(502, { error: 'Trợ lý đang bận, thử lại sau nhé.' }, headers)
+    console.error('Gemini lỗi', res.status, model, detail.slice(0, 300))
+    res = null
+    if (lastStatus === 401 || lastStatus === 403) break // sai khóa: đổi model cũng không giúp
+  }
+  if (!res || !res.body) {
+    const error =
+      lastStatus === 401 || lastStatus === 403 ? 'Khóa Gemini trên máy chủ không hợp lệ. Nhóm cần kiểm tra GEMINI_API_KEY.'
+      : lastStatus === 429 ? 'Trợ lý đã dùng hết lượt hỏi miễn phí trong lúc này, thử lại sau ít phút nhé.'
+      : lastStatus === 504 ? 'Không kết nối được trợ lý, thử lại sau nhé.'
+      : 'Trợ lý đang bận, thử lại sau nhé.'
+    return json(lastStatus === 429 ? 429 : 502, { error }, headers)
   }
 
   // Trả chữ về web dần dần (stream) ngay khi Gemini viết, thay vì chờ cả câu
