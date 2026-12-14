@@ -721,7 +721,6 @@ select {
 .meal-title h3 { margin: 0; font-size: 16px !important; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 @media (prefers-reduced-motion: reduce) { .food-popover { animation: none; } }
-.reduce-motion .food-popover { animation: none; }
 
 /* Shared: page head, panel, stat card */
 .panel { border: 1px solid var(--c-line); border-radius: var(--radius); background: white; padding: 20px; box-shadow: none; }
@@ -800,6 +799,20 @@ select {
 .bmi-scale i { border-radius: 999px; }
 .bmi-scale p { margin-top: 6px; font-size: 12px !important; color: #98a29c; }
 .bmi-pointer { top: -4px; width: 4px; height: 14px; margin-left: -2px; border-radius: 4px; background: var(--c-text); box-shadow: 0 0 0 2px white; transition: left .3s ease; }
+.macro-progress.wide { grid-column: 1 / -1; }
+.macro-progress.wide .macro-progress-body { grid-template-columns: 130px minmax(0, 1fr); gap: 40px; }
+.calorie-bars > div { cursor: default; }
+.calorie-bars > div:hover > span { filter: brightness(.9); }
+.weight-card { min-height: 0; }
+.settings-page { max-width: 1440px; margin: 0 auto; padding: 30px 3.2vw 32px; }
+.settings-stack { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 10px 0; border-top: 1px solid #f0f2f1; }
+.panel h2.titled + .setting-row { margin-top: 12px; }
+.setting-row > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.setting-row strong { font-size: 15px; font-weight: 500; color: var(--c-text); }
+.setting-row small { color: var(--c-muted); font-size: 13px; }
+.setting-row .switch { flex: none; }
+.settings-version { margin: 0; color: #98a29c; font-size: 13px; }
 /* Profile card with cover */
 .profile-card { margin-bottom: 20px; border: 1px solid var(--c-line); border-radius: 16px; overflow: hidden; background: white; }
 .profile-cover { position: relative; height: 112px; background: linear-gradient(120deg,#cfe6d8,#f3e3c8); }
