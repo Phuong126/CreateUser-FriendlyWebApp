@@ -147,3 +147,6 @@
 
 # Biểu tượng PWA nhỏ: lưu như file Git thường (không qua LFS) để Vercel đọc được trực tiếp
 public/icons/*.png !filter !diff !merge binary
+
+# Ảnh món đặt trong repo: lưu như file thường (không qua Git LFS) để Vercel đọc được ngay
+public/images/dishes/** !filter !diff !merge binary

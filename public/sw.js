@@ -7,7 +7,7 @@
 // PRECACHE và BUILD được điền tự động khi build (plugin nutrimate-offline-precache trong vite.config.ts):
 // mỗi lần build có danh sách file mới → trình duyệt cài lại service worker và lưu bản mới.
 
-const VERSION = 'nutrimate-v3'
+const VERSION = 'nutrimate-v4'
 const PRECACHE = []
 const BUILD = 'dev'
 const SHELL = `${VERSION}-shell-${BUILD}`
@@ -50,7 +50,14 @@ self.addEventListener('message', (event) => {
 function isCacheable(url) {
   const u = new URL(url, self.location.href)
   if (u.origin === self.location.origin) return !u.pathname.startsWith('/api/') && !u.pathname.endsWith('/sw.js')
-  return u.hostname === 'images.unsplash.com'
+  return u.protocol === 'https:' && /\.(jpe?g|png|webp|avif|gif)$/i.test(u.pathname) || u.hostname === 'images.unsplash.com'
+}
+
+// Ảnh món từ trang ngoài (trường "image" trong foods.json là link https): giữ tối đa 600 ảnh
+const MAX_IMAGES = 600
+async function trimImages(cache) {
+  const keys = await cache.keys()
+  if (keys.length > MAX_IMAGES) await Promise.all(keys.slice(0, keys.length - MAX_IMAGES).map((k) => cache.delete(k)))
 }
 
 self.addEventListener('fetch', (event) => {
@@ -74,15 +81,22 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Ảnh món từ Unsplash: bộ nhớ trước, lưu sau lần tải đầu
-  if (url.hostname === 'images.unsplash.com') {
+  // Ảnh từ trang ngoài (Unsplash, link ảnh món): hiện ngay bản đã lưu (offline vẫn có ảnh),
+  // đồng thời tải lại ở nền khi có mạng để link đã sửa / ảnh đã đổi được cập nhật
+  if (url.origin !== self.location.origin && request.destination === 'image') {
     event.respondWith(
-      caches.open(IMAGES).then((cache) =>
-        cache.match(request, { ignoreVary: true }).then((hit) => hit || fetch(request).then((response) => {
-          if (response.ok || response.type === 'opaque') cache.put(request, response.clone())
+      caches.open(IMAGES).then(async (cache) => {
+        const hit = await cache.match(request, { ignoreVary: true })
+        const refresh = fetch(request).then((response) => {
+          if (response.ok || response.type === 'opaque') cache.put(request, response.clone()).then(() => trimImages(cache))
           return response
-        }).catch(() => Response.error())),
-      ),
+        })
+        if (hit) {
+          event.waitUntil(refresh.catch(() => undefined))
+          return hit
+        }
+        return refresh.catch(() => Response.error())
+      }),
     )
     return
   }
