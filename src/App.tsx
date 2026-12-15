@@ -150,7 +150,33 @@ const DISH_TOKEN = /\s*\[\[(M\d{1,4})\]\]/g
 
 // NLP offline: tải và huấn luyện nlp.js một lần, khi người dùng hỏi lần đầu
 let interpreter: Promise<Interpret> | null = null
-const getInterpreter = () => (interpreter ??= import('./logic/assistant').then((m) => m.createAssistant(dishes)))
+const getInterpreter = () => (interpreter ??= import('./logic/assistant').then((m) => m.createAssistant(dishes)).catch((error) => {
+  interpreter = null // lần sau thử tải lại (VD khi có mạng trở lại)
+  throw error
+}))
+
+// Dự phòng khi chưa tải được nlp.js: nhận các câu thường gặp bằng từ khóa
+const foldVi = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim()
+const QUICK_INTENTS: [RegExp, Interpretation['intent']][] = [
+  [/^(tro giup|giup|help|huong dan|ban lam duoc gi)/, 'help'],
+  [/^(xin )?chao|^hello|^hi\b/, 'greet'],
+  [/di cho|pdf|mua sam/, 'menu.pdf'],
+  [/chia se/, 'menu.share'],
+  [/thuc don|^(hom nay|ngay mai|toi nay) an gi|ca ngay/, 'suggest.day'],
+  [/dam|protein/, 'suggest.protein'],
+  [/it calo|giam can|it beo/, 'suggest.lowcal'],
+  [/chay/, 'suggest.vegan'],
+  [/bmi|bmr|tdee/, 'info.bmi'],
+  [/calo|kcal/, 'info.kcal'],
+  [/goi y/, 'suggest.safe'],
+]
+const quickInterpret = (text: string): Interpretation | null => {
+  const t = foldVi(text)
+  // Câu tư vấn (bệnh, "nên…", "có được…", "tại sao…") để dành cho trợ lý AI
+  if (/\bnen\b|co duoc|tai sao|vi sao|benh|\bbi\b|mang thai|cho con bu/.test(t)) return null
+  const hit = QUICK_INTENTS.find(([pattern]) => pattern.test(t))
+  return hit ? { intent: hit[1], score: 0.8 } : null
+}
 type Food = { code: string; name: string; image: string; detail: string; kcal: number; protein: number; carb: number; fat: number; time?: number; meta?: string } & Safety
 
 const LEVEL_LABEL: Record<SafetyLevel, string> = { 1: 'Không phù hợp', 2: 'Cần lưu ý', 3: 'An toàn' }
@@ -598,7 +624,7 @@ function App() {
     try {
       // Bước 1: hiểu câu tại máy
       let local: Interpretation | null = null
-      try { local = await (await getInterpreter())(question) } catch { local = null }
+      try { local = await (await getInterpreter())(question) } catch { local = quickInterpret(question) }
       if (local?.intent) {
         setChat([...history, { role: 'model', local: true, ...runLocal(local) }])
         return

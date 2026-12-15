@@ -2,6 +2,7 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
@@ -26,6 +27,7 @@ react(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
       figmaLinkedPackageSourcemaps(),
+      nutrimateOfflinePrecache(),
     ],
     resolve: {
       alias: {
@@ -446,6 +448,36 @@ function figmaLinkedPackageSourcemaps(): Plugin {
       })
       delete map.sourceRoot
       return { code: code.replace(sourceMappingUrl, ''), map }
+    },
+  }
+}
+
+/**
+ * NutriMate (PWA): sau khi build, ghi danh sách mọi file của app vào dist/sw.js
+ * để service worker lưu sẵn tất cả ngay lần mở đầu (kể cả bộ hiểu câu nlp.js),
+ * không phụ thuộc file nào đã được tải trước khi mất mạng.
+ */
+function nutrimateOfflinePrecache(): Plugin {
+  let outDir = 'dist'
+  const walk = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]))
+  return {
+    name: 'nutrimate-offline-precache',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    closeBundle() {
+      const swFile = path.join(outDir, 'sw.js')
+      if (!fs.existsSync(swFile)) return
+      const files = walk(outDir)
+        .map((f) => path.relative(outDir, f).split(path.sep).join('/'))
+        // .woff là bản dự phòng cho trình duyệt cũ; trình duyệt có service worker đều dùng .woff2
+        .filter((f) => f !== 'sw.js' && f !== 'robots.txt' && !f.endsWith('.map') && !f.endsWith('.woff'))
+        .sort()
+      const sw = fs.readFileSync(swFile, 'utf8')
+      const version = createHash('sha256').update(files.join('|')).digest('hex').slice(0, 10)
+      fs.writeFileSync(swFile, sw.replace('const PRECACHE = []', `const PRECACHE = ${JSON.stringify(files)}`).replace("const BUILD = 'dev'", `const BUILD = '${version}'`))
     },
   }
 }
