@@ -10,7 +10,7 @@
 type Turn = { role: 'user' | 'model'; text: string }
 type ChatBody = {
   messages: Turn[]
-  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dishes?: string[] }
+  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dayProtein?: number; targetProtein?: number; bmi?: number; dishes?: string[] }
 }
 
 const MAX_MESSAGES = 12
@@ -64,6 +64,7 @@ function parseBody(raw: unknown): ChatBody | null {
     if (c.conditions !== undefined && !isStrList(c.conditions)) return null
     if (c.dayKcal !== undefined && !isNum(c.dayKcal)) return null
     if (c.targetKcal !== undefined && !isNum(c.targetKcal)) return null
+    for (const k of ['dayProtein', 'targetProtein', 'bmi']) if (c[k] !== undefined && !isNum(c[k])) return null
     // Danh sách món: "M001|Phở bò|455|34|an toàn"
     if (c.dishes !== undefined && !(Array.isArray(c.dishes) && c.dishes.length <= 150 && c.dishes.every((d) => typeof d === 'string' && /^M\d{1,4}\|[^|\n]{1,80}\|\d{1,5}\|\d{1,4}\|(an toàn|lưu ý)$/.test(d)))) return null
   }
@@ -128,6 +129,9 @@ export async function POST(request: Request) {
     c.conditions?.length ? `Bệnh lý nền: ${c.conditions.join(', ')}` : '',
     c.dayKcal !== undefined ? `Calo thực đơn hôm nay: ${Math.round(c.dayKcal)} kcal` : '',
     c.targetKcal !== undefined ? `Mục tiêu calo: ${Math.round(c.targetKcal)} kcal/ngày` : '',
+    c.dayProtein !== undefined ? `Đạm thực đơn hôm nay: ${Math.round(c.dayProtein)} g` : '',
+    c.targetProtein !== undefined ? `Mục tiêu đạm: ${Math.round(c.targetProtein)} g/ngày` : '',
+    c.bmi !== undefined ? `BMI (chuẩn châu Á): ${c.bmi}` : '',
   ].filter(Boolean)
 
   // Model chính (mặc định Flash-Lite: nhanh nhất) và các model dự phòng khi model chính quá tải / không có / hết lượt
@@ -138,25 +142,34 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (contextLines.length ? `\n\nThông tin người dùng:\n${contextLines.join('\n')}` : '') + (c.dishes?.length ? `\n${DISH_RULES}\n${c.dishes.join('\n')}` : '') }] },
       contents: body.messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-      generationConfig: { maxOutputTokens: 500, temperature: 0.6, ...(thinking ? { thinkingConfig: fastThinking(model) } : {}) },
+      // Gemini 3 tính cả token "suy nghĩ" vào giới hạn này → để dư để câu trả lời không bị cắt
+      generationConfig: { maxOutputTokens: 1500, temperature: 0.6, ...(thinking ? { thinkingConfig: fastThinking(model) } : {}) },
     }),
-    signal: AbortSignal.timeout(9_000),
+    signal: connect.signal,
   })
+  // Giới hạn 9 giây chỉ cho lúc chờ Gemini bắt đầu trả lời; khi đã nhận được trả lời thì bỏ giới hạn này
+  // (nếu không, câu trả lời dài bị cắt ngang giữa chừng)
+  let connect = new AbortController()
+  let connectTimer: ReturnType<typeof setTimeout> | undefined
+  const startConnect = () => { connect = new AbortController(); clearTimeout(connectTimer); connectTimer = setTimeout(() => connect.abort(), 9_000) }
 
   let res: Response | null = null
   let lastStatus = 0
   for (const model of models) {
     try {
+      startConnect()
       res = await callGemini(model, true)
       // Model không nhận cấu hình "suy nghĩ ít" → gọi lại không kèm cấu hình đó
-      if (res.status === 400) res = await callGemini(model, false)
+      if (res.status === 400) { startConnect(); res = await callGemini(model, false) }
       // Quá tải tạm thời (503) → chờ chút rồi thử lại một lần trước khi đổi model
-      if (res.status === 503) { await new Promise((r) => setTimeout(r, 700)); res = await callGemini(model, true) }
+      if (res.status === 503) { await new Promise((r) => setTimeout(r, 700)); startConnect(); res = await callGemini(model, true) }
     } catch {
+      clearTimeout(connectTimer)
       res = null
       lastStatus = 504
       continue
     }
+    clearTimeout(connectTimer)
     if (res.ok && res.body) break
     lastStatus = res.status
     // Chỉ ghi mã lỗi và câu báo lỗi của Google, không ghi nội dung câu hỏi
@@ -182,9 +195,13 @@ export async function POST(request: Request) {
     async start(controller) {
       let buffer = ''
       let sent = false
+      let finish = ''
+      // Gemini im lặng quá 15 giây giữa chừng → dừng, báo người dùng hỏi lại
+      const idle = () => new Promise<never>((_, reject) => { idleTimer = setTimeout(() => reject(new Error('idle')), 15_000) })
+      let idleTimer: ReturnType<typeof setTimeout> | undefined
       try {
         for (;;) {
-          const { value, done } = await upstream.read()
+          const { value, done } = await Promise.race([upstream.read(), idle()]).finally(() => clearTimeout(idleTimer))
           if (done) break
           buffer += value
           const lines = buffer.split('\n')
@@ -192,15 +209,22 @@ export async function POST(request: Request) {
           for (const line of lines) {
             if (!line.startsWith('data:')) continue
             try {
-              const chunk = JSON.parse(line.slice(5)) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] }
+              const chunk = JSON.parse(line.slice(5)) as { candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[] }
+              finish = chunk.candidates?.[0]?.finishReason ?? finish
               const text = chunk.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text ?? '').join('') ?? ''
               if (text) { controller.enqueue(encoder.encode(text)); sent = true }
             } catch { /* bỏ qua dòng hỏng */ }
           }
         }
         if (!sent) controller.enqueue(encoder.encode('Mình chưa có câu trả lời phù hợp, bạn hỏi lại theo cách khác nhé.'))
+        else if (finish && finish !== 'STOP') {
+          // Câu trả lời bị dừng sớm (hết giới hạn độ dài, bộ lọc an toàn…) → nói rõ thay vì để câu cụt
+          console.error('Gemini dừng sớm', finish)
+          controller.enqueue(encoder.encode('\n\n(Câu trả lời bị ngắt giữa chừng, bạn hỏi lại giúp mình nhé.)'))
+        }
       } catch {
-        controller.enqueue(encoder.encode(sent ? ' …' : 'Trợ lý phản hồi quá lâu, thử lại sau nhé.'))
+        upstream.cancel().catch(() => undefined)
+        controller.enqueue(encoder.encode(sent ? '\n\n(Câu trả lời bị ngắt giữa chừng, bạn hỏi lại giúp mình nhé.)' : 'Trợ lý phản hồi quá lâu, thử lại sau nhé.'))
       } finally {
         controller.close()
       }

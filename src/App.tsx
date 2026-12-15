@@ -170,6 +170,13 @@ const QUICK_INTENTS: [RegExp, Interpretation['intent']][] = [
   [/calo|kcal/, 'info.kcal'],
   [/goi y/, 'suggest.safe'],
 ]
+/** Lệnh thao tác trên app: luôn chạy tại máy, kể cả khi có mạng. */
+const APP_ACTIONS = new Set<NonNullable<Interpretation['intent']>>([
+  'help', 'nav.overview', 'nav.menu', 'nav.catalog', 'nav.progress', 'nav.profile', 'nav.settings',
+  'view.week', 'view.day', 'day.next', 'day.prev', 'week.next', 'week.prev',
+  'menu.share', 'menu.pdf', 'goal.open', 'dish.add', 'dish.remove',
+])
+const withNote = <T extends { text: string }>(answer: T, note: string): T => (note ? { ...answer, text: `${note}\n${answer.text}` } : answer)
 const quickInterpret = (text: string): Interpretation | null => {
   const t = foldVi(text)
   // Câu tư vấn (bệnh, "nên…", "có được…", "tại sao…") để dành cho trợ lý AI
@@ -621,31 +628,44 @@ function App() {
     setChat(history)
     setMessage('')
     setChatBusy(true)
+    // Hiểu câu tại máy (nlp.js; chưa tải được thì nhận bằng từ khóa)
+    const interpretLocal = async () => {
+      try { return await (await getInterpreter())(question) } catch { return quickInterpret(question) }
+    }
+    const answerLocal = (local: Interpretation | null, note = '') => {
+      if (local?.intent) setChat([...history, { role: 'model', local: true, ...withNote(runLocal(local), note) }])
+      else setChat([...history, { role: 'model', local: true, text: note || 'Mình chưa hiểu, bạn nói rõ hơn nhé. Gõ "trợ giúp" để xem ví dụ.' }])
+    }
     try {
-      // Bước 1: hiểu câu tại máy
-      let local: Interpretation | null = null
-      try { local = await (await getInterpreter())(question) } catch { local = quickInterpret(question) }
-      if (local?.intent) {
-        setChat([...history, { role: 'model', local: true, ...runLocal(local) }])
+      const online = navigator.onLine && chatAvailable()
+      const local = await interpretLocal()
+      // Lệnh thao tác trên app (xếp/bỏ món, chuyển trang, PDF, chia sẻ…) luôn làm tại máy: Gemini chỉ trả lời bằng chữ
+      if (local?.intent && (!online || APP_ACTIONS.has(local.intent))) {
+        answerLocal(local)
         return
       }
-      // Bước 2: câu tư vấn → Gemini (cần mạng)
-      if (!navigator.onLine) {
-        setChat([...history, { role: 'model', local: true, text: 'Bạn đang offline nên chưa hỏi được trợ lý AI. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món, gợi ý thực đơn cả ngày… Gõ "trợ giúp" để xem ví dụ.' }])
+      if (!online) {
+        answerLocal(null, navigator.onLine
+          ? 'Câu này cần trợ lý AI nhưng máy chủ chưa được kết nối. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món an toàn, xem BMI… Gõ "trợ giúp" để xem ví dụ.'
+          : 'Bạn đang offline nên chưa hỏi được trợ lý AI. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món, gợi ý thực đơn cả ngày… Gõ "trợ giúp" để xem ví dụ.')
         return
       }
-      if (!chatAvailable()) {
-        setChat([...history, { role: 'model', local: true, text: 'Câu này cần trợ lý AI nhưng máy chủ chưa được kết nối. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món an toàn, xem BMI… Gõ "trợ giúp" để xem ví dụ.' }])
-        return
-      }
-      // Danh sách món cho Gemini: chỉ món không bị chặn theo hồ sơ (Rule Engine đã lọc)
+      // Có mạng: hỏi Gemini trước. Danh sách món chỉ gồm món không bị chặn theo hồ sơ (Rule Engine đã lọc)
       const dishCatalog = library.filter((m) => m.level !== 1).map((m) => `${m.code}|${m.name.replace(/\|/g, '/').slice(0, 80)}|${Math.round(m.kcal)}|${Math.round(m.protein)}|${m.level === 2 ? 'lưu ý' : 'an toàn'}`)
-      const reply = await askNutri(history, { allergies, conditions, dayKcal: totals.kcal, targetKcal: targetsReady ? targets.kcal : undefined, dishes: dishCatalog }, (soFar) => {
-        setChat([...history, { role: 'model', text: soFar }])
-      })
-      setChat([...history, { role: 'model', text: reply }])
-    } catch (error) {
-      setChat([...history, { role: 'model', text: error instanceof Error ? error.message : 'Không kết nối được trợ lý.' }])
+      const bmi = metricsValid ? Number(bmiInfo(profileData.height, profileData.weight).value) : NaN
+      try {
+        const reply = await askNutri(history, {
+          allergies, conditions, dayKcal: totals.kcal, dayProtein: totals.protein, dishes: dishCatalog,
+          targetKcal: targetsReady ? targets.kcal : undefined, targetProtein: targetsReady ? targets.protein : undefined,
+          bmi: Number.isFinite(bmi) ? bmi : undefined,
+        }, (soFar) => setChat([...history, { role: 'model', text: soFar }]))
+        setChat([...history, { role: 'model', text: reply }])
+      } catch (error) {
+        // Gemini lỗi (quá tải, mất mạng giữa chừng…): trả lời tại máy nếu hiểu được câu
+        const reason = error instanceof Error ? error.message : 'Không kết nối được trợ lý AI.'
+        if (local?.intent) answerLocal(local, `${reason} Mình trả lời tạm bằng xử lý trên máy:`)
+        else setChat([...history, { role: 'model', text: reason }])
+      }
     } finally {
       setChatBusy(false)
     }
