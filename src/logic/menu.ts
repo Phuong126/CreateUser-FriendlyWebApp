@@ -1,7 +1,7 @@
 // Thực đơn tuần: danh sách đi chợ và liên kết chia sẻ (không cần đăng nhập, không có máy chủ).
 
 import type { Dish } from '../data'
-import { ingredientByCode } from '../data'
+import { COOKING_TAGS, DISH_CATEGORIES, INGREDIENT_TAGS, METRICS, METRIC_MAX, allergens, ingredientByCode } from '../data'
 
 // ---------- Danh sách đi chợ ----------
 
@@ -64,10 +64,13 @@ export function printShoppingList(title: string, days: PrintableDay[], groups: S
 }
 
 // ---------- Liên kết chia sẻ ----------
-// Chỉ chứa mã món theo ngày (VD M001). Không chứa tên, hồ sơ sức khỏe hay dị ứng.
+// Chứa mã món theo ngày (VD M001). Món tự tạo (M9xxx) gửi kèm tên, dinh dưỡng, nhóm dị ứng của món
+// để người nhận xem và được cảnh báo đúng. Không chứa hồ sơ sức khỏe hay dị ứng của người gửi.
 
+/** Món tự tạo gửi kèm liên kết (không có công thức, ảnh). */
+export type SharedDish = Pick<Dish, 'code' | 'name' | 'categories' | 'portionG' | 'nutrition' | 'allergens' | 'tags'>
 /** dishes: mã món theo thứ tự ô (sáng, phụ, trưa, phụ, tối); '' = ô trống. */
-export type SharedMenu = { title: string; days: { label: string; dishes: string[] }[] }
+export type SharedMenu = { title: string; days: { label: string; dishes: string[] }[]; custom?: SharedDish[] }
 
 const toBase64Url = (text: string) => {
   const bytes = new TextEncoder().encode(text)
@@ -84,21 +87,54 @@ export const SHARE_PARAM = 'thucdon'
 
 export function encodeShare(menu: SharedMenu) {
   // Dạng gọn: "tiêu đề|Th 2:M001.M038.M054|Th 3:…"
-  const compact = [menu.title, ...menu.days.map((d) => `${d.label}:${d.dishes.join('.')}`)].join('|')
-  return toBase64Url(compact)
+  const parts = [menu.title, ...menu.days.map((d) => `${d.label}:${d.dishes.join('.')}`)]
+  if (menu.custom?.length) parts.push(`~${JSON.stringify(menu.custom.map((d) => [d.code, d.name, d.categories, METRICS.map((m) => d.nutrition[m]), d.allergens, d.tags, d.portionG]))}`)
+  return toBase64Url(parts.join('|'))
 }
 
 export function decodeShare(code: string, validCodes: Set<string>): SharedMenu | null {
   try {
-    const [title, ...rest] = fromBase64Url(code).split('|')
+    const [title, ...all] = fromBase64Url(code).split('|')
+    const customPart = all.find((p) => p.startsWith('~'))
+    const custom = customPart ? parseCustom(customPart.slice(1)) : []
+    custom.forEach((d) => validCodes.add(d.code))
+    const rest = all.filter((p) => !p.startsWith('~'))
     const days = rest.slice(0, 7).map((part) => {
       const [label, list = ''] = part.split(':')
       return { label: label.slice(0, 20), dishes: list.split('.').slice(0, 8).map((c) => (validCodes.has(c) ? c : '')) }
     })
-    return days.length ? { title: (title || 'Thực đơn').slice(0, 80), days } : null
+    return days.length ? { title: (title || 'Thực đơn').slice(0, 80), days, ...(custom.length ? { custom } : {}) } : null
   } catch {
     return null
   }
+}
+
+const KNOWN_TAGS = new Set([...Object.keys(INGREDIENT_TAGS), ...Object.keys(COOKING_TAGS)])
+const KNOWN_CATEGORIES = new Set([...DISH_CATEGORIES, 'Giàu đạm', 'Ít calo'])
+/** Đọc món tự tạo trong liên kết: dữ liệu từ người khác nên lọc kỹ từng trường. */
+function parseCustom(text: string): SharedDish[] {
+  const raw = JSON.parse(text) as unknown
+  if (!Array.isArray(raw)) return []
+  const known = new Set(allergens.map((a) => a.code))
+  return raw.slice(0, 35).flatMap((item) => {
+    if (!Array.isArray(item)) return []
+    const [code, name, cats, values, alls, tags, portion] = item as unknown[]
+    if (typeof code !== 'string' || !/^M9\d{3}$/.test(code) || typeof name !== 'string' || !name.trim() || !Array.isArray(values)) return []
+    const nutrition = Object.fromEntries(METRICS.map((m, i) => {
+      const v = Number(values[i])
+      return [m, Number.isFinite(v) ? Math.min(Math.max(v, 0), METRIC_MAX[m] * 20) : 0]
+    })) as Dish['nutrition']
+    const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [])
+    return [{
+      code,
+      name: name.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 80),
+      categories: strings(cats).filter((c) => KNOWN_CATEGORIES.has(c)),
+      portionG: Math.min(Math.max(Number(portion) || 0, 0), 5000),
+      nutrition,
+      allergens: strings(alls).filter((a) => known.has(a)),
+      tags: strings(tags).filter((t) => KNOWN_TAGS.has(t)),
+    }]
+  })
 }
 
 export function shareUrl(menu: SharedMenu) {

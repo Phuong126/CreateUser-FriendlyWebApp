@@ -41,3 +41,23 @@ export async function askNutri(history: ChatTurn[], context: ChatContext, onText
   }
   return text.trim()
 }
+
+// ---------- Nhờ Gemini điền nguyên liệu / tạo món ----------
+
+export type AiIngredient = { name: string; marketGroup: string; per100g: Record<string, number>; allergens: string[]; tags: string[] }
+export type AiDish = { name: string; categories: string[]; cookMinutes: number; cooking: string[]; recipe: { code: string; name: string; grams: number }[]; newIngredients: AiIngredient[] }
+
+async function askTask<T>(payload: object): Promise<T> {
+  if (!CHAT_API_URL) throw new Error('Trợ lý AI chưa được kết nối với máy chủ.')
+  if (!navigator.onLine) throw new Error('Bạn đang offline. Cần có mạng để nhờ Gemini.')
+  const res = await fetch(CHAT_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+  const data = (await res.json().catch(() => ({}))) as T & { error?: string }
+  if (!res.ok) throw new Error(data.error || 'Không kết nối được trợ lý, thử lại sau nhé.')
+  return data
+}
+
+/** Gemini điền dinh dưỡng / 100 g, nhóm dị ứng và nhãn cho một nguyên liệu. */
+export const aiIngredient = (name: string) => askTask<{ ingredient: AiIngredient }>({ task: 'ingredient', name: name.slice(0, 80) }).then((d) => d.ingredient)
+
+/** Gemini tạo công thức một phần ăn; ưu tiên nguyên liệu có sẵn (danh sách "mã|tên"). */
+export const aiDish = (request: string, ingredients: string[]) => askTask<{ dish: AiDish }>({ task: 'dish', request: request.slice(0, 300), ingredients }).then((d) => d.dish)
