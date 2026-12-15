@@ -4,17 +4,27 @@
 // - Ảnh món (Unsplash): lưu sau lần xem đầu tiên.
 // - /api/* (chatbot Gemini): không bao giờ lưu.
 // Đổi VERSION khi sửa file này để trình duyệt xóa bộ nhớ cũ.
+// PRECACHE và BUILD được điền tự động khi build (plugin nutrimate-offline-precache trong vite.config.ts):
+// mỗi lần build có danh sách file mới → trình duyệt cài lại service worker và lưu bản mới.
 
-const VERSION = 'nutrimate-v2'
-const SHELL = `${VERSION}-shell`
+const VERSION = 'nutrimate-v3'
+const PRECACHE = []
+const BUILD = 'dev'
+const SHELL = `${VERSION}-shell-${BUILD}`
 const RUNTIME = `${VERSION}-runtime`
 const IMAGES = `${VERSION}-images`
 const BASE = new URL(self.registration.scope).pathname // '/' trên Vercel
 
+// Cài đặt: lưu sẵn trang + toàn bộ JS, CSS, font, icon của bản build này.
+// JS/CSS bắt buộc phải lưu được (lỗi thì lần mở sau cài lại); file khác lưu được bao nhiêu thì lưu.
 self.addEventListener('install', (event) => {
+  const fresh = (url) => new Request(url, { cache: 'reload' })
+  const required = [BASE, ...PRECACHE.filter((f) => /\.(js|css)$/.test(f)).map((f) => BASE + f)]
+  const optional = PRECACHE.filter((f) => !/\.(js|css)$/.test(f)).map((f) => BASE + f)
   event.waitUntil(
     caches.open(SHELL)
-      .then((cache) => cache.addAll([BASE, `${BASE}manifest.webmanifest`, `${BASE}icons/icon-192.png`]))
+      .then((cache) => cache.addAll(required.map(fresh))
+        .then(() => Promise.all(optional.map((url) => cache.add(fresh(url)).catch(() => undefined)))))
       .then(() => self.skipWaiting()),
   )
 })
@@ -22,7 +32,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== RUNTIME && k !== IMAGES).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   )
 })
