@@ -698,7 +698,7 @@ select {
 .library-tools { grid-template-columns: 1fr; padding: 16px 24px 8px; }
 .food-search input { font-size: 15px !important; }
 .category-pills { padding-left: 24px !important; padding-right: 24px !important; }
-.food-grid { padding: 8px 24px 24px; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); }
+.food-grid { padding: 8px 24px 24px; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); grid-auto-rows: max-content; }
 .food-card { box-shadow: none; border-color: var(--c-line); }
 .food-photo { height: 120px; background: #eef2ef; }
 .food-photo > .warn-badge { position: absolute; left: 8px; bottom: 8px; }

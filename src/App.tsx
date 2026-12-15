@@ -276,6 +276,8 @@ function App() {
   const [foodQuery, setFoodQuery] = useState('')
   const [foodCategory, setFoodCategory] = useState('Tất cả')
   const [addedMeals, setAddedMeals] = useState<string[]>([])
+  // Bảng Thêm món mở từ ô "+ Bữa phụ" → món chọn vào đúng ô đó; mở từ "Thêm món" → vào bữa phụ còn trống
+  const [libraryTarget, setLibraryTarget] = useState<string | null>(null)
   const [goalDraft, setGoalDraft] = useState({ goal: 'Giảm cân' as GoalType, kg: 3, weeks: 12 })
   const [sharedMenu, setSharedMenu] = useState<SharedMenu | null>(() => {
     const code = new URLSearchParams(window.location.search).get(SHARE_PARAM)
@@ -687,6 +689,13 @@ function App() {
   const addMeal = (name: string) => {
     const reason = blockedReason(name)
     if (reason) { notify(`Không thể thêm ${name}: ${reason}`); return }
+    if (libraryTarget) {
+      setScheduledDrops((current) => ({ ...current, [`${dayKey}-${libraryTarget}`]: name }))
+      notify(`Đã thêm ${name} vào bữa phụ`)
+      setShowLibrary(false)
+      setLibraryTarget(null)
+      return
+    }
     setAddedMeals((items) => [...items, name])
     quickScheduleMeal(name)
   }
@@ -1008,7 +1017,7 @@ function App() {
                             onDragEnter={() => setDropTarget(`snack-${index}`)}
                             onDragLeave={() => setDropTarget('')}
                             onDrop={(event) => handleMealDrop(event, `snack-${index}`, 'bữa phụ')}
-                            onClick={() => !snack && setShowLibrary(true)}
+                            onClick={() => { if (!snack) { setLibraryTarget(`snack-${index}`); setShowLibrary(true) } }}
                             {...foodHover(snack)}
                           >
                             {snack ? (
@@ -1028,7 +1037,7 @@ function App() {
                     <article className={dayIndex === activeDay ? 'active' : ''} key={day.date} onClick={() => setActiveDay(dayIndex)}>
                       <header><div><span>{day.label}</span><strong>{dm(day)}</strong></div><b>{fmt(sumFoods(foodsOf(day.key)).kcal)} kcal</b></header>
                       {mealsOfDay(day.key).filter((m) => m.food).map(({ slot, food }, mealIndex) => <div className="week-meal" key={mealIndex} {...foodHover(food)}><img src={food!.image} alt="" /><span><strong>{food!.name}</strong><small>{slot} · {food!.kcal} kcal</small></span>{food!.safe ? <Icon name="check" size={14} /> : <Icon name="warn" size={14} />}</div>)}
-                      <button onClick={(event) => { event.stopPropagation(); setActiveDay(dayIndex); setShowLibrary(true) }}><Icon name="plus" size={14} /> Thêm món</button>
+                      <button onClick={(event) => { event.stopPropagation(); setActiveDay(dayIndex); setLibraryTarget(null); setShowLibrary(true) }}><Icon name="plus" size={14} /> Thêm món</button>
                     </article>
                   ))}
                 </div>
@@ -1399,7 +1408,7 @@ function App() {
         <div className="library-backdrop" onMouseDown={() => setShowLibrary(false)}>
           <section className="food-library" onMouseDown={(e) => e.stopPropagation()}>
             <header className="library-head">
-              <h2>Thêm món · {days[activeDay].label}, {dm(days[activeDay])}</h2>
+              <h2>{libraryTarget ? 'Chọn bữa phụ' : 'Thêm món'} · {days[activeDay].label}, {dm(days[activeDay])}</h2>
               <button className="modal-close" onClick={() => setShowLibrary(false)} aria-label="Đóng"><Icon name="close" /></button>
             </header>
             <div className="library-tools">
@@ -1422,7 +1431,7 @@ function App() {
                     <div className="food-info">
                       <h3>{meal.name}</h3>
                       <button disabled={isAdded} className={isAdded ? 'added-button' : 'add-food-button'} onClick={() => addMeal(meal.name)}>
-                        {isAdded ? 'Đã thêm' : 'Thêm'}
+                        {isAdded ? 'Đã thêm' : libraryTarget ? 'Chọn' : 'Thêm'}
                       </button>
                     </div>
                   </article>
@@ -1430,10 +1439,10 @@ function App() {
               })}
               {filteredMeals.length === 0 && <div className="empty-food"><Icon name="bowl" size={30} /><strong>Không tìm thấy món phù hợp</strong><span>Thử từ khóa hoặc nhóm bữa ăn khác.</span></div>}
             </div>
-            <footer className="library-foot">
+            {!libraryTarget && <footer className="library-foot">
               <span>{addedMeals.length} món đã chọn</span>
               <button className="primary-button" onClick={() => { setShowLibrary(false); notify(`Đã cập nhật thực đơn với ${addedMeals.length} món mới`) }}>Hoàn tất</button>
-            </footer>
+            </footer>}
           </section>
         </div>
       )}
