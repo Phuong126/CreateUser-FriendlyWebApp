@@ -14,7 +14,7 @@ export type ChatTurn = { role: 'user' | 'model'; text: string }
 
 /** Chỉ gửi những gì trợ lý cần — không kèm tên, tuổi, số điện thoại. */
 /** dishes: món trong CSDL đã lọc theo hồ sơ, dạng "M001|Phở bò|455|34|an toàn" — Gemini chỉ gợi ý từ đây. */
-export type ChatContext = { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dishes?: string[] }
+export type ChatContext = { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dayProtein?: number; targetProtein?: number; bmi?: number; dishes?: string[] }
 
 export const chatAvailable = () => Boolean(CHAT_API_URL)
 
