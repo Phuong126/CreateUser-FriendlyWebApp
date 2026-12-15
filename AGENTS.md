@@ -45,4 +45,5 @@ Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascad
 - `src/logic/ruleEngine.ts` — medical rule engine, runs fully in the browser; health profile never leaves the device.
 - `src/api/chat.ts` — client for the chatbot; calls same-origin `/api/chat` (disabled on figma.site, override with `VITE_CHAT_API_URL`).
 - `api/chat.ts` — Vercel serverless function (Gemini proxy). The web sends the dish catalog already filtered by the rule engine; Gemini may only suggest those dishes and marks them as `[[M001]]`, which the chat renders as draggable dish cards. The whole repo deploys as one Vercel project (`vercel.json`); see `server/README.md`. Figma Make ignores `api/` and `server/`.
+- `public/sw.js`, `public/manifest.webmanifest`, `src/pwa.ts` — offline PWA: the service worker caches the app shell, hashed assets, bundled fonts (`@fontsource/be-vietnam-pro`) and dish photos; `/api/*` is never cached. Registered only in production builds outside Figma Make. Bump `VERSION` in `sw.js` when changing it.
 - `server/` — local dev runner (`server/dev.ts`), `.env.example` and deploy guide for the chatbot.
