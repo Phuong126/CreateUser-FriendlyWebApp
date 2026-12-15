@@ -230,6 +230,13 @@ function App() {
   const [message, setMessage] = useState('')
   const [chat, setChat] = useState<UiTurn[]>([])
   const [chatBusy, setChatBusy] = useState(false)
+  const [online, setOnline] = useState(() => navigator.onLine)
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine)
+    window.addEventListener('online', update)
+    window.addEventListener('offline', update)
+    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update) }
+  }, [])
   const [toast, setToast] = useState('')
   const [showGoal, setShowGoal] = useState(false)
   const [showLibrary, setShowLibrary] = useState(false)
@@ -596,7 +603,11 @@ function App() {
         setChat([...history, { role: 'model', local: true, ...runLocal(local) }])
         return
       }
-      // Bước 2: câu tư vấn → Gemini
+      // Bước 2: câu tư vấn → Gemini (cần mạng)
+      if (!navigator.onLine) {
+        setChat([...history, { role: 'model', local: true, text: 'Bạn đang offline nên chưa hỏi được trợ lý AI. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món, gợi ý thực đơn cả ngày… Gõ "trợ giúp" để xem ví dụ.' }])
+        return
+      }
       if (!chatAvailable()) {
         setChat([...history, { role: 'model', local: true, text: 'Câu này cần trợ lý AI nhưng máy chủ chưa được kết nối. Mình vẫn làm được ngay trên máy: xếp món, tra calo, gợi ý món an toàn, xem BMI… Gõ "trợ giúp" để xem ví dụ.' }])
         return
@@ -846,6 +857,7 @@ function App() {
 
   return (
     <main className="app-shell">
+      {!online && <div className="offline-banner" role="status"><Icon name="warn" size={15} /><span><strong>Bạn đang offline.</strong> Mọi tính năng vẫn dùng được, trừ câu hỏi cần trợ lý AI.</span></div>}
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark"><Icon name="leaf" size={22} /></span>

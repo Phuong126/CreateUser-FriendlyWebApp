@@ -1,0 +1,89 @@
+// Service worker của NutriMate: cho web chạy khi không có mạng.
+// - Trang (HTML): lấy bản mới từ mạng, mất mạng thì dùng bản đã lưu.
+// - JS, CSS, font, icon (file có mã băm, không đổi): lấy từ bộ nhớ trước, chưa có thì tải và lưu.
+// - Ảnh món (Unsplash): lưu sau lần xem đầu tiên.
+// - /api/* (chatbot Gemini): không bao giờ lưu.
+// Đổi VERSION khi sửa file này để trình duyệt xóa bộ nhớ cũ.
+
+const VERSION = 'nutrimate-v2'
+const SHELL = `${VERSION}-shell`
+const RUNTIME = `${VERSION}-runtime`
+const IMAGES = `${VERSION}-images`
+const BASE = new URL(self.registration.scope).pathname // '/' trên Vercel
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(SHELL)
+      .then((cache) => cache.addAll([BASE, `${BASE}manifest.webmanifest`, `${BASE}icons/icon-192.png`]))
+      .then(() => self.skipWaiting()),
+  )
+})
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  )
+})
+
+// Trang gửi danh sách file đã tải ở lần mở đầu (trước khi service worker kịp chạy) để lưu luôn
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'CACHE_URLS' || !Array.isArray(event.data.urls)) return
+  event.waitUntil(
+    caches.open(RUNTIME).then((cache) =>
+      Promise.all(event.data.urls.filter(isCacheable).map((url) => cache.match(url, { ignoreVary: true }).then((hit) => hit || cache.add(url).catch(() => undefined)))),
+    ),
+  )
+})
+
+function isCacheable(url) {
+  const u = new URL(url, self.location.href)
+  if (u.origin === self.location.origin) return !u.pathname.startsWith('/api/') && !u.pathname.endsWith('/sw.js')
+  return u.hostname === 'images.unsplash.com'
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event
+  if (request.method !== 'GET') return
+  const url = new URL(request.url)
+
+  // Chatbot và mọi API: luôn đi mạng
+  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return
+
+  // Điều hướng trang (kể cả link chia sẻ ?thucdon=…): mạng trước, mất mạng thì trang đã lưu
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) caches.open(SHELL).then((cache) => cache.put(BASE, response.clone()))
+          return response
+        })
+        .catch(() => caches.match(BASE, { cacheName: SHELL, ignoreVary: true }).then((hit) => hit || Response.error())),
+    )
+    return
+  }
+
+  // Ảnh món từ Unsplash: bộ nhớ trước, lưu sau lần tải đầu
+  if (url.hostname === 'images.unsplash.com') {
+    event.respondWith(
+      caches.open(IMAGES).then((cache) =>
+        cache.match(request, { ignoreVary: true }).then((hit) => hit || fetch(request).then((response) => {
+          if (response.ok || response.type === 'opaque') cache.put(request, response.clone())
+          return response
+        }).catch(() => Response.error())),
+      ),
+    )
+    return
+  }
+
+  // File tĩnh cùng địa chỉ (JS, CSS, font, icon): bộ nhớ trước, chưa có thì tải và lưu
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(request, { ignoreVary: true }).then((hit) => hit || fetch(request).then((response) => {
+        if (response.ok) caches.open(RUNTIME).then((cache) => cache.put(request, response.clone()))
+        return response
+      })),
+    )
+  }
+})
