@@ -37,7 +37,8 @@ const SYSTEM_PROMPT = `Bạn là Nutri, trợ lý dinh dưỡng của web NutriM
 const DISH_RULES = `
 Khi gợi ý món ăn cụ thể:
 - CHỈ chọn món trong DANH SÁCH MÓN bên dưới (đã lọc theo hồ sơ sức khỏe của người dùng). Không bịa món ngoài danh sách.
-- Viết tên món rồi ghi mã trong ngoặc vuông kép ngay sau, ví dụ: Cháo gà [[M004]]. Tối đa 4 món mỗi câu trả lời.
+- Viết tên món rồi ghi mã trong ngoặc vuông kép ngay sau, ví dụ: Cháo gà [[M004]]. Tối đa 6 món mỗi câu trả lời.
+- Một bữa có thể gồm nhiều món. Khi người dùng xin "combo", "mâm cơm" hay bữa có tráng miệng: gợi ý MỘT bữa đủ món, VD cơm + món mặn + canh hoặc rau + tráng miệng (bữa sáng: một món chính + tráng miệng); tráng miệng chọn trái cây hoặc sữa chua trong danh sách (đúng loại người dùng muốn); nêu tổng kcal ước tính của bữa.
 - Món đánh dấu "lưu ý" chỉ gợi ý khi thật phù hợp, và nói ngắn gọn điều cần lưu ý.
 - Có thể nêu nguyên tắc chung (VD: ưu tiên rau, đạm nạc), nhưng ví dụ món phải lấy từ danh sách.
 DANH SÁCH MÓN (mã | tên | kcal/phần | đạm g | trạng thái):`

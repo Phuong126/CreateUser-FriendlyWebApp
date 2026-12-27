@@ -69,7 +69,7 @@ export function printShoppingList(title: string, days: PrintableDay[], groups: S
 
 /** Món tự tạo gửi kèm liên kết (không có công thức, ảnh). */
 export type SharedDish = Pick<Dish, 'code' | 'name' | 'categories' | 'portionG' | 'nutrition' | 'allergens' | 'tags'>
-/** dishes: mã món theo thứ tự ô (sáng, phụ, trưa, phụ, tối); '' = ô trống. */
+/** dishes: mã món theo thứ tự ô (sáng, phụ, trưa, phụ, tối); bữa nhiều món nối bằng "+"; '' = ô trống. */
 export type SharedMenu = { title: string; days: { label: string; dishes: string[] }[]; custom?: SharedDish[] }
 
 const toBase64Url = (text: string) => {
@@ -101,7 +101,7 @@ export function decodeShare(code: string, validCodes: Set<string>): SharedMenu |
     const rest = all.filter((p) => !p.startsWith('~'))
     const days = rest.slice(0, 7).map((part) => {
       const [label, list = ''] = part.split(':')
-      return { label: label.slice(0, 20), dishes: list.split('.').slice(0, 8).map((c) => (validCodes.has(c) ? c : '')) }
+      return { label: label.slice(0, 20), dishes: list.split('.').slice(0, 8).map((entry) => entry.split('+').slice(0, 8).filter((c) => validCodes.has(c)).join('+')) }
     })
     return days.length ? { title: (title || 'Thực đơn').slice(0, 80), days, ...(custom.length ? { custom } : {}) } : null
   } catch {
