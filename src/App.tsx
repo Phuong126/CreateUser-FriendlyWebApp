@@ -9,6 +9,7 @@ import { Icon } from './components/Icon'
 import { foldVi, matchesSearch, searchScore } from './logic/text'
 import { DIETS, LUNAR_PLANS, dietWarnings, dishSources, isLunarFastDay, type DietKey } from './logic/diet'
 import { toLunar } from './logic/lunar'
+import { profileCode, profileFile, readProfile, type ProfilePacket } from './logic/profileTransfer'
 import { MEAL_SHARE, buildCombo, dessertFrom, roleOf, type ComboItem } from './logic/combo'
 import { DishEditor, type DishSaveResult } from './components/DishEditor'
 import { clearUserData, compressImage, exportBackup, importBackup, loadUserData, saveHidden, saveImage, write } from './storage/userData'
@@ -55,6 +56,15 @@ const CATEGORY_IMAGES: [string, string][] = [
   ['Trái cây', 'https://images.unsplash.com/photo-1631215060641-b9e8e55859a8?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600'],
   ['Rau củ', 'https://images.unsplash.com/photo-1604259597308-5321e8e4789c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600'],
   ['Ngũ cốc', 'https://images.unsplash.com/photo-1604259596863-57153177d40b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600'],
+]
+/** Màu nền ảnh bìa hồ sơ (khi chưa tải ảnh riêng). */
+const COVER_COLORS = [
+  { key: 'xanh-la', label: 'Xanh lá', css: 'linear-gradient(120deg,#2f7d58 0%,#5fae84 55%,#b9dfc8 100%)' },
+  { key: 'xanh-bien', label: 'Xanh biển', css: 'linear-gradient(120deg,#1f5f8b 0%,#3d8fc4 55%,#bfe0f2 100%)' },
+  { key: 'cam-dao', label: 'Cam đào', css: 'linear-gradient(120deg,#d9693b 0%,#f0a26a 55%,#fbe0c4 100%)' },
+  { key: 'tim', label: 'Tím oải hương', css: 'linear-gradient(120deg,#5b4a9e 0%,#8f7fd0 55%,#ddd6f5 100%)' },
+  { key: 'hong', label: 'Hồng', css: 'linear-gradient(120deg,#b8456b 0%,#e27c9c 55%,#f8d6e2 100%)' },
+  { key: 'than', label: 'Xám than', css: 'linear-gradient(120deg,#26312b 0%,#4b5a52 55%,#a9b5ae 100%)' },
 ]
 const imageFor = (dish: Dish) => dish.image || CATEGORY_IMAGES.find(([category]) => dish.categories.includes(category))?.[1] || bowlImage
 
@@ -316,6 +326,10 @@ function App() {
   const [catalogRev, setCatalogRev] = useState(0)
   const [hiddenCodes, setHiddenCodes] = useState<string[]>([])
   const [coverUrl, setCoverUrl] = useState<string | null>(null)
+  const [coverColor, setCoverColor] = useState<string>(() => loadJson<string>('nutrimate-cover-color') ?? 'xanh-la')
+  const [coverPicker, setCoverPicker] = useState(false)
+  const [profileCodeInput, setProfileCodeInput] = useState('')
+  const profileFilePicker = useRef<HTMLInputElement>(null)
   const [dishEditor, setDishEditor] = useState<{ dish?: Dish; aiRequest?: string } | null>(null)
   const [cardMenu, setCardMenu] = useState<string | null>(null)
   const imagePicker = useRef<HTMLInputElement>(null)
@@ -1160,7 +1174,7 @@ function App() {
   // Sao lưu: hồ sơ, thực đơn, cân nặng, cài đặt + món / nguyên liệu / ảnh tự tạo → một file .json
   const exportLocalData = async () => {
     try {
-      const backup = await exportBackup({ profile: { ...profileData, conditions, allergies }, menu: scheduledDrops, weights: weightLog, favorites: favoriteFoods, settings: appSettings })
+      const backup = await exportBackup({ profile: { ...profileData, conditions, allergies }, coverColor, menu: scheduledDrops, weights: weightLog, favorites: favoriteFoods, settings: appSettings })
       const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }))
       const link = document.createElement('a')
       link.href = url
@@ -1187,6 +1201,7 @@ function App() {
         if (raw.menu && typeof raw.menu === 'object') setScheduledDrops(raw.menu as Record<string, string>)
         if (Array.isArray(raw.weights)) setWeightLog(raw.weights as WeightEntry[])
         if (Array.isArray(raw.favorites)) setFavoriteFoods(raw.favorites as string[])
+        if (typeof raw.coverColor === 'string' && COVER_COLORS.some((c) => c.key === raw.coverColor)) { setCoverColor(raw.coverColor); saveJson('nutrimate-cover-color', raw.coverColor) }
         setProfileEditing(false)
       }
       await refreshUserData()
@@ -1194,6 +1209,51 @@ function App() {
     } catch (error) {
       notify(error instanceof Error && error.message.includes('NutriMate') ? error.message : 'File sao lưu không hợp lệ')
     }
+  }
+
+  // ---------- Chuyển hồ sơ sang máy khác (file .json hoặc mã dán) ----------
+  const profilePacket = async (withImage: boolean): Promise<ProfilePacket> => {
+    let coverImage: string | undefined
+    if (withImage && coverUrl) {
+      const blob = (await loadUserData()).images.get('cover')
+      if (blob) coverImage = await new Promise<string>((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result)); r.onerror = reject; r.readAsDataURL(blob) })
+    }
+    return { profile: { ...profileData }, conditions, allergies, coverColor, coverImage }
+  }
+  const profileFileBlob = async () => new File([JSON.stringify(profileFile(await profilePacket(true)))], `nutrimate-ho-so-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' })
+  const downloadProfile = async () => {
+    const file = await profileFileBlob()
+    const url = URL.createObjectURL(file)
+    const link = document.createElement('a')
+    link.href = url; link.download = file.name; link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    notify('Đã tải file hồ sơ. Mở file này ở máy khác: Hồ sơ → Quyền riêng tư → Nhập hồ sơ')
+  }
+  const canShareFile = typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File(['{}'], 'a.json', { type: 'application/json' })] })
+  const shareProfile = async () => {
+    try { await navigator.share({ files: [await profileFileBlob()], title: 'Hồ sơ NutriMate' }) } catch (error) { if ((error as Error)?.name !== 'AbortError') notify('Không gửi được file, hãy dùng nút tải file') }
+  }
+  const copyProfileCode = async () => {
+    const code = profileCode(await profilePacket(false))
+    try { await navigator.clipboard.writeText(code); notify('Đã sao chép mã hồ sơ. Dán mã này ở máy khác để nhập') } catch { window.prompt('Sao chép mã hồ sơ:', code) }
+  }
+  const applyProfile = async (input: unknown) => {
+    const packet = readProfile(input, defaultProfile, { conditions: conditionList.map((c) => c.name), allergies: allergenList.map((a) => a.name), covers: COVER_COLORS.map((c) => c.key) })
+    if (!packet) { notify('File hoặc mã hồ sơ không hợp lệ'); return false }
+    if (!window.confirm(`Thay hồ sơ trên máy này bằng hồ sơ${packet.profile.name ? ` của ${packet.profile.name}` : ''} trong file/mã? Thực đơn và món tự tạo không bị đổi.`)) return false
+    const next = { ...defaultProfile, ...packet.profile }
+    setProfileData(next); setConditions(packet.conditions); setAllergies(packet.allergies)
+    saveJson('nutrimate-profile', { ...next, conditions: packet.conditions, allergies: packet.allergies })
+    if (packet.coverColor) { setCoverColor(packet.coverColor); saveJson('nutrimate-cover-color', packet.coverColor) }
+    if (packet.coverImage) { try { await saveImage('cover', await (await fetch(packet.coverImage)).blob()); await refreshUserData() } catch { /* bỏ qua ảnh bìa lỗi */ } }
+    setProfileEditing(false); setProfileBackup(null)
+    notify('Đã nhập hồ sơ')
+    return true
+  }
+  const importProfileFile = async (file: File | undefined) => {
+    if (!file) return
+    if (file.size > 8 * 1024 * 1024) { notify('File quá lớn'); return }
+    try { await applyProfile(JSON.parse(await file.text())) } catch { notify('File hồ sơ không hợp lệ') }
   }
 
   const quickAsk = (text: string) => { void ask(text) }
@@ -1543,16 +1603,27 @@ function App() {
           <PageHero eyebrow="HỒ SƠ CÁ NHÂN" title="Thông tin của bạn" subtitle="Giúp NutriMate gợi ý món ăn an toàn và phù hợp hơn với bạn.">
             {profileEditing
               ? <><button className="secondary-button" onClick={cancelEditProfile}>Hủy</button><button className="primary-button" onClick={saveProfile}><Icon name="check" size={16} /> Lưu</button></>
-              : <button className="secondary-button" onClick={startEditProfile}>Chỉnh sửa</button>}
+              : <><button className="secondary-button" onClick={() => { setProfileTab('Quyền riêng tư'); setTimeout(() => document.getElementById('profile-transfer')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50) }}><Icon name="upload" size={16} /> Xuất / nhập hồ sơ</button><button className="secondary-button" onClick={startEditProfile}>Chỉnh sửa</button></>}
           </PageHero>
 
           <section className="profile-card">
-            <div className="profile-cover">
-              <img src={coverUrl ?? bowlImage} alt="" />
+            <div className="profile-cover" style={{ background: (COVER_COLORS.find((c) => c.key === coverColor) ?? COVER_COLORS[0]).css }}>
+              {coverUrl && <img src={coverUrl} alt="" />}
               <div className="cover-actions">
-                <button onClick={() => pickImageFor('cover')}><Icon name="image" size={15} /> Đổi ảnh bìa</button>
-                {coverUrl && <button onClick={() => void removeImage('cover')} aria-label="Dùng ảnh bìa mặc định"><Icon name="close" size={15} /></button>}
+                <button onClick={() => setCoverPicker((v) => !v)} aria-expanded={coverPicker}><Icon name="image" size={15} /> Đổi ảnh bìa</button>
               </div>
+              {coverPicker && (
+                <div className="cover-picker" role="dialog" aria-label="Chọn ảnh bìa">
+                  <span>Màu nền</span>
+                  <div className="cover-swatches">
+                    {COVER_COLORS.map((c) => (
+                      <button key={c.key} style={{ background: c.css }} aria-label={c.label} title={c.label} aria-pressed={!coverUrl && coverColor === c.key}
+                        onClick={() => { setCoverColor(c.key); saveJson('nutrimate-cover-color', c.key); if (coverUrl) void removeImage('cover'); setCoverPicker(false) }} />
+                    ))}
+                  </div>
+                  <button className="cover-upload" onClick={() => { setCoverPicker(false); pickImageFor('cover') }}><Icon name="upload" size={15} /> Tải ảnh từ máy</button>
+                </div>
+              )}
             </div>
             <div className="profile-card-body">
               <div className="large-avatar" aria-hidden="true">{initialsOf(displayName) || <Icon name="user" size={30} />}</div>
@@ -1650,6 +1721,28 @@ function App() {
 
           {profileTab === 'Thông tin cá nhân' && <section className="panel profile-section personal-panel"><div className="profile-fields two"><label>Họ và tên<input disabled={!profileEditing} placeholder="Tên hiển thị trong app" value={profileData.name} onChange={(e) => setProfileData({ ...profileData, name: e.target.value })} /></label><label>Số điện thoại (không bắt buộc)<input type="tel" disabled={!profileEditing} placeholder="Chỉ lưu trên máy" value={profileData.phone} onChange={(e) => setProfileData({ ...profileData, phone: e.target.value })} /></label></div><p className="field-note">Giới tính và ngày sinh nằm ở tab Sức khỏe vì cần để tính calo.</p></section>}
 
+          {profileTab === 'Quyền riêng tư' && <section className="panel profile-section profile-transfer" id="profile-transfer">
+            <h2 className="titled"><span className="title-icon green"><Icon name="upload" size={17} /></span>Chuyển hồ sơ sang máy khác</h2>
+            <p className="field-note">Gồm thông tin cá nhân, chỉ số cơ thể, mục tiêu, bệnh lý, dị ứng, thuốc, thai kỳ, chế độ ăn và ảnh bìa. Không qua máy chủ: bạn tự gửi file hoặc mã sang máy kia. Thực đơn, cân nặng và món tự tạo nằm trong bản sao lưu đầy đủ ở Cài đặt.</p>
+            <p className="transfer-warn"><Icon name="warn" size={14} /> File và mã có thông tin sức khỏe của bạn. Chỉ gửi sang thiết bị của chính bạn.</p>
+            <div className="transfer-grid">
+              <div className="transfer-card">
+                <strong>Xuất từ máy này</strong>
+                <button className="primary-button" onClick={() => void downloadProfile()}><Icon name="download" size={16} /> Tải file hồ sơ (.json)</button>
+                {canShareFile && <button className="secondary-button" onClick={() => void shareProfile()}><Icon name="share" size={16} /> Gửi file (AirDrop, Zalo…)</button>}
+                <button className="secondary-button" onClick={() => void copyProfileCode()}><Icon name="copy" size={16} /> Sao chép mã hồ sơ</button>
+                <small>Mã hồ sơ không kèm ảnh bìa tự tải lên.</small>
+              </div>
+              <div className="transfer-card">
+                <strong>Nhập vào máy này</strong>
+                <button className="secondary-button" onClick={() => profileFilePicker.current?.click()}><Icon name="upload" size={16} /> Mở file hồ sơ</button>
+                <textarea value={profileCodeInput} onChange={(e) => setProfileCodeInput(e.target.value)} placeholder="Hoặc dán mã hồ sơ (bắt đầu bằng NMHS1.)" rows={3} aria-label="Mã hồ sơ" />
+                <button className="secondary-button" disabled={!profileCodeInput.trim()} onClick={() => void applyProfile(profileCodeInput).then((ok) => { if (ok) setProfileCodeInput('') })}>Nhập mã</button>
+                <small>Nhận cả file sao lưu đầy đủ (chỉ lấy phần hồ sơ).</small>
+              </div>
+            </div>
+            <input ref={profileFilePicker} type="file" accept="application/json,.json" hidden onChange={(e) => { void importProfileFile(e.target.files?.[0]); e.target.value = '' }} />
+          </section>}
           {profileTab === 'Quyền riêng tư' && <section className="panel profile-section privacy-panel"><span className="privacy-badge"><Icon name="shield" size={26} /></span><h2>Dữ liệu chỉ nằm trên thiết bị này</h2><p>Hồ sơ sức khỏe và dị ứng được lưu và xử lý ngay trong trình duyệt, không gửi lên máy chủ.</p><button className="danger-button" onClick={() => { if (window.confirm('Xóa toàn bộ hồ sơ trên thiết bị này? Không thể hoàn tác.')) { ['nutrimate-profile', 'nutrimate-menu', 'nutrimate-weights'].forEach((k) => localStorage.removeItem(k)); setScheduledDrops({}); setWeightLog([]); setProfileData(defaultProfile); setConditions([]); setAllergies([]); setProfileEditing(true); notify('Đã xóa hồ sơ, thực đơn và nhật ký cân nặng trên thiết bị') } }}>Xóa dữ liệu hồ sơ</button></section>}
         </div>
       )}
