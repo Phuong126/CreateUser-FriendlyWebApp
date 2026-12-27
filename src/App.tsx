@@ -163,6 +163,13 @@ const APP_ACTIONS = new Set<NonNullable<Interpretation['intent']>>([
   'view.week', 'view.day', 'day.next', 'day.prev', 'week.next', 'week.prev',
   'menu.share', 'menu.pdf', 'goal.open', 'dish.add', 'dish.remove', 'dish.create',
 ])
+/** Câu ra lệnh cho app: "thêm phở vào bữa sáng", "xem cả tuần", "ngày mai", "xuất PDF"… Câu hỏi ("nên…", "gì", "?") thì không. */
+const isAppCommand = (text: string) => {
+  const t = foldVi(text).trim().replace(/[.!]+$/, '').replace(/^(hay|lam on|giup (toi|minh|t)|cho (toi|minh|t)|(toi|minh|t) muon|nutri oi|oi)\s+/, '')
+  if (/\?|\bnen\b|\bgi\b|\bsao\b|co duoc|co nen|the nao|bao nhieu|tai sao|vi sao|khong\s*$/.test(t)) return false
+  return /^(them|xep|bo|xoa|doi|thay|mo|chuyen|sang|qua|xem|quay lai|ve|xuat|in|tai|chia se|gui|tao|lap|dat|tro giup|help|huong dan)\b/.test(t)
+    || /^(ngay mai|hom qua|tuan sau|tuan truoc|tuan toi|ca tuan|tung ngay|tong quan|thuc don|mon an|ho so|tien do|cai dat|lo trinh|danh sach mon)$/.test(t)
+}
 const withNote = <T extends { text: string }>(answer: T, note: string): T => (note ? { ...answer, text: `${note}\n${answer.text}` } : answer)
 const quickInterpret = (text: string): Interpretation | null => {
   const t = foldVi(text)
@@ -651,11 +658,9 @@ function App() {
     try {
       const online = navigator.onLine && chatAvailable()
       const local = await interpretLocal()
-      // Lệnh thao tác trên app (xếp/bỏ món, chuyển trang, PDF, chia sẻ…) luôn làm tại máy: Gemini chỉ trả lời bằng chữ
-      // Câu hỏi ("nên ăn gì", "…?") có mạng thì để Gemini trả lời, kể cả khi NLP đoán là lệnh chuyển trang/ngày
-      const asksQuestion = /\bnen\b|\bgi\b|\?|goi y|co duoc|tai sao|vi sao|the nao|bao nhieu/.test(foldVi(question))
-      const isNavigation = !!local?.intent && /^(nav|view|day|week)\./.test(local.intent)
-      if (local?.intent && (!online || (APP_ACTIONS.has(local.intent) && !(asksQuestion && isNavigation)))) {
+      // Có mạng: mọi câu đều hỏi Gemini, trừ câu ra LỆNH rõ ràng cho app (bắt đầu bằng động từ thao tác, không phải câu hỏi).
+      // NLP đoán sai loại câu (vd "ngày mai nên ăn gì" → chuyển ngày) thì câu vẫn tới Gemini.
+      if (local?.intent && (!online || (APP_ACTIONS.has(local.intent) && isAppCommand(question)))) {
         answerLocal(local)
         return
       }
