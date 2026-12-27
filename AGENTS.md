@@ -43,6 +43,8 @@ Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascad
 - `src/logic/nutrition.ts` — BMI (Asian cut-offs), BMR (Mifflin-St Jeor), TDEE, Goal Setter with safety limits.
 - `src/logic/menu.ts` — weekly shopping list (print to PDF) and share-link encoding (dish codes only, no health data).
 - `src/logic/assistant.ts` — hybrid NLP, offline part: nlp.js intent classifier trained in the browser (lazy-loaded). Add example sentences to `CORPUS`; When online, questions go to Gemini first; app actions (`APP_ACTIONS` in `App.tsx`: add/remove dish, navigation, PDF, share, help) always run locally; offline, or when Gemini fails, the local NLP answers.
+- `src/logic/text.ts` — accent-insensitive Vietnamese search (`foldVi`, `searchScore`): unaccented queries match any accents ("ga nuong" → Gà nướng), accented queries match exactly, dish-name matches rank above ingredient matches. Used by every dish list.
+- Menu slots: `scheduledDrops["<day>-main-<i>"] === ''` means the user removed that main meal (the default dish is not shown again); the slot shows "+ Thêm món".
 - `src/logic/ruleEngine.ts` — medical rule engine, runs fully in the browser; health profile never leaves the device.
 - `src/api/chat.ts` — client for the chatbot; calls same-origin `/api/chat` (disabled on figma.site, override with `VITE_CHAT_API_URL`).
 - `api/chat.ts` — Vercel serverless function (Gemini proxy). The web sends the dish catalog already filtered by the rule engine; Gemini may only suggest those dishes and marks them as `[[M001]]`, which the chat renders as draggable dish cards. The whole repo deploys as one Vercel project (`vercel.json`); see `server/README.md`. Figma Make ignores `api/` and `server/`.
