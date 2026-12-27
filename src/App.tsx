@@ -652,7 +652,10 @@ function App() {
       const online = navigator.onLine && chatAvailable()
       const local = await interpretLocal()
       // Lệnh thao tác trên app (xếp/bỏ món, chuyển trang, PDF, chia sẻ…) luôn làm tại máy: Gemini chỉ trả lời bằng chữ
-      if (local?.intent && (!online || APP_ACTIONS.has(local.intent))) {
+      // Câu hỏi ("nên ăn gì", "…?") có mạng thì để Gemini trả lời, kể cả khi NLP đoán là lệnh chuyển trang/ngày
+      const asksQuestion = /\bnen\b|\bgi\b|\?|goi y|co duoc|tai sao|vi sao|the nao|bao nhieu/.test(foldVi(question))
+      const isNavigation = !!local?.intent && /^(nav|view|day|week)\./.test(local.intent)
+      if (local?.intent && (!online || (APP_ACTIONS.has(local.intent) && !(asksQuestion && isNavigation)))) {
         answerLocal(local)
         return
       }
