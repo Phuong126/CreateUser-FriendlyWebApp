@@ -233,6 +233,7 @@ function FoodPopover({ hover }: { hover: NonNullable<HoverState> }) {
           <div><dt><i className="dot-fat" />Chất béo</dt><dd>{food.fat}g</dd></div>
         </dl>
         <div className="food-popover-ingredients"><span>Nguyên liệu</span><p>{food.detail}</p></div>
+        {food.image.includes('commons.wikimedia.org') && <p className="food-popover-credit">Ảnh: Wikimedia Commons</p>}
         {food.warnings.length > 0 && (
           <ul className={food.level === 1 ? 'food-popover-warn danger' : 'food-popover-warn'}>
             {food.warnings.slice(0, 3).map((w) => <li key={w.rule}>{w.reason}</li>)}
@@ -1281,6 +1282,7 @@ function App() {
             })}
             {catalogMeals.length === 0 && <div className="catalog-empty"><h3>Không tìm thấy món phù hợp</h3><button onClick={() => { setCatalogQuery(''); setCatalogCategory('Tất cả') }}>Xem tất cả</button>{catalogQuery.trim() && <button onClick={() => setDishEditor({ aiRequest: catalogQuery.trim() })}>Tạo món "{catalogQuery.trim()}"</button>}</div>}
           </div>
+          <p className="image-credits">Ảnh món lấy từ Wikimedia Commons theo giấy phép Creative Commons. <a href="https://github.com/Phuong126/CreateUser-FriendlyWebApp/blob/main/docs/nguon-anh.md" target="_blank" rel="noreferrer">Xem tác giả và giấy phép từng ảnh</a></p>
         </div>
       )}
 

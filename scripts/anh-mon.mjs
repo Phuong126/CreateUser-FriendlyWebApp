@@ -87,6 +87,15 @@ if (command === 'xuat') {
   }
   fs.writeFileSync(FOODS, `${JSON.stringify(foods, null, 1)}\n`)
   console.log(`Đã cập nhật ${changed} món. Hiện có ${filled}/${foods.length} món có ảnh.`)
+} else if (command === 'nguon') {
+  // Danh sách ghi nguồn ảnh Wikimedia Commons (docs/nguon-anh.md)
+  const rows = foods.filter((f) => f.image?.includes('Special:FilePath/')).map((f) => {
+    const name = f.image.split('Special:FilePath/')[1].split('?')[0]
+    return `| ${f.code} | ${f.name} | [${decodeURIComponent(name).replace(/_/g, ' ')}](https://commons.wikimedia.org/wiki/File:${name}) |`
+  })
+  const head = fs.readFileSync(path.join(root, 'docs/nguon-anh.md'), 'utf8').split('| --- | --- | --- |')[0]
+  fs.writeFileSync(path.join(root, 'docs/nguon-anh.md'), `${head}| --- | --- | --- |\n${rows.join('\n')}\n`)
+  console.log(`Đã ghi ${rows.length} nguồn ảnh vào docs/nguon-anh.md`)
 } else {
-  console.log('Cách dùng:\n  pnpm anh:xuat [file.csv]\n  pnpm anh:nhap [file.csv]')
+  console.log('Cách dùng:\n  pnpm anh:xuat [file.csv]\n  pnpm anh:nhap [file.csv]\n  pnpm anh:nguon')
 }
