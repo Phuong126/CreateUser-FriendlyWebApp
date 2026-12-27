@@ -7,6 +7,9 @@ import { askNutri, chatAvailable, type ChatTurn } from './api/chat'
 import type { Interpret, Interpretation } from './logic/assistant'
 import { Icon } from './components/Icon'
 import { foldVi, matchesSearch, searchScore } from './logic/text'
+import { DIETS, LUNAR_PLANS, dietWarnings, dishSources, isLunarFastDay, type DietKey } from './logic/diet'
+import { toLunar } from './logic/lunar'
+import { MEAL_SHARE, buildCombo, dessertFrom, roleOf, type ComboItem } from './logic/combo'
 import { DishEditor, type DishSaveResult } from './components/DishEditor'
 import { clearUserData, compressImage, exportBackup, importBackup, loadUserData, saveHidden, saveImage, write } from './storage/userData'
 
@@ -120,6 +123,7 @@ const defaultProfile = {
   name: '', birth: '', gender: '', phone: '',
   height: '', weight: '', activity: 'Vận động nhẹ', goal: 'Giữ cân',
   targetWeight: '', goalDays: '90', medicine: '', allergyNote: '', pregnancy: 'Không áp dụng', pregnancyTime: '',
+  diets: '', lunarPlan: '2', // chế độ ăn / tôn giáo (mã cách nhau bằng dấu phẩy), số ngày chay âm lịch mỗi tháng
 }
 type ProfileData = typeof defaultProfile
 type SavedProfile = Partial<ProfileData> & { conditions?: string[]; allergies?: string[] }
@@ -130,7 +134,7 @@ const initialsOf = (name: string) => name.trim().split(/\s+/).filter(Boolean).sl
 type WeightEntry = { date: string; kg: number }
 
 /** Tin nhắn trong khung chat: `local` = trả lời ngay trên máy (nlp.js), không qua Gemini. */
-type UiTurn = ChatTurn & { local?: boolean; action?: 'pdf' | 'goal' | 'applyDay'; plan?: { dayKey: string; names: string[] }; dishes?: string[] }
+type UiTurn = ChatTurn & { local?: boolean; action?: 'pdf' | 'goal' | 'applyDay' | 'applyMeal'; plan?: { dayKey: string; names: string[] }; mealPlan?: { dayKey: string; index: number; names: string[]; label: string }; dishes?: string[] }
 
 /** Mã món Gemini chèn vào câu trả lời, VD "Cháo gà [[M004]]". */
 const DISH_TOKEN = /\s*\[\[(M\d{1,4})\]\]/g
@@ -155,6 +159,7 @@ const QUICK_INTENTS: [RegExp, Interpretation['intent']][] = [
   [/chay/, 'suggest.vegan'],
   [/bmi|bmr|tdee/, 'info.bmi'],
   [/calo|kcal/, 'info.kcal'],
+  [/\bcombo\b|trang mieng|mam com/, 'suggest.combo'],
   [/goi y/, 'suggest.safe'],
 ]
 /** Lệnh thao tác trên app: luôn chạy tại máy, kể cả khi có mạng. */
@@ -169,6 +174,13 @@ const isAppCommand = (text: string) => {
   if (/\?|\bnen\b|\bgi\b|\bsao\b|co duoc|co nen|the nao|bao nhieu|tai sao|vi sao|khong\s*$/.test(t)) return false
   return /^(them|xep|bo|xoa|doi|thay|mo|chuyen|sang|qua|xem|quay lai|ve|xuat|in|tai|chia se|gui|tao|lap|dat|tro giup|help|huong dan)\b/.test(t)
     || /^(ngay mai|hom qua|tuan sau|tuan truoc|tuan toi|ca tuan|tung ngay|tong quan|thuc don|mon an|ho so|tien do|cai dat|lo trinh|danh sach mon)$/.test(t)
+}
+const MAX_EXTRA = 6 // món thêm tối đa trong một bữa chính (ngoài món đầu)
+/** Ô đang chọn món: "snack-0", "main-1@0" (đổi món thứ 0 của bữa trưa), "main-1@+" (thêm món vào bữa trưa). */
+const parseTarget = (target: string): { kind: 'snack'; index: number } | { kind: 'main'; index: number; pos: number | 'add' } => {
+  const [slot, pos = '0'] = target.split('@')
+  const index = Number(slot.split('-')[1]) || 0
+  return slot.startsWith('snack') ? { kind: 'snack', index } : { kind: 'main', index, pos: pos === '+' ? 'add' : Number(pos) || 0 }
 }
 const withNote = <T extends { text: string }>(answer: T, note: string): T => (note ? { ...answer, text: `${note}\n${answer.text}` } : answer)
 const quickInterpret = (text: string): Interpretation | null => {
@@ -352,14 +364,29 @@ function App() {
 
   // Dị ứng ghi tự do (VD "dứa, nấm"): món có nguyên liệu trùng tên bị chặn như Cấp 1
   const customAllergyTerms = useMemo(() => profileData.allergyNote.split(',').map((t) => t.trim().toLowerCase()).filter((t) => t.length >= 2), [profileData.allergyNote])
+  // Chế độ ăn chay / tôn giáo: luật theo ngày (chay âm lịch, thứ Sáu) tính cho ngày đang xem trong thực đơn
+  const dietKeys = useMemo(() => profileData.diets.split(',').filter((k): k is DietKey => DIETS.some((d) => d.key === k)), [profileData.diets])
+  const dietProfile = useMemo(() => ({ diets: dietKeys, lunarPlan: profileData.lunarPlan || '2' }), [dietKeys, profileData.lunarPlan])
+  const activeDate = useMemo(() => { const [y, m, d] = dayKey.split('-').map(Number); return new Date(y, m - 1, d) }, [dayKey])
+  const dayDietNote = (() => {
+    const label = `${days[activeDay].label} ${dm(days[activeDay])}`
+    if (dietKeys.includes('chay_am_lich') && !dietKeys.includes('thuan_chay') && !dietKeys.includes('chay_trung_sua') && isLunarFastDay(activeDate, dietProfile.lunarPlan)) {
+      const l = toLunar(activeDate)
+      return `${label} là ngày ${l.day}/${l.month} âm lịch, ngày chay của bạn: món có thịt, cá, hải sản, trứng, nước mắm bị chặn.`
+    }
+    if (dietKeys.includes('kieng_thit_thu_sau') && activeDate.getDay() === 5) return `${label}: bạn kiêng thịt ngày thứ Sáu, món có thịt bị chặn (được ăn cá).`
+    return ''
+  })()
   const safetyOf = (dish: Dish): Safety => {
-    const result = checkDish(dish, healthProfile)
+    const checked = checkDish(dish, healthProfile)
+    const diet = dietKeys.length ? dietWarnings(dishSources(dish, (code) => ingredientByCode.get(code)), dietProfile, activeDate) : []
+    const result = { level: Math.min(checked.level, ...diet.map((w) => w.level)) as SafetyLevel, warnings: [...diet, ...checked.warnings].sort((a, b) => a.level - b.level) }
     const hit = dish.recipe.map((r) => ingredientByCode.get(r.ingredient)?.name).find((n) => n && customAllergyTerms.some((t) => n.toLowerCase().includes(t)))
     const warnings: Warning[] = hit ? [{ rule: 'TU_KHAI', level: 1, reason: `Món có ${hit.toLowerCase()} — bạn đã khai báo dị ứng.` }, ...result.warnings] : result.warnings
     const level: SafetyLevel = hit ? 1 : result.level
     return { level, warnings, safe: level === 3 }
   }
-  const safetyByCode = useMemo(() => new Map(dishes.map((dish) => [dish.code, safetyOf(dish)])), [healthProfile, customAllergyTerms, catalogRev]) // eslint-disable-line react-hooks/exhaustive-deps
+  const safetyByCode = useMemo(() => new Map(dishes.map((dish) => [dish.code, safetyOf(dish)])), [healthProfile, customAllergyTerms, catalogRev, dietProfile, activeDate]) // eslint-disable-line react-hooks/exhaustive-deps
   const withSafety = <T extends Meal>(meal: T): T & Safety => ({ ...meal, ...safetyByCode.get(meal.code)! })
   const library = useMemo(() => libraryMeals.map(withSafety), [safetyByCode])
   // Danh sách để chọn / gợi ý: bỏ món gốc người dùng đã ẩn (món đã xếp trong thực đơn vẫn hiện bình thường)
@@ -374,12 +401,29 @@ function App() {
     return base && foodFromBase(base)
   }
 
-  // Các món của một ngày theo thứ tự ô: sáng, phụ, trưa, phụ, tối
+  /** Tên các món của bữa chính `index` (một bữa có nhiều món): món đầu ở "<ngày>-main-i", món thêm ở "<ngày>-main-i-x1…".
+   *  main === '' nghĩa là người dùng đã bỏ món đầu (không dùng lại món mặc định). */
+  const mealNames = (drops: Record<string, string>, key: string, index: number) => {
+    const main = drops[`${key}-main-${index}`]
+    const extras = Array.from({ length: MAX_EXTRA }, (_, n) => drops[`${key}-main-${index}-x${n + 1}`]).filter((name): name is string => Boolean(name))
+    return [...(main === '' ? [] : [main || planMeals[index].name]), ...extras]
+  }
+  const mealFood = (name: string, index: number) => foodByName(name) ?? (name === planMeals[index].name ? foodFromBase(planMeals[index]) : undefined)
+  /** Ghi lại toàn bộ món của một bữa chính (thứ tự giữ nguyên, món đầu là món chính của bữa). */
+  const withMeal = (drops: Record<string, string>, key: string, index: number, names: string[]) => {
+    const next = { ...drops, [`${key}-main-${index}`]: names[0] ?? '' }
+    for (let n = 1; n <= MAX_EXTRA; n += 1) delete next[`${key}-main-${index}-x${n}`]
+    names.slice(1, MAX_EXTRA + 1).forEach((name, n) => { next[`${key}-main-${index}-x${n + 1}`] = name })
+    return next
+  }
+  const setMeal = (key: string, index: number, update: (names: string[]) => string[]) =>
+    setScheduledDrops((current) => withMeal(current, key, index, update(mealNames(current, key, index))))
+
+  // Các món của một ngày theo thứ tự ô: sáng (nhiều món), phụ, trưa, phụ, tối
   const mealsOfDay = (key: string) => planMeals.flatMap((meal, index) => {
-    const main = scheduledDrops[`${key}-main-${index}`]
     const snack = scheduledDrops[`${key}-snack-${index}`]
-    // main === '' nghĩa là người dùng đã xóa món ở bữa này (không dùng lại món mặc định)
-    const items: { slot: string; food: Food | undefined }[] = [{ slot: meal.type, food: main === '' ? undefined : (main && foodByName(main)) || foodFromBase(meal) }]
+    const foods = mealNames(scheduledDrops, key, index).map((name) => mealFood(name, index)).filter((food): food is Food => Boolean(food))
+    const items: { slot: string; food: Food | undefined }[] = foods.length ? foods.map((food) => ({ slot: meal.type, food })) : [{ slot: meal.type, food: undefined }]
     if (index < planMeals.length - 1) items.push({ slot: 'Bữa phụ', food: snack ? foodByName(snack) : undefined })
     return items
   })
@@ -543,6 +587,34 @@ function App() {
   }
 
   // Gợi ý thực đơn cả ngày ngay trên máy: chọn món an toàn gần với calo từng bữa (sáng 25%, trưa 40%, tối 35%)
+  /** Bữa được hỏi: theo câu ("bữa trưa"), không thì bữa sắp tới của hôm nay, mặc định bữa trưa. */
+  const mealIndexFor = (slot?: string) => {
+    if (slot?.startsWith('main')) return Number(slot.split('-')[1]) as 0 | 1 | 2
+    if (dayKey === dateKey(new Date())) { const h = new Date().getHours(); return (h < 10 ? 0 : h < 15 ? 1 : 2) as 0 | 1 | 2 }
+    return 1 as const
+  }
+  const suggestCombo = (r: Interpretation, question: string): Omit<UiTurn, 'role'> => {
+    const index = mealIndexFor(r.slot)
+    const mealLabel = planMeals[index].type.toLowerCase()
+    const dessert = dessertFrom(foldVi(question)) ?? 'any'
+    const pool: ComboItem[] = shownLibrary.map((m) => {
+      const dish = dishByCode.get(m.code)
+      return { code: m.code, name: m.name, kcal: m.kcal, protein: m.protein, level: m.level, role: dish ? roleOf(dish) : 'other' }
+    })
+    // Tránh lặp món đã có ở các bữa khác trong ngày
+    const exclude = new Set(planMeals.flatMap((_, i) => (i === index ? [] : mealNames(scheduledDrops, dayKey, i))).map((name) => library.find((m) => m.name === name)?.code ?? ''))
+    const budget = Math.round((targetsReady ? targets.kcal : 1800) * MEAL_SHARE[index])
+    const combo = buildCombo({ pool, meal: index, budget, dessert, exclude })
+    if (!combo) return { text: `Chưa ghép được combo ${mealLabel} an toàn với hồ sơ của bạn. Bạn thử chọn món trong danh sách nhé.` }
+    const dessertNote = dessert === 'fruit' ? 'tráng miệng trái cây' : dessert === 'yogurt' ? 'tráng miệng sữa chua' : 'kèm tráng miệng'
+    const lines = combo.items.map((m) => `• ${m.name} — ${m.kcal} kcal, đạm ${m.protein}g${m.level === 2 ? ' (cần lưu ý)' : ''}`)
+    return {
+      text: `Combo ${mealLabel} ngày ${dm(days[activeDay])}, ${dessertNote} (${fmt(combo.kcal)} kcal, đạm ${combo.protein}g${targetsReady ? `; mục tiêu bữa này khoảng ${fmt(budget)} kcal` : ''}):\n${lines.join('\n')}\nGõ lại để xem combo khác.`,
+      action: 'applyMeal',
+      dishes: combo.items.map((m) => m.code),
+      mealPlan: { dayKey, index, names: combo.items.map((m) => m.name), label: mealLabel },
+    }
+  }
   const suggestDay = (): Omit<UiTurn, 'role'> => {
     const budget = targetsReady ? targets.kcal : 1800
     const shares = [0.25, 0.4, 0.35]
@@ -567,9 +639,17 @@ function App() {
     }
   }
   const applyDayPlan = (plan: NonNullable<UiTurn['plan']>) => {
-    setScheduledDrops((current) => ({ ...current, ...Object.fromEntries(plan.names.map((name, i) => [`${plan.dayKey}-main-${i}`, name])) }))
+    setScheduledDrops((current) => plan.names.reduce((acc, name, i) => withMeal(acc, plan.dayKey, i, [name]), current))
     setActiveNav('Thực đơn')
     notify('Đã áp dụng thực đơn gợi ý')
+  }
+  const applyMealPlan = (plan: NonNullable<UiTurn['mealPlan']>) => {
+    const blocked = plan.names.map((name) => [name, blockedReason(name)] as const).filter(([, reason]) => reason)
+    const names = plan.names.filter((name) => !blockedReason(name))
+    if (!names.length) { notify(`Không thể xếp: ${blocked[0]?.[1] ?? 'không có món phù hợp'}`); return }
+    setScheduledDrops((current) => withMeal(current, plan.dayKey, plan.index, names))
+    setActiveNav('Thực đơn')
+    notify(`Đã xếp ${names.length} món vào ${planMeals[plan.index].type.toLowerCase()}${blocked.length ? ` (bỏ ${blocked.map(([n]) => n).join(', ')} vì không hợp hồ sơ)` : ''}`)
   }
 
   const runLocal = (r: Interpretation, question = ''): Omit<UiTurn, 'role'> => {
@@ -578,7 +658,7 @@ function App() {
     if (NAV[intent]) { setActiveNav(NAV[intent]!); return { text: `Đã mở trang ${NAV[intent]}.` } }
     switch (intent) {
       case 'greet': return { text: `Chào ${displayName || 'bạn'}! Mình có thể xếp món, tra calo, gợi ý món an toàn hoặc trả lời câu hỏi dinh dưỡng.` }
-      case 'help': return { text: 'Bạn có thể nói, ví dụ:\n• "thêm phở bò vào bữa sáng"\n• "bún chả bao nhiêu calo"\n• "gợi ý món giàu đạm"\n• "hôm nay bao nhiêu calo", "BMI của tôi"\n• "xem cả tuần", "tuần sau", "xuất danh sách đi chợ", "chia sẻ thực đơn"\n• "tạo món gỏi cuốn tôm thịt" (Gemini tạo công thức)\nCâu hỏi tư vấn sâu hơn sẽ được chuyển cho trợ lý AI.' }
+      case 'help': return { text: 'Bạn có thể nói, ví dụ:\n• "thêm phở bò vào bữa sáng"\n• "bún chả bao nhiêu calo"\n• "gợi ý món giàu đạm"\n• "hôm nay bao nhiêu calo", "BMI của tôi"\n• "xem cả tuần", "tuần sau", "xuất danh sách đi chợ", "chia sẻ thực đơn"\n• "gợi ý combo bữa trưa có tráng miệng trái cây", "combo bữa tối kèm sữa chua"\n• "thêm sữa chua vào bữa sáng" (một bữa có thể nhiều món)\n• "tạo món gỏi cuốn tôm thịt" (Gemini tạo công thức)\nCâu hỏi tư vấn sâu hơn sẽ được chuyển cho trợ lý AI.' }
       case 'view.week': case 'view.day':
         setActiveNav('Thực đơn'); setMealView(intent === 'view.week' ? 'week' : 'day')
         return { text: intent === 'view.week' ? 'Đã chuyển sang xem cả tuần.' : 'Đã chuyển sang xem theo ngày.' }
@@ -613,21 +693,32 @@ function App() {
         const reason = blockedReason(r.dish.name)
         if (reason) return { text: `Không thể thêm ${r.dish.name}: ${reason}` }
         const slot = r.slot ?? (['snack-0', 'snack-1'].find((s) => !scheduledDrops[`${dayKey}-${s}`]) || 'snack-0')
-        setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: r.dish!.name }))
+        // Bữa chính có thể nhiều món: "thêm X vào bữa trưa" thêm X vào bữa đó, không thay món đang có
+        if (slot.startsWith('main')) setMeal(dayKey, Number(slot.split('-')[1]), (names) => (names.includes(r.dish!.name) ? names : [...names, r.dish!.name]))
+        else setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: r.dish!.name }))
         setActiveNav('Thực đơn')
         const meal = library.find((m) => m.code === r.dish!.code)
         return { text: `Đã xếp ${r.dish.name} vào ${SLOT_LABEL[slot]} ngày ${dm(day)} (${meal?.kcal ?? r.dish.nutrition.kcal} kcal).${meal && meal.level === 2 ? ` Lưu ý: ${meal.warnings[0].reason}` : ''}` }
       }
       case 'dish.remove': {
         const slots = r.slot ? [r.slot] : ['snack-0', 'snack-1']
-        // Bữa chính: ghi '' để ô trống hẳn (không hiện lại món mặc định)
-        setScheduledDrops((current) => { const next = { ...current }; slots.forEach((s) => { if (s.startsWith('main')) next[`${dayKey}-${s}`] = ''; else delete next[`${dayKey}-${s}`] }); return next })
+        // "bỏ phở khỏi bữa trưa": chỉ bỏ món đó; "bỏ bữa trưa": bỏ cả bữa (ghi '' để không hiện lại món mặc định)
+        const dishName = r.dish?.name
+        if (dishName && slots[0].startsWith('main') && mealNames(scheduledDrops, dayKey, Number(slots[0].split('-')[1])).includes(dishName)) {
+          setMeal(dayKey, Number(slots[0].split('-')[1]), (names) => names.filter((n) => n !== dishName))
+          return { text: `Đã bỏ ${dishName} khỏi ${SLOT_LABEL[slots[0]]} ngày ${dm(day)}.` }
+        }
+        setScheduledDrops((current) => slots.reduce((next, s) => {
+          if (s.startsWith('main')) return withMeal(next, dayKey, Number(s.split('-')[1]), [])
+          const copy = { ...next }; delete copy[`${dayKey}-${s}`]; return copy
+        }, current))
         return { text: `Đã bỏ ${slots.length > 1 ? 'các bữa phụ' : SLOT_LABEL[slots[0]]} ngày ${dm(day)}.` }
       }
       case 'suggest.protein': return suggest((m) => m.protein >= 20, (a, b) => b.protein - a.protein, 'món giàu đạm')
       case 'suggest.lowcal': return suggest((m) => m.kcal <= 300, (a, b) => a.kcal - b.kcal, 'món ít calo')
       case 'suggest.vegan': return suggest((m) => m.ingredients.includes('Thuần chay'), (a, b) => b.protein - a.protein, 'món thuần chay')
       case 'suggest.day': return suggestDay()
+      case 'suggest.combo': return suggestCombo(r, question)
       case 'dish.create': {
         // Lấy phần mô tả sau "tạo món …"; còn lại để Gemini tạo công thức trong form
         const request = question.replace(/^\s*(nhờ|giúp tôi|hãy)?\s*(tạo|làm)\s+(giúp\s+(tôi\s+)?)?(món( ăn)?( mới)?|công thức( món)?)\s*/i, '').trim()
@@ -673,13 +764,19 @@ function App() {
       // Có mạng: hỏi Gemini trước. Danh sách món chỉ gồm món không bị chặn theo hồ sơ (Rule Engine đã lọc)
       const dishCatalog = shownLibrary.filter((m) => m.level !== 1).map((m) => `${m.code}|${m.name.replace(/\|/g, '/').slice(0, 80)}|${Math.round(m.kcal)}|${Math.round(m.protein)}|${m.level === 2 ? 'lưu ý' : 'an toàn'}`)
       const bmi = metricsValid ? Number(bmiInfo(profileData.height, profileData.weight).value) : NaN
+      const dietContext = DIETS.filter((d) => dietKeys.includes(d.key)).map((d) => `${d.label} (${d.hint})`).concat(dayDietNote ? [dayDietNote] : [])
       try {
         const reply = await askNutri(history, {
-          allergies, conditions, dayKcal: totals.kcal, dayProtein: totals.protein, dishes: dishCatalog,
+          allergies, conditions, diets: dietContext, dayKcal: totals.kcal, dayProtein: totals.protein, dishes: dishCatalog,
           targetKcal: targetsReady ? targets.kcal : undefined, targetProtein: targetsReady ? targets.protein : undefined,
           bmi: Number.isFinite(bmi) ? bmi : undefined,
         }, (soFar) => setChat([...history, { role: 'model', text: soFar }]))
-        setChat([...history, { role: 'model', text: reply }])
+        // Hỏi combo một bữa và Gemini gợi ý ≥ 2 món → nút xếp cả combo vào bữa đó
+        const codes = [...reply.matchAll(DISH_TOKEN)].map((m) => m[1]).filter((code, i, all) => all.indexOf(code) === i && dishByCode.has(code))
+        if (local?.intent === 'suggest.combo' && codes.length >= 2) {
+          const index = mealIndexFor(local.slot)
+          setChat([...history, { role: 'model', text: reply, action: 'applyMeal', mealPlan: { dayKey, index, names: codes.slice(0, MAX_EXTRA + 1).map((code) => dishByCode.get(code)!.name), label: planMeals[index].type.toLowerCase() } }])
+        } else setChat([...history, { role: 'model', text: reply }])
       } catch (error) {
         // Gemini lỗi (quá tải, mất mạng giữa chừng…): trả lời tại máy nếu hiểu được câu
         const reason = error instanceof Error ? error.message : 'Không kết nối được trợ lý AI.'
@@ -706,12 +803,37 @@ function App() {
     return matchesQuery && matchesCategory
   }).sort((a, b) => byRelevance(foodQuery, b) - byRelevance(foodQuery, a))
 
+  const pickerTarget = libraryTarget ? parseTarget(libraryTarget) : null
+  const pickerMealNames = pickerTarget?.kind === 'main' ? mealNames(scheduledDrops, dayKey, pickerTarget.index) : []
+  const pickerTitle = !pickerTarget ? 'Thêm món'
+    : pickerTarget.kind === 'snack' ? 'Chọn bữa phụ'
+    : pickerTarget.pos === 'add' ? `Thêm món vào ${planMeals[pickerTarget.index].type.toLowerCase()}`
+    : pickerMealNames.length > pickerTarget.pos ? `Đổi ${pickerMealNames[pickerTarget.pos]}` : `Chọn ${planMeals[pickerTarget.index].type.toLowerCase()}`
   const addMeal = (name: string) => {
     const reason = blockedReason(name)
     if (reason) { notify(`Không thể thêm ${name}: ${reason}`); return }
     if (libraryTarget) {
-      setScheduledDrops((current) => ({ ...current, [`${dayKey}-${libraryTarget}`]: name }))
-      notify(`Đã thêm ${name} vào ${libraryTarget.startsWith('main') ? (planMeals[Number(libraryTarget.split('-')[1])]?.type ?? 'bữa').toLowerCase() : 'bữa phụ'}`)
+      const target = parseTarget(libraryTarget)
+      if (target.kind === 'snack') {
+        setScheduledDrops((current) => ({ ...current, [`${dayKey}-snack-${target.index}`]: name }))
+        notify(`Đã thêm ${name} vào bữa phụ`)
+      } else {
+        const label = planMeals[target.index].type.toLowerCase()
+        if (target.pos === 'add') {
+          // Thêm nhiều món vào một bữa: bảng chọn vẫn mở để chọn tiếp
+          if (mealNames(scheduledDrops, dayKey, target.index).length > MAX_EXTRA) { notify(`Một bữa có tối đa ${MAX_EXTRA + 1} món`); return }
+          setMeal(dayKey, target.index, (names) => (names.includes(name) ? names : [...names, name]))
+          notify(`Đã thêm ${name} vào ${label}`)
+          return
+        }
+        const pos = target.pos
+        setMeal(dayKey, target.index, (names) => {
+          const next = [...names]
+          if (pos < next.length) next[pos] = name; else next.push(name)
+          return next.filter((n, i) => next.indexOf(n) === i)
+        })
+        notify(`Đã chọn ${name} cho ${label}`)
+      }
       setShowLibrary(false)
       setLibraryTarget(null)
       return
@@ -816,7 +938,9 @@ function App() {
     if (!mealName) return
     const reason = blockedReason(mealName)
     if (reason) { setDraggedMeal(''); setDropTarget(''); notify(`Không thể xếp ${mealName}: ${reason}`); return }
-    setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: mealName }))
+    // Thả vào bữa chính: thêm món vào bữa đó (một bữa có nhiều món); thả vào bữa phụ: thay món
+    if (slot.startsWith('main')) setMeal(dayKey, Number(slot.split('-')[1]), (names) => (names.includes(mealName) ? names : [...names, mealName].slice(0, MAX_EXTRA + 1)))
+    else setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: mealName }))
     setDraggedMeal('')
     setDropTarget('')
     notify(`Đã xếp ${mealName} vào ${label}`)
@@ -826,10 +950,11 @@ function App() {
     const reason = blockedReason(mealName)
     if (reason) { notify(`Không thể thêm ${mealName}: ${reason}`); return }
     // Ưu tiên bữa chính người dùng đã để trống, rồi tới bữa phụ còn trống
-    const emptyMain = planMeals.findIndex((_, i) => scheduledDrops[`${dayKey}-main-${i}`] === '')
+    const emptyMain = planMeals.findIndex((_, i) => mealNames(scheduledDrops, dayKey, i).length === 0)
     const firstEmptySnack = ['snack-0', 'snack-1'].find((slot) => !scheduledDrops[`${dayKey}-${slot}`])
     const slot = emptyMain >= 0 ? `main-${emptyMain}` : firstEmptySnack || 'snack-0'
-    setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: mealName }))
+    if (emptyMain >= 0) setMeal(dayKey, emptyMain, () => [mealName])
+    else setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: mealName }))
     notify(`Đã thêm nhanh ${mealName} vào ${emptyMain >= 0 ? planMeals[emptyMain].type.toLowerCase() : 'bữa phụ'}`)
   }
 
@@ -939,9 +1064,17 @@ function App() {
 
   // ---------- Chia sẻ & đi chợ ----------
   const weekMenu = (): SharedMenu => {
-    const menuDays = days.map((day) => ({ label: `${day.label} ${dm(day)}`, dishes: mealsOfDay(day.key).map((m) => m.food?.code ?? '') }))
+    // Mỗi ô (sáng, phụ, trưa, phụ, tối) một mục; bữa nhiều món nối mã bằng "+"
+    const menuDays = days.map((day) => ({
+      label: `${day.label} ${dm(day)}`,
+      dishes: planMeals.flatMap((_, index) => {
+        const main = mealNames(scheduledDrops, day.key, index).map((name) => mealFood(name, index)?.code).filter(Boolean).join('+')
+        const snack = scheduledDrops[`${day.key}-snack-${index}`]
+        return index < planMeals.length - 1 ? [main, (snack && foodByName(snack)?.code) || ''] : [main]
+      }),
+    }))
     // Món tự tạo: gửi kèm thông tin món (không kèm ảnh, công thức) để người nhận xem được
-    const custom = [...new Set(menuDays.flatMap((d) => d.dishes).filter(isUserDish))].map((code) => dishByCode.get(code)).filter((d): d is Dish => Boolean(d))
+    const custom = [...new Set(menuDays.flatMap((d) => d.dishes.flatMap((e) => e.split('+'))).filter(isUserDish))].map((code) => dishByCode.get(code)).filter((d): d is Dish => Boolean(d))
       .map(({ code, name, categories, portionG, nutrition, allergens, tags }) => ({ code, name, categories, portionG, nutrition, allergens, tags }))
     return { title: `Thực đơn tuần ${dm(days[0])}–${dm(days[6])}`, days: menuDays, ...(custom.length ? { custom } : {}) }
   }
@@ -994,14 +1127,17 @@ function App() {
       try { await write(imported.map((put) => ({ store: 'dishes' as const, put }))); await refreshUserData() } catch { notify('Không lưu được món tự tạo trong thực đơn này') }
     }
     const slots = ['main-0', 'snack-0', 'main-1', 'snack-1', 'main-2']
-    const next = { ...scheduledDrops }
+    let next = { ...scheduledDrops }
     sharedMenu.days.forEach((day, index) => {
       const key = days[index]?.key
       if (!key) return
-      day.dishes.forEach((code, i) => {
-        const name = nameOf.get(code) ?? dishByCode.get(code)?.name
-        if (name && slots[i]) next[`${key}-${slots[i]}`] = name
-        else if (slots[i]) delete next[`${key}-${slots[i]}`]
+      day.dishes.forEach((entry, i) => {
+        const slot = slots[i]
+        if (!slot) return
+        const names = entry.split('+').map((code) => nameOf.get(code) ?? dishByCode.get(code)?.name).filter((n): n is string => Boolean(n))
+        if (slot.startsWith('main')) next = withMeal(next, key, Number(slot.split('-')[1]), names)
+        else if (names[0]) next[`${key}-${slot}`] = names[0]
+        else delete next[`${key}-${slot}`]
       })
     })
     setScheduledDrops(next)
@@ -1118,7 +1254,7 @@ function App() {
                 </div>
                 {chat.map((turn, index) => turn.role === 'user'
                   ? <div className="meal-user-bubble" key={index}>{turn.text}</div>
-                  : <div className="assistant-bubble short" key={index}>{renderReply(turn)}{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.action === 'applyDay' && turn.plan && <button className="chat-action" onClick={() => applyDayPlan(turn.plan!)}><Icon name="check" size={14} /> Áp dụng vào thực đơn</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
+                  : <div className="assistant-bubble short" key={index}>{renderReply(turn)}{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.action === 'applyDay' && turn.plan && <button className="chat-action" onClick={() => applyDayPlan(turn.plan!)}><Icon name="check" size={14} /> Áp dụng vào thực đơn</button>}{turn.action === 'applyMeal' && turn.mealPlan && <button className="chat-action" onClick={() => applyMealPlan(turn.mealPlan!)}><Icon name="check" size={14} /> Xếp combo vào {turn.mealPlan.label}</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
                 {chatBusy && chat[chat.length - 1]?.role === 'user' && <div className="assistant-bubble short"><p>Nutri đang trả lời…</p></div>}
                 {chat.length === 0 && (
                   <div className="meal-quick-prompts">
@@ -1140,38 +1276,50 @@ function App() {
                 </div>
                 <button onClick={() => setWeekOffset((current) => current + 1)} aria-label="Tuần sau"><Icon name="chevron" size={15} /></button>
               </div>
+              {dayDietNote && <p className="diet-day-note"><Icon name="leaf" size={15} /> {dayDietNote}</p>}
               {mealView === 'day' ? (
                 <div className="day-plan" style={{ paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 }}>
                   {planMeals.map((meal, index) => {
-                    const dropped = scheduledDrops[`${dayKey}-main-${index}`]
-                    const food = dropped === '' ? undefined : (dropped && foodByName(dropped)) || foodFromBase(meal)
+                    const names = mealNames(scheduledDrops, dayKey, index)
+                    const foods = names.map((name) => mealFood(name, index)).filter((f): f is Food => Boolean(f))
+                    const mealLabel = meal.type.toLowerCase()
                     const snackName = scheduledDrops[`${dayKey}-snack-${index}`]
                     const snack = snackName ? foodByName(snackName) : undefined
                     const dropProps = {
                       onDragOver: (event: DragEvent) => event.preventDefault(),
                       onDragEnter: () => setDropTarget(`main-${index}`),
-                      onDragLeave: () => setDropTarget(''),
-                      onDrop: (event: DragEvent) => handleMealDrop(event, `main-${index}`, meal.type),
+                      onDragLeave: (event: DragEvent) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropTarget('') },
+                      onDrop: (event: DragEvent) => handleMealDrop(event, `main-${index}`, mealLabel),
                     }
-                    const pickFor = () => { closeHover(); setLibraryTarget(`main-${index}`); setShowLibrary(true) }
+                    const openPicker = (target: string) => { closeHover(); setLibraryTarget(target); setShowLibrary(true) }
+                    const mealKcal = foods.reduce((sum, f) => sum + f.kcal, 0)
                     return (
                       <div className="meal-slot-group" key={meal.type}>
-                        {food ? (
-                          <article className={`plan-meal ${food.safe ? '' : 'warn'} ${dropTarget === `main-${index}` ? 'drag-over' : ''}`} {...dropProps} {...foodHover(food)}>
-                            <div className="plan-time"><strong>{meal.slotTime}</strong><span>{meal.type}</span></div>
-                            <img src={food.image} alt="" />
-                            <h3>{food.name}</h3>
-                            {!food.safe && <span className={badgeClass(food.level)}>{LEVEL_LABEL[food.level]}</span>}
-                            <div className="plan-meal-actions">
-                              <button aria-label={`Đổi món ${meal.type.toLowerCase()}`} title="Đổi món" onClick={(event) => { event.stopPropagation(); pickFor() }}><Icon name="edit" size={16} /></button>
-                              <button aria-label={`Bỏ ${food.name} khỏi ${meal.type.toLowerCase()}`} title="Bỏ món" onClick={(event) => { event.stopPropagation(); closeHover(); setScheduledDrops((current) => ({ ...current, [`${dayKey}-main-${index}`]: '' })); notify(`Đã bỏ ${food.name} khỏi ${meal.type.toLowerCase()}`) }}><Icon name="close" size={16} /></button>
+                        {foods.length ? (
+                          <article className={`meal-block ${foods.some((f) => !f.safe) ? 'warn' : ''} ${dropTarget === `main-${index}` ? 'drag-over' : ''}`} {...dropProps} aria-label={`${meal.type}: ${foods.map((f) => f.name).join(', ')}`}>
+                            <div className="plan-time"><strong>{meal.slotTime}</strong><span>{meal.type}</span>{foods.length > 1 && <small>{fmt(mealKcal)} kcal</small>}</div>
+                            <div className="meal-dishes">
+                              {foods.map((food, pos) => (
+                                <div className={`meal-dish ${pos === 0 ? 'first' : ''}`} key={`${food.name}-${pos}`} {...foodHover(food)}>
+                                  <img src={food.image} alt="" />
+                                  <div className="meal-dish-text">
+                                    <h3>{food.name}</h3>
+                                    <p>{food.kcal} kcal · đạm {food.protein}g{!food.safe && <span className={badgeClass(food.level)}>{LEVEL_LABEL[food.level]}</span>}</p>
+                                  </div>
+                                  <div className="plan-meal-actions">
+                                    <button aria-label={`Đổi ${food.name} trong ${mealLabel}`} title="Đổi món" onClick={(event) => { event.stopPropagation(); openPicker(`main-${index}@${pos}`) }}><Icon name="edit" size={16} /></button>
+                                    <button aria-label={`Bỏ ${food.name} khỏi ${mealLabel}`} title="Bỏ món" onClick={(event) => { event.stopPropagation(); closeHover(); setMeal(dayKey, index, (list) => list.filter((_, i) => i !== pos)); notify(`Đã bỏ ${food.name} khỏi ${mealLabel}`) }}><Icon name="close" size={16} /></button>
+                                  </div>
+                                </div>
+                              ))}
+                              {foods.length <= MAX_EXTRA && <button className="meal-add-dish" onClick={() => openPicker(`main-${index}@+`)}><Icon name="plus" size={15} /> Thêm món vào {mealLabel}</button>}
                             </div>
-                            {dropTarget === `main-${index}` && <div className="drop-hint">Thả để thay món</div>}
+                            {dropTarget === `main-${index}` && <div className="drop-hint">Thả để thêm vào {mealLabel}</div>}
                           </article>
                         ) : (
-                          <button className={`plan-meal empty ${dropTarget === `main-${index}` ? 'drag-over' : ''}`} {...dropProps} onClick={pickFor}>
+                          <button className={`plan-meal empty ${dropTarget === `main-${index}` ? 'drag-over' : ''}`} {...dropProps} onClick={() => openPicker(`main-${index}@0`)}>
                             <div className="plan-time"><strong>{meal.slotTime}</strong><span>{meal.type}</span></div>
-                            <span className="plan-empty"><Icon name="plus" size={18} /> Thêm món {meal.type.toLowerCase()}</span>
+                            <span className="plan-empty"><Icon name="plus" size={18} /> Thêm món {mealLabel}</span>
                           </button>
                         )}
                         {index < planMeals.length - 1 && (
@@ -1466,6 +1614,24 @@ function App() {
                   </div>}
                   <label className="medicine-field"><span className="field-label"><Icon name="pill" size={14} /> Thuốc đang dùng</span><input disabled={!profileEditing} value={profileData.medicine} onChange={(e) => setProfileData({ ...profileData, medicine: e.target.value })} placeholder="VD: Metformin, Warfarin. Bỏ trống nếu không dùng" /></label>
                 </article>
+                <article className="panel profile-section">
+                  <h2 className="titled"><span className="title-icon green"><Icon name="leaf" size={17} /></span>Chế độ ăn & tôn giáo</h2>
+                  <p className="field-note">Chọn nếu bạn ăn chay hoặc theo luật ăn uống của tôn giáo. Món không hợp sẽ bị chặn hoặc có lưu ý, giống dị ứng.</p>
+                  <div className="health-options diet-options">{DIETS.map((d) => {
+                    const on = dietKeys.includes(d.key)
+                    return <button disabled={!profileEditing} aria-pressed={on} className={on ? 'selected' : ''} title={d.hint} onClick={() => {
+                      let next = on ? dietKeys.filter((k) => k !== d.key) : [...dietKeys, d.key]
+                      // Thuần chay và chay có trứng sữa loại trừ nhau
+                      if (!on && d.key === 'thuan_chay') next = next.filter((k) => k !== 'chay_trung_sua')
+                      if (!on && d.key === 'chay_trung_sua') next = next.filter((k) => k !== 'thuan_chay')
+                      setProfileData({ ...profileData, diets: next.join(',') })
+                    }} key={d.key}>{d.label}</button>
+                  })}</div>
+                  {dietKeys.length > 0 && <ul className="diet-hints">{DIETS.filter((d) => dietKeys.includes(d.key)).map((d) => <li key={d.key}><strong>{d.label}:</strong> {d.hint}.</li>)}</ul>}
+                  {dietKeys.includes('chay_am_lich') && <label className="diet-lunar">Ngày chay mỗi tháng âm lịch<select disabled={!profileEditing} value={profileData.lunarPlan || '2'} onChange={(e) => setProfileData({ ...profileData, lunarPlan: e.target.value })}>{Object.entries(LUNAR_PLANS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select>
+                    <small>Hôm nay {(() => { const l = toLunar(new Date()); return `${l.day}/${l.month}${l.leap ? ' (nhuận)' : ''}` })()} âm lịch{isLunarFastDay(new Date(), profileData.lunarPlan || '2') ? ' — là ngày chay' : ''}.</small>
+                  </label>}
+                </article>
               </div>
 
               <aside className="panel profile-aside">
@@ -1473,6 +1639,7 @@ function App() {
                 <dl>
                   <div><dt>Calo mỗi ngày</dt><dd>{tgt(targets.kcal, ' kcal')}</dd></div>
                   <div><dt>Bệnh lý</dt><dd>{conditions.length ? conditions.join(', ') : 'Không'}</dd></div>
+                  <div><dt>Chế độ ăn</dt><dd>{dietKeys.length ? DIETS.filter((d) => dietKeys.includes(d.key)).map((d) => d.label).join(', ') : 'Không'}</dd></div>
                   <div><dt>Dị ứng</dt><dd>{[...allergies, ...customAllergyTerms].length ? [...allergies, ...customAllergyTerms].join(', ') : 'Không'}</dd></div>
                   {profileData.pregnancy !== 'Không áp dụng' && <div><dt>Thai kỳ</dt><dd>{profileData.pregnancy} · {profileData.pregnancyTime} {profileData.pregnancy === 'Đang mang thai' ? 'tuần' : 'tháng'}</dd></div>}
                 </dl>
@@ -1550,7 +1717,7 @@ function App() {
             </div>
             {chat.map((turn, index) => turn.role === 'user'
               ? <div className="user-message" key={index}>{turn.text}</div>
-              : <div className="bot-message" key={index}>{renderReply(turn)}{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.action === 'applyDay' && turn.plan && <button className="chat-action" onClick={() => applyDayPlan(turn.plan!)}><Icon name="check" size={14} /> Áp dụng vào thực đơn</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
+              : <div className="bot-message" key={index}>{renderReply(turn)}{turn.action === 'pdf' && <button className="chat-action" onClick={exportShopping}><Icon name="download" size={14} /> Mở danh sách đi chợ</button>}{turn.action === 'goal' && <button className="chat-action" onClick={openGoal}><Icon name="target" size={14} /> Mở Lộ trình</button>}{turn.action === 'applyDay' && turn.plan && <button className="chat-action" onClick={() => applyDayPlan(turn.plan!)}><Icon name="check" size={14} /> Áp dụng vào thực đơn</button>}{turn.action === 'applyMeal' && turn.mealPlan && <button className="chat-action" onClick={() => applyMealPlan(turn.mealPlan!)}><Icon name="check" size={14} /> Xếp combo vào {turn.mealPlan.label}</button>}{turn.local && <small className="chat-source">Xử lý trên máy</small>}</div>)}
             {chatBusy && chat[chat.length - 1]?.role === 'user' && <div className="bot-message"><p>Nutri đang trả lời…</p></div>}
             <div className="quick-actions">
               <button onClick={() => quickAsk('Gợi ý món phù hợp hồ sơ')}><Icon name="spark" size={15} /> Gợi ý món phù hợp</button>
@@ -1600,7 +1767,7 @@ function App() {
         <div className="library-backdrop" onMouseDown={() => setShowLibrary(false)}>
           <section className="food-library" onMouseDown={(e) => e.stopPropagation()}>
             <header className="library-head">
-              <h2>{libraryTarget ? `Chọn ${libraryTarget.startsWith('main') ? (planMeals[Number(libraryTarget.split('-')[1])]?.type ?? 'món').toLowerCase() : 'bữa phụ'}` : 'Thêm món'} · {days[activeDay].label}, {dm(days[activeDay])}</h2>
+              <h2>{pickerTitle} · {days[activeDay].label}, {dm(days[activeDay])}</h2>
               <button className="modal-close" onClick={() => setShowLibrary(false)} aria-label="Đóng"><Icon name="close" /></button>
             </header>
             <div className="library-tools">
@@ -1613,7 +1780,7 @@ function App() {
             </div>
             <div className="food-grid">
               {filteredMeals.map((meal) => {
-                const isAdded = addedMeals.includes(meal.name)
+                const isAdded = pickerTarget?.kind === 'main' && pickerTarget.pos === 'add' ? pickerMealNames.includes(meal.name) : !libraryTarget && addedMeals.includes(meal.name)
                 return (
                   <article className="food-card" key={meal.name} {...foodHover(foodByName(meal.name))}>
                     <div className="food-photo">
@@ -1629,7 +1796,7 @@ function App() {
                         </p>
                       </div>
                       <button disabled={isAdded} className={isAdded ? 'added-button' : 'add-food-button'} onClick={() => addMeal(meal.name)}>
-                        {isAdded ? 'Đã thêm' : libraryTarget ? 'Chọn' : 'Thêm'}
+                        {isAdded ? 'Đã thêm' : libraryTarget && !(pickerTarget?.kind === 'main' && pickerTarget.pos === 'add') ? 'Chọn' : 'Thêm'}
                       </button>
                     </div>
                   </article>
@@ -1637,6 +1804,10 @@ function App() {
               })}
               {filteredMeals.length === 0 && <div className="empty-food"><Icon name="bowl" size={30} /><strong>Không tìm thấy món phù hợp</strong><span>Thử từ khóa hoặc nhóm bữa ăn khác.</span></div>}
             </div>
+            {pickerTarget?.kind === 'main' && pickerTarget.pos === 'add' && <footer className="library-foot">
+              <span>{planMeals[pickerTarget.index].type}: {pickerMealNames.length} món · {fmt(sumFoods(pickerMealNames.map((n) => mealFood(n, pickerTarget.index)).filter((f): f is Food => Boolean(f))).kcal)} kcal</span>
+              <button className="primary-button" onClick={() => { setShowLibrary(false); setLibraryTarget(null) }}>Xong</button>
+            </footer>}
             {!libraryTarget && <footer className="library-foot">
               <span>{addedMeals.length} món đã chọn</span>
               <button className="primary-button" onClick={() => { setShowLibrary(false); notify(`Đã cập nhật thực đơn với ${addedMeals.length} món mới`) }}>Hoàn tất</button>
@@ -1699,7 +1870,7 @@ function App() {
             <p>Nhãn cảnh báo được tính theo hồ sơ sức khỏe trên máy của bạn.</p>
             <div className="shared-days">
               {sharedMenu.days.map((day) => {
-                const foods = day.dishes.map((code) => (code ? sharedMeal(code) : undefined)).filter((m): m is NonNullable<typeof m> => Boolean(m))
+                const foods = day.dishes.flatMap((entry) => entry.split('+')).map((code) => (code ? sharedMeal(code) : undefined)).filter((m): m is NonNullable<typeof m> => Boolean(m))
                 return (
                   <article key={day.label}>
                     <header><strong>{day.label}</strong><span>{fmt(foods.reduce((sum, f) => sum + f.kcal, 0))} kcal</span></header>

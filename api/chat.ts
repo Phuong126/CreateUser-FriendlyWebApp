@@ -10,7 +10,7 @@
 type Turn = { role: 'user' | 'model'; text: string }
 type ChatBody = {
   messages: Turn[]
-  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dayProtein?: number; targetProtein?: number; bmi?: number; dishes?: string[] }
+  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dayProtein?: number; targetProtein?: number; bmi?: number; dishes?: string[]; diets?: string[] }
 }
 
 const MAX_MESSAGES = 12
@@ -37,7 +37,8 @@ const SYSTEM_PROMPT = `Bạn là Nutri, trợ lý dinh dưỡng của web NutriM
 const DISH_RULES = `
 Khi gợi ý món ăn cụ thể:
 - CHỈ chọn món trong DANH SÁCH MÓN bên dưới (đã lọc theo hồ sơ sức khỏe của người dùng). Không bịa món ngoài danh sách.
-- Viết tên món rồi ghi mã trong ngoặc vuông kép ngay sau, ví dụ: Cháo gà [[M004]]. Tối đa 4 món mỗi câu trả lời.
+- Viết tên món rồi ghi mã trong ngoặc vuông kép ngay sau, ví dụ: Cháo gà [[M004]]. Tối đa 6 món mỗi câu trả lời.
+- Một bữa có thể gồm nhiều món. Khi người dùng xin "combo", "mâm cơm" hay bữa có tráng miệng: gợi ý MỘT bữa đủ món, VD cơm + món mặn + canh hoặc rau + tráng miệng (bữa sáng: một món chính + tráng miệng); tráng miệng chọn trái cây hoặc sữa chua trong danh sách (đúng loại người dùng muốn); nêu tổng kcal ước tính của bữa.
 - Món đánh dấu "lưu ý" chỉ gợi ý khi thật phù hợp, và nói ngắn gọn điều cần lưu ý.
 - Có thể nêu nguyên tắc chung (VD: ưu tiên rau, đạm nạc), nhưng ví dụ món phải lấy từ danh sách.
 DANH SÁCH MÓN (mã | tên | kcal/phần | đạm g | trạng thái):`
@@ -62,6 +63,7 @@ function parseBody(raw: unknown): ChatBody | null {
     const c = context as Record<string, unknown>
     if (c.allergies !== undefined && !isStrList(c.allergies)) return null
     if (c.conditions !== undefined && !isStrList(c.conditions)) return null
+    if (c.diets !== undefined && !isStrList(c.diets)) return null
     if (c.dayKcal !== undefined && !isNum(c.dayKcal)) return null
     if (c.targetKcal !== undefined && !isNum(c.targetKcal)) return null
     for (const k of ['dayProtein', 'targetProtein', 'bmi']) if (c[k] !== undefined && !isNum(c[k])) return null
@@ -301,6 +303,7 @@ export async function POST(request: Request) {
   const contextLines = [
     c.allergies?.length ? `Dị ứng: ${c.allergies.join(', ')}` : '',
     c.conditions?.length ? `Bệnh lý nền: ${c.conditions.join(', ')}` : '',
+    c.diets?.length ? `Chế độ ăn / tôn giáo (luôn tuân theo): ${c.diets.join('; ')}` : '',
     c.dayKcal !== undefined ? `Calo thực đơn hôm nay: ${Math.round(c.dayKcal)} kcal` : '',
     c.targetKcal !== undefined ? `Mục tiêu calo: ${Math.round(c.targetKcal)} kcal/ngày` : '',
     c.dayProtein !== undefined ? `Đạm thực đơn hôm nay: ${Math.round(c.dayProtein)} g` : '',

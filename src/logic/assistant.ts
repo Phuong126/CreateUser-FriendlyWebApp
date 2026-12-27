@@ -14,7 +14,7 @@ export type Intent =
   | 'menu.share' | 'menu.pdf' | 'goal.open'
   | 'info.kcal' | 'info.protein' | 'info.bmi'
   | 'dish.add' | 'dish.info' | 'dish.remove' | 'dish.create'
-  | 'suggest.protein' | 'suggest.lowcal' | 'suggest.vegan' | 'suggest.safe' | 'suggest.day'
+  | 'suggest.protein' | 'suggest.lowcal' | 'suggest.vegan' | 'suggest.safe' | 'suggest.day' | 'suggest.combo'
   | 'consult'
 
 export type Slot = 'main-0' | 'main-1' | 'main-2' | 'snack-0' | 'snack-1'
@@ -57,6 +57,7 @@ const CORPUS: Record<Intent, string[]> = {
   'suggest.lowcal': ['gợi ý món ít calo', 'món nào ít kcal', 'món ăn kiêng nhẹ', 'món giảm cân'],
   'suggest.vegan': ['gợi ý món chay', 'món thuần chay', 'hôm nay ăn chay', 'món không có thịt'],
   'suggest.day': ['gợi ý thực đơn', 'gợi ý thực đơn hôm nay', 'lên thực đơn cho tôi', 'gợi ý thực đơn cả ngày', 'xếp thực đơn hôm nay giúp tôi', 'tạo thực đơn tự động', 'gợi ý bữa sáng trưa tối', 'lập thực đơn ngày mai', 'ngày mai nên ăn gì', 'mai ăn gì', 'ngày mai ăn gì', 'ngày mai tôi nên ăn gì', 'mai nên ăn món gì'],
+  'suggest.combo': ['gợi ý combo', 'gợi ý combo bữa trưa', 'combo bữa tối', 'gợi ý combo bữa sáng có tráng miệng', 'bữa trưa có tráng miệng', 'gợi ý bữa trưa kèm trái cây', 'combo bữa tối kèm sữa chua', 'gợi ý mâm cơm bữa tối', 'lên combo bữa trưa', 'gợi ý một bữa đầy đủ', 'bữa tối ăn gì kèm tráng miệng', 'gợi ý tráng miệng', 'ăn gì tráng miệng', 'combo có hoa quả', 'bữa sáng kèm sữa chua'],
   'suggest.safe': ['gợi ý', 'gợi ý món', 'gợi ý cho tôi', 'gợi ý món ăn', 'có món nào ngon', 'hôm nay ăn gì', 'ăn gì bây giờ', 'món nào an toàn cho tôi', 'gợi ý món phù hợp hồ sơ', 'món ăn tốt cho tôi', 'đổi bữa tối ít natri', 'gợi ý món thay thế'],
   // Câu tư vấn chuyên sâu → luôn chuyển lên Gemini
   consult: [
@@ -83,6 +84,11 @@ function findDish(text: string, dishes: Dish[]): Dish | undefined {
     if (name.length >= 3 && t.includes(` ${name} `.replace(/\s+/g, ' ')) && (!best || name.length > fold(best.name).length)) best = d
   }
   if (best) return best
+  // Gọi tắt theo phần đầu tên ("sữa chua" → Sữa chua không đường): chọn món tên ngắn nhất bắt đầu bằng cụm đó
+  const short = dishes
+    .filter((d) => { const words = fold(d.name.replace(/\(.*?\)/g, '')).split(' '); return words.length > 2 && t.includes(` ${words.slice(0, 2).join(' ')} `) })
+    .sort((a, b) => a.name.length - b.name.length)[0]
+  if (short) return short
   // Thử khớp không cần ranh giới từ (VD "phởbò" hiếm gặp) — chỉ với tên dài
   return dishes.find((d) => fold(d.name).length >= 6 && t.includes(fold(d.name)))
 }
@@ -128,6 +134,10 @@ export async function createAssistant(dishes: Dish[]) {
     if (/^(nho |giup toi |hay )?(tao|lam) (giup (toi )?)?(mon|cong thuc)\b/.test(fold(text))) return { intent: 'dish.create', score: 1, dish: undefined, slot }
     // "thêm/xếp <tên món> …" có tên món rõ ràng → xếp món, kể cả khi mô hình chưa chắc
     if (dish && /^(them|xep|cho|bo sung)\b/.test(fold(text)) && intent !== 'dish.info') return { intent: 'dish.add', score: Math.max(score, 0.8), dish, slot }
+    // "bỏ/xóa <tên món> khỏi bữa…" → bỏ đúng món đó
+    if (dish && /^(bo|xoa|loai|bot)\b/.test(fold(text)) && !/^bo sung\b/.test(fold(text))) return { intent: 'dish.remove', score: Math.max(score, 0.8), dish, slot }
+    // "combo", "tráng miệng", "mâm cơm" → gợi ý cả bữa nhiều món
+    if (/\bcombo\b|trang mieng|mam com|bua day du/.test(fold(text)) && !/^(them|xep|bo|xoa)\b/.test(fold(text))) return { intent: 'suggest.combo', score: Math.max(score, 0.9), dish, slot }
     if (!intent || intent === 'consult' || score < THRESHOLD) return { intent: null, score, dish, slot }
     return { intent, score, dish, slot }
   }
