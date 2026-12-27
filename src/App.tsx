@@ -1,4 +1,4 @@
-import { DragEvent, FocusEvent, FormEvent, MouseEvent, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { DragEvent, FocusEvent, FormEvent, MouseEvent, PointerEvent, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COOKING_TAGS, DISH_CATEGORIES, allergens as allergenList, autoCategories, conditions as conditionList, deriveDish, dishes, drugCodesFromText, ingredientByCode, isUserDish, setUserCatalog, type Dish, type Ingredient } from './data'
 import { ACTIVITY_LEVELS, MIN_KCAL, ageFrom, bmiAsian, bmr, isValidHeight, isValidWeight, palOf, planGoal, tdee, type GoalType, type Sex } from './logic/nutrition'
 import { SHARE_PARAM, decodeShare, printShoppingList, shareUrl, shoppingList, type SharedMenu } from './logic/menu'
@@ -423,14 +423,15 @@ function App() {
 
   // Hiện thẻ chi tiết khi rê chuột / focus bàn phím vào một món ăn
   const foodHover = (food: Food | undefined) => food ? {
-    onMouseEnter: (event: MouseEvent<HTMLElement>) => {
-      if (draggedMeal) return
+    // Chỉ chuột mới mở thẻ chi tiết khi rê; trên iPhone chạm không mở (thẻ che danh sách)
+    onPointerEnter: (event: PointerEvent<HTMLElement>) => {
+      if (draggedMeal || event.pointerType !== 'mouse') return
       const target = event.currentTarget
       window.clearTimeout(hoverTimer.current)
       hoverTimer.current = window.setTimeout(() => setHover({ food, rect: anchorRect(target) }), 180)
     },
-    onMouseLeave: closeHover,
-    onFocus: (event: FocusEvent<HTMLElement>) => setHover({ food, rect: anchorRect(event.currentTarget) }),
+    onPointerLeave: closeHover,
+    onFocus: (event: FocusEvent<HTMLElement>) => { if (event.currentTarget.matches(':focus-visible')) setHover({ food, rect: anchorRect(event.currentTarget) }) },
     onBlur: closeHover,
     tabIndex: 0,
   } : {}
@@ -1595,7 +1596,7 @@ function App() {
               <button className="modal-close" onClick={() => setShowLibrary(false)} aria-label="Đóng"><Icon name="close" /></button>
             </header>
             <div className="library-tools">
-              <label className="food-search"><Icon name="search" size={18} /><input autoFocus value={foodQuery} onChange={(e) => setFoodQuery(e.target.value)} placeholder="Tìm món…" aria-label="Tìm món ăn" /></label>
+              <label className="food-search"><Icon name="search" size={18} /><input autoFocus={!window.matchMedia('(pointer: coarse)').matches} enterKeyHint="search" value={foodQuery} onChange={(e) => setFoodQuery(e.target.value)} placeholder="Tìm món…" aria-label="Tìm món ăn" /></label>
             </div>
             <div className="category-pills">
               {['Tất cả', 'Thịt heo', 'Thịt bò', 'Thịt gà', 'Thịt vịt', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((category) => (
@@ -1612,7 +1613,13 @@ function App() {
                       {!meal.safe && <span className={badgeClass(meal.level)}>{LEVEL_LABEL[meal.level]}</span>}
                     </div>
                     <div className="food-info">
-                      <h3>{meal.name}</h3>
+                      <div className="food-info-text">
+                        <h3>{meal.name}</h3>
+                        <p className="food-info-meta">
+                          <span>{meal.kcal} kcal · {meal.protein} g đạm</span>
+                          {!meal.safe && <span className={`food-info-level level-${meal.level}`}>{LEVEL_LABEL[meal.level]}</span>}
+                        </p>
+                      </div>
                       <button disabled={isAdded} className={isAdded ? 'added-button' : 'add-food-button'} onClick={() => addMeal(meal.name)}>
                         {isAdded ? 'Đã thêm' : libraryTarget ? 'Chọn' : 'Thêm'}
                       </button>
