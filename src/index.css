@@ -1297,3 +1297,12 @@ ul.food-popover-warn { padding-left: 26px; display: grid; gap: 4px; }
   .meal-add-dish { margin: 0 8px 8px 10px; min-height: 44px; }
   .meal-slot-group > .snack-dropzone { margin-left: 0; }
 }
+
+/* Chế độ ăn & tôn giáo */
+.diet-options { margin-top: 10px; }
+.diet-hints { margin: 12px 0 0; padding: 10px 14px 10px 30px; border-radius: 10px; background: #f4f8f5; color: #4d5b53; font-size: 13.5px; line-height: 1.55; }
+.diet-hints strong { color: var(--c-text, #1f2a24); font-weight: 600; }
+.diet-lunar { margin-top: 12px; display: grid; gap: 6px; max-width: 420px; color: #4d5b53; font-size: 14px; font-weight: 600; }
+.diet-lunar small { color: var(--c-muted, #6f7b74); font-size: 12.5px; font-weight: 500; }
+.diet-day-note { margin: 0 0 10px; padding: 9px 12px; display: flex; align-items: flex-start; gap: 8px; border-radius: 10px; background: #fff6e8; color: #85561a; font-size: 13.5px; line-height: 1.45; }
+.diet-day-note svg { flex: none; margin-top: 2px; }

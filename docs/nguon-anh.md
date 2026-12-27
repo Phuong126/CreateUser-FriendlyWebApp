@@ -50,3 +50,4 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M098 | Cam | [Ambersweet oranges.jpg](https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg) |
 | M099 | Ổi | [Guava ID.jpg](https://commons.wikimedia.org/wiki/File:Guava_ID.jpg) |
 | M100 | Thanh long | [Pitaya cross section ed2.jpg](https://commons.wikimedia.org/wiki/File:Pitaya_cross_section_ed2.jpg) |
+| M101 | Cơm trắng | [A bowl of rice.jpg](https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg) |

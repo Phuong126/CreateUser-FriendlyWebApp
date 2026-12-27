@@ -10,7 +10,7 @@
 type Turn = { role: 'user' | 'model'; text: string }
 type ChatBody = {
   messages: Turn[]
-  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dayProtein?: number; targetProtein?: number; bmi?: number; dishes?: string[] }
+  context?: { allergies?: string[]; conditions?: string[]; dayKcal?: number; targetKcal?: number; dayProtein?: number; targetProtein?: number; bmi?: number; dishes?: string[]; diets?: string[] }
 }
 
 const MAX_MESSAGES = 12
@@ -63,6 +63,7 @@ function parseBody(raw: unknown): ChatBody | null {
     const c = context as Record<string, unknown>
     if (c.allergies !== undefined && !isStrList(c.allergies)) return null
     if (c.conditions !== undefined && !isStrList(c.conditions)) return null
+    if (c.diets !== undefined && !isStrList(c.diets)) return null
     if (c.dayKcal !== undefined && !isNum(c.dayKcal)) return null
     if (c.targetKcal !== undefined && !isNum(c.targetKcal)) return null
     for (const k of ['dayProtein', 'targetProtein', 'bmi']) if (c[k] !== undefined && !isNum(c[k])) return null
@@ -302,6 +303,7 @@ export async function POST(request: Request) {
   const contextLines = [
     c.allergies?.length ? `Dị ứng: ${c.allergies.join(', ')}` : '',
     c.conditions?.length ? `Bệnh lý nền: ${c.conditions.join(', ')}` : '',
+    c.diets?.length ? `Chế độ ăn / tôn giáo (luôn tuân theo): ${c.diets.join('; ')}` : '',
     c.dayKcal !== undefined ? `Calo thực đơn hôm nay: ${Math.round(c.dayKcal)} kcal` : '',
     c.targetKcal !== undefined ? `Mục tiêu calo: ${Math.round(c.targetKcal)} kcal/ngày` : '',
     c.dayProtein !== undefined ? `Đạm thực đơn hôm nay: ${Math.round(c.dayProtein)} g` : '',

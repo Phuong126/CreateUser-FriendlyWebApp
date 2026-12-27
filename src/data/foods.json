@@ -4435,5 +4435,34 @@
     "grams": 200
    }
   ]
+ },
+ {
+  "code": "M101",
+  "name": "Cơm trắng",
+  "categories": [
+   "Ngũ cốc",
+   "Thuần chay"
+  ],
+  "portionG": 70,
+  "nutrition": {
+   "kcal": 241,
+   "protein_g": 5.5,
+   "carb_g": 53.2,
+   "fat_g": 0.7,
+   "chat_xo_g": 0.3,
+   "duong_g": 0,
+   "natri_mg": 3.5,
+   "kali_mg": 70
+  },
+  "cookMinutes": 30,
+  "allergens": [],
+  "tags": [],
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_bowl_of_rice.jpg?width=800",
+  "recipe": [
+   {
+    "ingredient": "NL010",
+    "grams": 70
+   }
+  ]
  }
 ]

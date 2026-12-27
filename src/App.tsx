@@ -7,6 +7,8 @@ import { askNutri, chatAvailable, type ChatTurn } from './api/chat'
 import type { Interpret, Interpretation } from './logic/assistant'
 import { Icon } from './components/Icon'
 import { foldVi, matchesSearch, searchScore } from './logic/text'
+import { DIETS, LUNAR_PLANS, dietWarnings, dishSources, isLunarFastDay, type DietKey } from './logic/diet'
+import { toLunar } from './logic/lunar'
 import { MEAL_SHARE, buildCombo, dessertFrom, roleOf, type ComboItem } from './logic/combo'
 import { DishEditor, type DishSaveResult } from './components/DishEditor'
 import { clearUserData, compressImage, exportBackup, importBackup, loadUserData, saveHidden, saveImage, write } from './storage/userData'
@@ -121,6 +123,7 @@ const defaultProfile = {
   name: '', birth: '', gender: '', phone: '',
   height: '', weight: '', activity: 'Vận động nhẹ', goal: 'Giữ cân',
   targetWeight: '', goalDays: '90', medicine: '', allergyNote: '', pregnancy: 'Không áp dụng', pregnancyTime: '',
+  diets: '', lunarPlan: '2', // chế độ ăn / tôn giáo (mã cách nhau bằng dấu phẩy), số ngày chay âm lịch mỗi tháng
 }
 type ProfileData = typeof defaultProfile
 type SavedProfile = Partial<ProfileData> & { conditions?: string[]; allergies?: string[] }
@@ -361,14 +364,29 @@ function App() {
 
   // Dị ứng ghi tự do (VD "dứa, nấm"): món có nguyên liệu trùng tên bị chặn như Cấp 1
   const customAllergyTerms = useMemo(() => profileData.allergyNote.split(',').map((t) => t.trim().toLowerCase()).filter((t) => t.length >= 2), [profileData.allergyNote])
+  // Chế độ ăn chay / tôn giáo: luật theo ngày (chay âm lịch, thứ Sáu) tính cho ngày đang xem trong thực đơn
+  const dietKeys = useMemo(() => profileData.diets.split(',').filter((k): k is DietKey => DIETS.some((d) => d.key === k)), [profileData.diets])
+  const dietProfile = useMemo(() => ({ diets: dietKeys, lunarPlan: profileData.lunarPlan || '2' }), [dietKeys, profileData.lunarPlan])
+  const activeDate = useMemo(() => { const [y, m, d] = dayKey.split('-').map(Number); return new Date(y, m - 1, d) }, [dayKey])
+  const dayDietNote = (() => {
+    const label = `${days[activeDay].label} ${dm(days[activeDay])}`
+    if (dietKeys.includes('chay_am_lich') && !dietKeys.includes('thuan_chay') && !dietKeys.includes('chay_trung_sua') && isLunarFastDay(activeDate, dietProfile.lunarPlan)) {
+      const l = toLunar(activeDate)
+      return `${label} là ngày ${l.day}/${l.month} âm lịch, ngày chay của bạn: món có thịt, cá, hải sản, trứng, nước mắm bị chặn.`
+    }
+    if (dietKeys.includes('kieng_thit_thu_sau') && activeDate.getDay() === 5) return `${label}: bạn kiêng thịt ngày thứ Sáu, món có thịt bị chặn (được ăn cá).`
+    return ''
+  })()
   const safetyOf = (dish: Dish): Safety => {
-    const result = checkDish(dish, healthProfile)
+    const checked = checkDish(dish, healthProfile)
+    const diet = dietKeys.length ? dietWarnings(dishSources(dish, (code) => ingredientByCode.get(code)), dietProfile, activeDate) : []
+    const result = { level: Math.min(checked.level, ...diet.map((w) => w.level)) as SafetyLevel, warnings: [...diet, ...checked.warnings].sort((a, b) => a.level - b.level) }
     const hit = dish.recipe.map((r) => ingredientByCode.get(r.ingredient)?.name).find((n) => n && customAllergyTerms.some((t) => n.toLowerCase().includes(t)))
     const warnings: Warning[] = hit ? [{ rule: 'TU_KHAI', level: 1, reason: `Món có ${hit.toLowerCase()} — bạn đã khai báo dị ứng.` }, ...result.warnings] : result.warnings
     const level: SafetyLevel = hit ? 1 : result.level
     return { level, warnings, safe: level === 3 }
   }
-  const safetyByCode = useMemo(() => new Map(dishes.map((dish) => [dish.code, safetyOf(dish)])), [healthProfile, customAllergyTerms, catalogRev]) // eslint-disable-line react-hooks/exhaustive-deps
+  const safetyByCode = useMemo(() => new Map(dishes.map((dish) => [dish.code, safetyOf(dish)])), [healthProfile, customAllergyTerms, catalogRev, dietProfile, activeDate]) // eslint-disable-line react-hooks/exhaustive-deps
   const withSafety = <T extends Meal>(meal: T): T & Safety => ({ ...meal, ...safetyByCode.get(meal.code)! })
   const library = useMemo(() => libraryMeals.map(withSafety), [safetyByCode])
   // Danh sách để chọn / gợi ý: bỏ món gốc người dùng đã ẩn (món đã xếp trong thực đơn vẫn hiện bình thường)
@@ -746,9 +764,10 @@ function App() {
       // Có mạng: hỏi Gemini trước. Danh sách món chỉ gồm món không bị chặn theo hồ sơ (Rule Engine đã lọc)
       const dishCatalog = shownLibrary.filter((m) => m.level !== 1).map((m) => `${m.code}|${m.name.replace(/\|/g, '/').slice(0, 80)}|${Math.round(m.kcal)}|${Math.round(m.protein)}|${m.level === 2 ? 'lưu ý' : 'an toàn'}`)
       const bmi = metricsValid ? Number(bmiInfo(profileData.height, profileData.weight).value) : NaN
+      const dietContext = DIETS.filter((d) => dietKeys.includes(d.key)).map((d) => `${d.label} (${d.hint})`).concat(dayDietNote ? [dayDietNote] : [])
       try {
         const reply = await askNutri(history, {
-          allergies, conditions, dayKcal: totals.kcal, dayProtein: totals.protein, dishes: dishCatalog,
+          allergies, conditions, diets: dietContext, dayKcal: totals.kcal, dayProtein: totals.protein, dishes: dishCatalog,
           targetKcal: targetsReady ? targets.kcal : undefined, targetProtein: targetsReady ? targets.protein : undefined,
           bmi: Number.isFinite(bmi) ? bmi : undefined,
         }, (soFar) => setChat([...history, { role: 'model', text: soFar }]))
@@ -1257,6 +1276,7 @@ function App() {
                 </div>
                 <button onClick={() => setWeekOffset((current) => current + 1)} aria-label="Tuần sau"><Icon name="chevron" size={15} /></button>
               </div>
+              {dayDietNote && <p className="diet-day-note"><Icon name="leaf" size={15} /> {dayDietNote}</p>}
               {mealView === 'day' ? (
                 <div className="day-plan" style={{ paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 }}>
                   {planMeals.map((meal, index) => {
@@ -1594,6 +1614,24 @@ function App() {
                   </div>}
                   <label className="medicine-field"><span className="field-label"><Icon name="pill" size={14} /> Thuốc đang dùng</span><input disabled={!profileEditing} value={profileData.medicine} onChange={(e) => setProfileData({ ...profileData, medicine: e.target.value })} placeholder="VD: Metformin, Warfarin. Bỏ trống nếu không dùng" /></label>
                 </article>
+                <article className="panel profile-section">
+                  <h2 className="titled"><span className="title-icon green"><Icon name="leaf" size={17} /></span>Chế độ ăn & tôn giáo</h2>
+                  <p className="field-note">Chọn nếu bạn ăn chay hoặc theo luật ăn uống của tôn giáo. Món không hợp sẽ bị chặn hoặc có lưu ý, giống dị ứng.</p>
+                  <div className="health-options diet-options">{DIETS.map((d) => {
+                    const on = dietKeys.includes(d.key)
+                    return <button disabled={!profileEditing} aria-pressed={on} className={on ? 'selected' : ''} title={d.hint} onClick={() => {
+                      let next = on ? dietKeys.filter((k) => k !== d.key) : [...dietKeys, d.key]
+                      // Thuần chay và chay có trứng sữa loại trừ nhau
+                      if (!on && d.key === 'thuan_chay') next = next.filter((k) => k !== 'chay_trung_sua')
+                      if (!on && d.key === 'chay_trung_sua') next = next.filter((k) => k !== 'thuan_chay')
+                      setProfileData({ ...profileData, diets: next.join(',') })
+                    }} key={d.key}>{d.label}</button>
+                  })}</div>
+                  {dietKeys.length > 0 && <ul className="diet-hints">{DIETS.filter((d) => dietKeys.includes(d.key)).map((d) => <li key={d.key}><strong>{d.label}:</strong> {d.hint}.</li>)}</ul>}
+                  {dietKeys.includes('chay_am_lich') && <label className="diet-lunar">Ngày chay mỗi tháng âm lịch<select disabled={!profileEditing} value={profileData.lunarPlan || '2'} onChange={(e) => setProfileData({ ...profileData, lunarPlan: e.target.value })}>{Object.entries(LUNAR_PLANS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select>
+                    <small>Hôm nay {(() => { const l = toLunar(new Date()); return `${l.day}/${l.month}${l.leap ? ' (nhuận)' : ''}` })()} âm lịch{isLunarFastDay(new Date(), profileData.lunarPlan || '2') ? ' — là ngày chay' : ''}.</small>
+                  </label>}
+                </article>
               </div>
 
               <aside className="panel profile-aside">
@@ -1601,6 +1639,7 @@ function App() {
                 <dl>
                   <div><dt>Calo mỗi ngày</dt><dd>{tgt(targets.kcal, ' kcal')}</dd></div>
                   <div><dt>Bệnh lý</dt><dd>{conditions.length ? conditions.join(', ') : 'Không'}</dd></div>
+                  <div><dt>Chế độ ăn</dt><dd>{dietKeys.length ? DIETS.filter((d) => dietKeys.includes(d.key)).map((d) => d.label).join(', ') : 'Không'}</dd></div>
                   <div><dt>Dị ứng</dt><dd>{[...allergies, ...customAllergyTerms].length ? [...allergies, ...customAllergyTerms].join(', ') : 'Không'}</dd></div>
                   {profileData.pregnancy !== 'Không áp dụng' && <div><dt>Thai kỳ</dt><dd>{profileData.pregnancy} · {profileData.pregnancyTime} {profileData.pregnancy === 'Đang mang thai' ? 'tuần' : 'tháng'}</dd></div>}
                 </dl>

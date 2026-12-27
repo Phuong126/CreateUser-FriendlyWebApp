@@ -73,7 +73,8 @@ export function buildCombo(opts: {
     items.push(main)
   } else {
     style = 'cơm'
-    const staple = byRole('staple')[0]
+    const staples = byRole('staple') // cơm trắng, cơm gạo lứt
+    const staple = staples[Math.floor(random() * staples.length)]
     const side = pickNear(byRole(random() < 0.5 ? 'soup' : 'veg'), 120, random) ?? pickNear(byRole('soup', 'veg'), 120, random)
     if (staple) { items.push(staple); left -= staple.kcal }
     if (side) left -= side.kcal
