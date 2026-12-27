@@ -39,7 +39,7 @@ const CORPUS: Record<Intent, string[]> = {
   'nav.settings': ['mở cài đặt', 'vào phần cài đặt', 'chỉnh nhắc nhở', 'tắt nhắc uống nước'],
   'view.week': ['xem cả tuần', 'hiện thực đơn tuần', 'chuyển sang xem tuần', 'xem lịch 7 ngày'],
   'view.day': ['xem theo ngày', 'chuyển sang xem ngày', 'hiện thực đơn từng ngày'],
-  'day.next': ['ngày mai ăn gì', 'xem món ngày mai', 'ngày mai', 'sang ngày tiếp theo', 'xem ngày hôm sau', 'qua ngày sau'],
+  'day.next': ['xem món ngày mai', 'xem ngày mai', 'mở ngày mai', 'ngày mai', 'sang ngày tiếp theo', 'xem ngày hôm sau', 'qua ngày sau'],
   'day.prev': ['hôm qua', 'quay lại ngày trước', 'xem ngày hôm trước'],
   'week.next': ['tuần sau', 'sang tuần tiếp theo', 'xem tuần tới'],
   'week.prev': ['tuần trước', 'quay lại tuần trước', 'xem tuần vừa rồi'],
@@ -56,7 +56,7 @@ const CORPUS: Record<Intent, string[]> = {
   'suggest.protein': ['gợi ý món giàu đạm', 'món nào nhiều protein', 'tìm món nhiều đạm', 'muốn ăn thêm đạm'],
   'suggest.lowcal': ['gợi ý món ít calo', 'món nào ít kcal', 'món ăn kiêng nhẹ', 'món giảm cân'],
   'suggest.vegan': ['gợi ý món chay', 'món thuần chay', 'hôm nay ăn chay', 'món không có thịt'],
-  'suggest.day': ['gợi ý thực đơn', 'gợi ý thực đơn hôm nay', 'lên thực đơn cho tôi', 'gợi ý thực đơn cả ngày', 'xếp thực đơn hôm nay giúp tôi', 'tạo thực đơn tự động', 'gợi ý bữa sáng trưa tối', 'lập thực đơn ngày mai'],
+  'suggest.day': ['gợi ý thực đơn', 'gợi ý thực đơn hôm nay', 'lên thực đơn cho tôi', 'gợi ý thực đơn cả ngày', 'xếp thực đơn hôm nay giúp tôi', 'tạo thực đơn tự động', 'gợi ý bữa sáng trưa tối', 'lập thực đơn ngày mai', 'ngày mai nên ăn gì', 'mai ăn gì', 'ngày mai ăn gì', 'ngày mai tôi nên ăn gì', 'mai nên ăn món gì'],
   'suggest.safe': ['gợi ý', 'gợi ý món', 'gợi ý cho tôi', 'gợi ý món ăn', 'có món nào ngon', 'hôm nay ăn gì', 'ăn gì bây giờ', 'món nào an toàn cho tôi', 'gợi ý món phù hợp hồ sơ', 'món ăn tốt cho tôi', 'đổi bữa tối ít natri', 'gợi ý món thay thế'],
   // Câu tư vấn chuyên sâu → luôn chuyển lên Gemini
   consult: [

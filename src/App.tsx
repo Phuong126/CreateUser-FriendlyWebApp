@@ -1,4 +1,4 @@
-import { DragEvent, FocusEvent, FormEvent, MouseEvent, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { DragEvent, FocusEvent, FormEvent, MouseEvent, PointerEvent, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COOKING_TAGS, DISH_CATEGORIES, allergens as allergenList, autoCategories, conditions as conditionList, deriveDish, dishes, drugCodesFromText, ingredientByCode, isUserDish, setUserCatalog, type Dish, type Ingredient } from './data'
 import { ACTIVITY_LEVELS, MIN_KCAL, ageFrom, bmiAsian, bmr, isValidHeight, isValidWeight, palOf, planGoal, tdee, type GoalType, type Sex } from './logic/nutrition'
 import { SHARE_PARAM, decodeShare, printShoppingList, shareUrl, shoppingList, type SharedMenu } from './logic/menu'
@@ -163,6 +163,13 @@ const APP_ACTIONS = new Set<NonNullable<Interpretation['intent']>>([
   'view.week', 'view.day', 'day.next', 'day.prev', 'week.next', 'week.prev',
   'menu.share', 'menu.pdf', 'goal.open', 'dish.add', 'dish.remove', 'dish.create',
 ])
+/** Câu ra lệnh cho app: "thêm phở vào bữa sáng", "xem cả tuần", "ngày mai", "xuất PDF"… Câu hỏi ("nên…", "gì", "?") thì không. */
+const isAppCommand = (text: string) => {
+  const t = foldVi(text).trim().replace(/[.!]+$/, '').replace(/^(hay|lam on|giup (toi|minh|t)|cho (toi|minh|t)|(toi|minh|t) muon|nutri oi|oi)\s+/, '')
+  if (/\?|\bnen\b|\bgi\b|\bsao\b|co duoc|co nen|the nao|bao nhieu|tai sao|vi sao|khong\s*$/.test(t)) return false
+  return /^(them|xep|bo|xoa|doi|thay|mo|chuyen|sang|qua|xem|quay lai|ve|xuat|in|tai|chia se|gui|tao|lap|dat|tro giup|help|huong dan)\b/.test(t)
+    || /^(ngay mai|hom qua|tuan sau|tuan truoc|tuan toi|ca tuan|tung ngay|tong quan|thuc don|mon an|ho so|tien do|cai dat|lo trinh|danh sach mon)$/.test(t)
+}
 const withNote = <T extends { text: string }>(answer: T, note: string): T => (note ? { ...answer, text: `${note}\n${answer.text}` } : answer)
 const quickInterpret = (text: string): Interpretation | null => {
   const t = foldVi(text)
@@ -423,14 +430,15 @@ function App() {
 
   // Hiện thẻ chi tiết khi rê chuột / focus bàn phím vào một món ăn
   const foodHover = (food: Food | undefined) => food ? {
-    onMouseEnter: (event: MouseEvent<HTMLElement>) => {
-      if (draggedMeal) return
+    // Chỉ chuột mới mở thẻ chi tiết khi rê; trên iPhone chạm không mở (thẻ che danh sách)
+    onPointerEnter: (event: PointerEvent<HTMLElement>) => {
+      if (draggedMeal || event.pointerType !== 'mouse') return
       const target = event.currentTarget
       window.clearTimeout(hoverTimer.current)
       hoverTimer.current = window.setTimeout(() => setHover({ food, rect: anchorRect(target) }), 180)
     },
-    onMouseLeave: closeHover,
-    onFocus: (event: FocusEvent<HTMLElement>) => setHover({ food, rect: anchorRect(event.currentTarget) }),
+    onPointerLeave: closeHover,
+    onFocus: (event: FocusEvent<HTMLElement>) => { if (event.currentTarget.matches(':focus-visible')) setHover({ food, rect: anchorRect(event.currentTarget) }) },
     onBlur: closeHover,
     tabIndex: 0,
   } : {}
@@ -650,8 +658,9 @@ function App() {
     try {
       const online = navigator.onLine && chatAvailable()
       const local = await interpretLocal()
-      // Lệnh thao tác trên app (xếp/bỏ món, chuyển trang, PDF, chia sẻ…) luôn làm tại máy: Gemini chỉ trả lời bằng chữ
-      if (local?.intent && (!online || APP_ACTIONS.has(local.intent))) {
+      // Có mạng: mọi câu đều hỏi Gemini, trừ câu ra LỆNH rõ ràng cho app (bắt đầu bằng động từ thao tác, không phải câu hỏi).
+      // NLP đoán sai loại câu (vd "ngày mai nên ăn gì" → chuyển ngày) thì câu vẫn tới Gemini.
+      if (local?.intent && (!online || (APP_ACTIONS.has(local.intent) && isAppCommand(question)))) {
         answerLocal(local)
         return
       }
@@ -1595,7 +1604,7 @@ function App() {
               <button className="modal-close" onClick={() => setShowLibrary(false)} aria-label="Đóng"><Icon name="close" /></button>
             </header>
             <div className="library-tools">
-              <label className="food-search"><Icon name="search" size={18} /><input autoFocus value={foodQuery} onChange={(e) => setFoodQuery(e.target.value)} placeholder="Tìm món…" aria-label="Tìm món ăn" /></label>
+              <label className="food-search"><Icon name="search" size={18} /><input autoFocus={!window.matchMedia('(pointer: coarse)').matches} enterKeyHint="search" value={foodQuery} onChange={(e) => setFoodQuery(e.target.value)} placeholder="Tìm món…" aria-label="Tìm món ăn" /></label>
             </div>
             <div className="category-pills">
               {['Tất cả', 'Thịt heo', 'Thịt bò', 'Thịt gà', 'Thịt vịt', 'Cá & hải sản', 'Trứng & sữa', 'Rau củ', 'Ngũ cốc', 'Trái cây'].map((category) => (
@@ -1612,7 +1621,13 @@ function App() {
                       {!meal.safe && <span className={badgeClass(meal.level)}>{LEVEL_LABEL[meal.level]}</span>}
                     </div>
                     <div className="food-info">
-                      <h3>{meal.name}</h3>
+                      <div className="food-info-text">
+                        <h3>{meal.name}</h3>
+                        <p className="food-info-meta">
+                          <span>{meal.kcal} kcal · {meal.protein} g đạm</span>
+                          {!meal.safe && <span className={`food-info-level level-${meal.level}`}>{LEVEL_LABEL[meal.level]}</span>}
+                        </p>
+                      </div>
                       <button disabled={isAdded} className={isAdded ? 'added-button' : 'add-food-button'} onClick={() => addMeal(meal.name)}>
                         {isAdded ? 'Đã thêm' : libraryTarget ? 'Chọn' : 'Thêm'}
                       </button>

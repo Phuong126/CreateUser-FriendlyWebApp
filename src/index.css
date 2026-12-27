@@ -1235,3 +1235,30 @@ ul.food-popover-warn { padding-left: 26px; display: grid; gap: 4px; }
 .food-popover-credit { margin: 8px 0 0; color: #8a948e; font-size: 11px; }
 .image-credits { margin: 18px 0 6px; color: var(--c-muted); font-size: 12.5px; }
 .image-credits a { color: var(--c-primary); font-weight: 600; }
+
+/* Meal picker (Thêm món / Chọn bữa) */
+.food-info-text { min-width: 0; flex: 1; }
+.food-info-meta { margin: 3px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--c-muted, #6f7b74); font-size: 13px; font-variant-numeric: tabular-nums; }
+.food-info-level { display: none; padding: 2px 7px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #fff4e1; color: #8a5a14; }
+.food-info-level.level-1 { background: #fde8e8; color: #a32626; }
+@media (max-width: 560px) {
+  .food-library { height: 100dvh; }
+  .library-head { position: sticky; top: 0; z-index: 2; padding: 14px 14px 12px 18px; padding-top: max(14px, env(safe-area-inset-top)); gap: 12px; }
+  .library-head h2 { font-size: 19px !important; line-height: 1.3; padding-right: 0; }
+  .library-head .modal-close { position: static; flex: none; width: 44px; height: 44px; }
+  .library-tools { padding: 12px 18px 8px; }
+  .food-search input { font-size: 16px !important; }
+  .category-pills { padding: 0 18px 10px !important; scroll-padding-inline: 18px; scrollbar-width: none; }
+  .category-pills::-webkit-scrollbar { display: none; }
+  .category-pills button { min-height: 36px; }
+  .food-grid { gap: 8px; padding: 2px 18px calc(18px + env(safe-area-inset-bottom)); }
+  .food-card { display: grid; grid-template-columns: 64px minmax(0,1fr); align-items: center; gap: 12px; padding: 10px; border-radius: 12px; }
+  .food-photo { width: 64px; height: 64px !important; min-height: 0 !important; border-radius: 10px; }
+  .food-photo > span, .food-photo > .warn-badge { display: none; }
+  .food-info { padding: 0; gap: 10px; flex-direction: row; align-items: center; justify-content: space-between; }
+  .food-info h3 { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 15.5px !important; line-height: 1.3; }
+  .food-info-level { display: inline-block; }
+  .food-info button { min-width: 64px; height: 40px !important; border-radius: 10px; }
+  .food-card:hover .food-photo img { transform: none; }
+  .library-foot { padding-bottom: calc(9px + env(safe-area-inset-bottom)); }
+}
