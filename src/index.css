@@ -1319,3 +1319,14 @@ ul.food-popover-warn { padding-left: 26px; display: grid; gap: 4px; }
 .profile-cover { border-radius: 16px 16px 0 0; }
 .profile-cover img { border-radius: 16px 16px 0 0; }
 .profile-cover::after { border-radius: inherit; }
+
+/* Chuyển hồ sơ sang máy khác */
+.profile-transfer { margin-bottom: 16px; }
+.transfer-warn { margin: 10px 0 0; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border-radius: 10px; background: #fff6e8; color: #85561a; font-size: 13px; }
+.transfer-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.transfer-card { padding: 14px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--c-line); border-radius: 12px; }
+.transfer-card > strong { font-size: 15px; }
+.transfer-card > button { justify-content: center; min-height: 42px; }
+.transfer-card textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--c-line); border-radius: 10px; font: inherit; font-size: 16px; resize: vertical; }
+.transfer-card small { color: var(--c-muted, #6f7b74); font-size: 12.5px; }
+@media (max-width: 640px) { .transfer-grid { grid-template-columns: 1fr; } }
