@@ -93,9 +93,15 @@ if (command === 'xuat') {
     const name = f.image.split('Special:FilePath/')[1].split('?')[0]
     return `| ${f.code} | ${f.name} | [${decodeURIComponent(name).replace(/_/g, ' ')}](https://commons.wikimedia.org/wiki/File:${name}) |`
   })
+  // Ảnh từ trang khác (nhóm tự chọn): ghi tên trang và link ảnh
+  const others = foods.filter((f) => f.image?.startsWith('http') && !f.image.includes('Special:FilePath/')).map((f) =>
+    `| ${f.code} | ${f.name} | [${new URL(f.image).hostname}](${f.image}) |`)
   const head = fs.readFileSync(path.join(root, 'docs/nguon-anh.md'), 'utf8').split('| --- | --- | --- |')[0]
-  fs.writeFileSync(path.join(root, 'docs/nguon-anh.md'), `${head}| --- | --- | --- |\n${rows.join('\n')}\n`)
-  console.log(`Đã ghi ${rows.length} nguồn ảnh vào docs/nguon-anh.md`)
+  const otherPart = others.length
+    ? `\n## Ảnh từ trang khác\n\nNhóm tự chọn các ảnh dưới đây từ trang web khác. Ảnh thuộc bản quyền của trang nguồn, chỉ dùng minh họa trong bài tập; nếu trang nguồn yêu cầu, gỡ ảnh bằng cách xóa link trong \`foods.json\`.\n\n| Mã | Món | Trang nguồn |\n| --- | --- | --- |\n${others.join('\n')}\n`
+    : ''
+  fs.writeFileSync(path.join(root, 'docs/nguon-anh.md'), `${head}| --- | --- | --- |\n${rows.join('\n')}\n${otherPart}`)
+  console.log(`Đã ghi ${rows.length + others.length} nguồn ảnh vào docs/nguon-anh.md (${others.length} ảnh từ trang khác)`)
 } else {
   console.log('Cách dùng:\n  pnpm anh:xuat [file.csv]\n  pnpm anh:nhap [file.csv]\n  pnpm anh:nguon')
 }

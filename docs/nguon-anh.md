@@ -1,20 +1,12 @@
 # Nguồn ảnh món ăn
 
-Ảnh của các món trong CSDL gốc (`src/data/foods.json`, trường `image`) lấy từ [Wikimedia Commons](https://commons.wikimedia.org), dùng theo giấy phép ghi trên trang của từng ảnh (phần lớn là CC BY hoặc CC BY-SA, một số là phạm vi công cộng). Tác giả và giấy phép xem ở trang ảnh tương ứng.
+Phần lớn ảnh của các món trong CSDL gốc (`src/data/foods.json`, trường `image`) lấy từ [Wikimedia Commons](https://commons.wikimedia.org), dùng theo giấy phép ghi trên trang của từng ảnh (phần lớn là CC BY hoặc CC BY-SA, một số là phạm vi công cộng). Tác giả và giấy phép xem ở trang ảnh tương ứng. Một số ảnh nhóm tự chọn từ trang khác, liệt kê ở cuối trang.
 
 Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh sách này bằng `pnpm anh:nguon`.
 
 | Mã | Món | Trang ảnh (tác giả, giấy phép) |
 | --- | --- | --- |
-| M001 | Phở bò | [Pho-Beef-Noodles-2008.jpg](https://commons.wikimedia.org/wiki/File:Pho-Beef-Noodles-2008.jpg) |
-| M002 | Bún chả | [Bun-cha-hanoi.jpg](https://commons.wikimedia.org/wiki/File:Bun-cha-hanoi.jpg) |
-| M003 | Cơm tấm sườn nướng | [Cơm Tấm, Da Nang, Vietnam.jpg](https://commons.wikimedia.org/wiki/File:C%C6%A1m_T%E1%BA%A5m,_Da_Nang,_Vietnam.jpg) |
 | M005 | Bánh mì trứng ốp la | [Breakfast Banh Mi (33545578383).jpg](https://commons.wikimedia.org/wiki/File:Breakfast_Banh_Mi_(33545578383).jpg) |
-| M006 | Canh chua cá lóc | [Canh chua cá diêu hồng.jpg](https://commons.wikimedia.org/wiki/File:Canh_chua_c%C3%A1_di%C3%AAu_h%E1%BB%93ng.jpg) |
-| M007 | Cá kho tộ | [Cá kho tộ, cá hú.jpg](https://commons.wikimedia.org/wiki/File:C%C3%A1_kho_t%E1%BB%99,_c%C3%A1_h%C3%BA.jpg) |
-| M008 | Rau muống xào tỏi | [Rau muống xào tỏi.jpg](https://commons.wikimedia.org/wiki/File:Rau_mu%E1%BB%91ng_x%C3%A0o_t%E1%BB%8Fi.jpg) |
-| M010 | Gà luộc | [AE liên hoan, Cơm gà Trúc My ơi, ng1th9n2019 (gà luộc) (1).jpg](https://commons.wikimedia.org/wiki/File:AE_li%C3%AAn_hoan,_C%C6%A1m_g%C3%A0_Tr%C3%BAc_My_%C6%A1i,_ng1th9n2019_(g%C3%A0_lu%E1%BB%99c)_(1).jpg) |
-| M011 | Thịt kho trứng | [Thịt kho Tàu.jpg](https://commons.wikimedia.org/wiki/File:Th%E1%BB%8Bt_kho_T%C3%A0u.jpg) |
 | M012 | Gỏi cuốn tôm thịt (2 cuốn) | [Goi cuon Phuongnhu.JPG](https://commons.wikimedia.org/wiki/File:Goi_cuon_Phuongnhu.JPG) |
 | M013 | Bún bò Huế | [Bun-Bo-Hue-from-Huong-Giang-2011.jpg](https://commons.wikimedia.org/wiki/File:Bun-Bo-Hue-from-Huong-Giang-2011.jpg) |
 | M015 | Sữa chua không đường | [Plain Yogurt.jpg](https://commons.wikimedia.org/wiki/File:Plain_Yogurt.jpg) |
@@ -82,3 +74,20 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M099 | Ổi | [Guava ID.jpg](https://commons.wikimedia.org/wiki/File:Guava_ID.jpg) |
 | M100 | Thanh long | [Pitaya cross section ed2.jpg](https://commons.wikimedia.org/wiki/File:Pitaya_cross_section_ed2.jpg) |
 | M101 | Cơm trắng | [A bowl of rice.jpg](https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg) |
+
+## Ảnh từ trang khác
+
+Nhóm tự chọn các ảnh dưới đây từ trang web khác. Ảnh thuộc bản quyền của trang nguồn, chỉ dùng minh họa trong bài tập; nếu trang nguồn yêu cầu, gỡ ảnh bằng cách xóa link trong `foods.json`.
+
+| Mã | Món | Trang nguồn |
+| --- | --- | --- |
+| M001 | Phở bò | [media-cdn-v2.laodong.vn](https://media-cdn-v2.laodong.vn/storage/newsportal/2024/11/20/1424066/Pho-Bo-Tai-Chin-1-01.jpeg) |
+| M002 | Bún chả | [motogo.tours](https://motogo.tours/wp-content/uploads/2024/09/Bun-Cha-10.jpg) |
+| M003 | Cơm tấm sườn nướng | [img-global.cpcdn.com](https://img-global.cpcdn.com/recipes/49876fe80303b991/680x482cq70/c%C6%A1m-t%E1%BA%A5m-s%C6%B0%E1%BB%9Dn-recipe-main-photo.jpg) |
+| M004 | Cháo gà | [cookbeo.com](https://cookbeo.com/media/2020/08/chao-ga/chao-ga-4x3.jpg) |
+| M006 | Canh chua cá lóc | [afamilycdn.com](https://afamilycdn.com/150157425591193600/2024/9/30/canh-chua-ca-loc-3-17277137396371908547180.jpg) |
+| M007 | Cá kho tộ | [www.cindylamcuisine.com](https://www.cindylamcuisine.com/wp-content/uploads/2024/08/vietnamese-caramelized-fish-ca-kho-scaled.jpg) |
+| M008 | Rau muống xào tỏi | [cdn2.fptshop.com.vn](https://cdn2.fptshop.com.vn/unsafe/1240x0/filters:format(webp):quality(75)/2024_3_31_638475008853757323_rau-muong-xao-toi-1.jpg) |
+| M009 | Đậu phụ sốt cà chua | [cdn2.fptshop.com.vn](https://cdn2.fptshop.com.vn/unsafe/dau_sot_ca_chua_01_06b386d09d.jpg) |
+| M010 | Gà luộc | [afamilycdn.com](https://afamilycdn.com/150157425591193600/2024/5/8/meo-luoc-ga-khong-can-nuoc-da-vang-gion-thit-ngot-lim4-16494186-1715143433246-17151434333601218526272.jpg) |
+| M011 | Thịt kho trứng | [cdn.24h.com.vn](https://cdn.24h.com.vn/upload/2-2024/images/2024-06-07/Ky-thi-tot-nghiep-sap-den-gan-chi-em-nau-mon-nay-de-boi-bo-tri-nao-cho-con-minh-0-1717742740-520-widthheight.webp) |
