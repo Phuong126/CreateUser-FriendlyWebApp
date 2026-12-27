@@ -13,6 +13,7 @@ import { aiDish, aiIngredient, type AiIngredient } from '../api/chat'
 import type { SafetyLevel, Warning } from '../logic/ruleEngine'
 import { compressImage } from '../storage/userData'
 import { Icon } from './Icon'
+import { foldVi } from '../logic/text'
 
 export type DishSaveResult = { dish: Dish; image: Blob | null | undefined; ingredients: Ingredient[] }
 
@@ -81,7 +82,8 @@ export function DishEditor({ initial, initialImage, aiRequest, takenNames, check
       ...drafts.map((d) => ({ code: `draft:${d.key}`, name: d.name.trim() })),
     ].filter((o) => o.name)
   }, [drafts])
-  const byName = useMemo(() => new Map(options.map((o) => [fold(o.name), o.code])), [options])
+  // Gõ có dấu hay không dấu đều nhận ra nguyên liệu ("banh pho" → Bánh phở); trùng tên khi bỏ dấu thì ưu tiên tên có dấu khớp đúng
+  const byName = useMemo(() => new Map([...options].reverse().flatMap((o) => [[foldVi(o.name), o.code], [fold(o.name), o.code]] as [string, string][])), [options])
 
   // Xem trước: dinh dưỡng, dị ứng, cảnh báo theo hồ sơ
   const lookup = (code: string): Ingredient | undefined => {
@@ -97,7 +99,7 @@ export function DishEditor({ initial, initialImage, aiRequest, takenNames, check
 
   // ---------- Hàng nguyên liệu ----------
   const setRow = (key: number, patch: Partial<Row>) => setRows((list) => list.map((r) => (r.key === key ? { ...r, ...patch } : r)))
-  const onRowText = (key: number, text: string) => setRow(key, { text, code: byName.get(fold(text)) ?? '' })
+  const onRowText = (key: number, text: string) => setRow(key, { text, code: byName.get(fold(text)) ?? byName.get(foldVi(text)) ?? '' })
   const addDraftFor = (rowKey: number | null, draftName: string) => {
     const draft: Draft = { key: nextKey(), code: '', name: draftName.trim(), marketGroup: 'Rau củ', per100g: emptyPer100(), allergens: [], tags: [], ai: false, busy: false }
     setDrafts((list) => [...list, draft])

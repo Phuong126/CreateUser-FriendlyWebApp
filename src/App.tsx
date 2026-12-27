@@ -6,16 +6,17 @@ import { checkDish, type HealthProfile, type SafetyLevel, type Warning } from '.
 import { askNutri, chatAvailable, type ChatTurn } from './api/chat'
 import type { Interpret, Interpretation } from './logic/assistant'
 import { Icon } from './components/Icon'
+import { foldVi, matchesSearch, searchScore } from './logic/text'
 import { DishEditor, type DishSaveResult } from './components/DishEditor'
 import { clearUserData, compressImage, exportBackup, importBackup, loadUserData, saveHidden, saveImage, write } from './storage/userData'
 
-function PageHero({ eyebrow, title, subtitle, children }: { eyebrow: string; title: string; subtitle: string; children?: ReactNode }) {
+function PageHero({ eyebrow, title, subtitle, children }: { eyebrow: string; title: string; subtitle?: string; children?: ReactNode }) {
   return (
     <section className="hero-head">
       <div>
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
-        <p className="hero-sub">{subtitle}</p>
+        {subtitle && <p className="hero-sub">{subtitle}</p>}
       </div>
       {children && <div className="hero-actions">{children}</div>}
     </section>
@@ -142,7 +143,6 @@ const getInterpreter = () => (interpreter ??= import('./logic/assistant').then((
 }))
 
 // Dự phòng khi chưa tải được nlp.js: nhận các câu thường gặp bằng từ khóa
-const foldVi = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim()
 const QUICK_INTENTS: [RegExp, Interpretation['intent']][] = [
   [/^(tro giup|giup|help|huong dan|ban lam duoc gi)/, 'help'],
   [/^(xin )?chao|^hello|^hi\b/, 'greet'],
@@ -233,6 +233,7 @@ function FoodPopover({ hover }: { hover: NonNullable<HoverState> }) {
           <div><dt><i className="dot-fat" />Chất béo</dt><dd>{food.fat}g</dd></div>
         </dl>
         <div className="food-popover-ingredients"><span>Nguyên liệu</span><p>{food.detail}</p></div>
+        {food.image.includes('commons.wikimedia.org') && <p className="food-popover-credit">Ảnh: Wikimedia Commons</p>}
         {food.warnings.length > 0 && (
           <ul className={food.level === 1 ? 'food-popover-warn danger' : 'food-popover-warn'}>
             {food.warnings.slice(0, 3).map((w) => <li key={w.rule}>{w.reason}</li>)}
@@ -370,7 +371,8 @@ function App() {
   const mealsOfDay = (key: string) => planMeals.flatMap((meal, index) => {
     const main = scheduledDrops[`${key}-main-${index}`]
     const snack = scheduledDrops[`${key}-snack-${index}`]
-    const items: { slot: string; food: Food | undefined }[] = [{ slot: meal.type, food: (main && foodByName(main)) || foodFromBase(meal) }]
+    // main === '' nghĩa là người dùng đã xóa món ở bữa này (không dùng lại món mặc định)
+    const items: { slot: string; food: Food | undefined }[] = [{ slot: meal.type, food: main === '' ? undefined : (main && foodByName(main)) || foodFromBase(meal) }]
     if (index < planMeals.length - 1) items.push({ slot: 'Bữa phụ', food: snack ? foodByName(snack) : undefined })
     return items
   })
@@ -609,8 +611,9 @@ function App() {
         return { text: `Đã xếp ${r.dish.name} vào ${SLOT_LABEL[slot]} ngày ${dm(day)} (${meal?.kcal ?? r.dish.nutrition.kcal} kcal).${meal && meal.level === 2 ? ` Lưu ý: ${meal.warnings[0].reason}` : ''}` }
       }
       case 'dish.remove': {
-        const slots = r.slot?.startsWith('snack') ? [r.slot] : ['snack-0', 'snack-1']
-        setScheduledDrops((current) => { const next = { ...current }; slots.forEach((s) => delete next[`${dayKey}-${s}`]); return next })
+        const slots = r.slot ? [r.slot] : ['snack-0', 'snack-1']
+        // Bữa chính: ghi '' để ô trống hẳn (không hiện lại món mặc định)
+        setScheduledDrops((current) => { const next = { ...current }; slots.forEach((s) => { if (s.startsWith('main')) next[`${dayKey}-${s}`] = ''; else delete next[`${dayKey}-${s}`] }); return next })
         return { text: `Đã bỏ ${slots.length > 1 ? 'các bữa phụ' : SLOT_LABEL[slots[0]]} ngày ${dm(day)}.` }
       }
       case 'suggest.protein': return suggest((m) => m.protein >= 20, (a, b) => b.protein - a.protein, 'món giàu đạm')
@@ -686,18 +689,20 @@ function App() {
   }
 
 
+  /** Độ khớp tìm kiếm (0 khi ô tìm trống): món trùng tên đứng trước món chỉ trùng nguyên liệu. */
+  const byRelevance = (query: string, meal: { name: string; detail: string; ingredients: string[] }) => (query.trim() ? searchScore(query, meal.name, meal.detail, meal.ingredients.join(' ')) : 0)
   const filteredMeals = shownLibrary.filter((meal) => {
-    const matchesQuery = meal.name.toLowerCase().includes(foodQuery.toLowerCase())
+    const matchesQuery = matchesSearch(foodQuery, meal.name, meal.detail, meal.ingredients.join(' '))
     const matchesCategory = foodCategory === 'Tất cả' || meal.ingredients.includes(foodCategory)
     return matchesQuery && matchesCategory
-  })
+  }).sort((a, b) => byRelevance(foodQuery, b) - byRelevance(foodQuery, a))
 
   const addMeal = (name: string) => {
     const reason = blockedReason(name)
     if (reason) { notify(`Không thể thêm ${name}: ${reason}`); return }
     if (libraryTarget) {
       setScheduledDrops((current) => ({ ...current, [`${dayKey}-${libraryTarget}`]: name }))
-      notify(`Đã thêm ${name} vào bữa phụ`)
+      notify(`Đã thêm ${name} vào ${libraryTarget.startsWith('main') ? (planMeals[Number(libraryTarget.split('-')[1])]?.type ?? 'bữa').toLowerCase() : 'bữa phụ'}`)
       setShowLibrary(false)
       setLibraryTarget(null)
       return
@@ -707,21 +712,20 @@ function App() {
   }
 
   const draggableMeals = shownLibrary.filter((meal) => {
-    const matchesQuery = meal.name.toLowerCase().includes(dragQuery.toLowerCase())
+    const matchesQuery = matchesSearch(dragQuery, meal.name, meal.detail, meal.ingredients.join(' '))
     return matchesQuery && (dragFilter === 'Tất cả' || meal.ingredients.includes(dragFilter))
-  })
+  }).sort((a, b) => byRelevance(dragQuery, b) - byRelevance(dragQuery, a))
 
   const catalogMeals = library
     .filter((meal) => {
-      const query = catalogQuery.toLowerCase()
-      const matchesQuery = meal.name.toLowerCase().includes(query) || meal.detail.toLowerCase().includes(query) || meal.ingredients.some((ingredient) => ingredient.toLowerCase().includes(query))
+      const matchesQuery = matchesSearch(catalogQuery, meal.name, meal.detail, meal.ingredients.join(' '))
       const hidden = hiddenCodes.includes(meal.code)
       if (catalogCategory === 'Đã ẩn') return hidden && matchesQuery
       if (hidden) return false
       if (catalogCategory === 'Món của bạn') return isUserDish(meal.code) && matchesQuery
       return matchesQuery && (catalogCategory === 'Tất cả' || meal.ingredients.includes(catalogCategory) || meal.tags.includes(catalogCategory))
     })
-    .sort((a, b) => catalogSort === 'Calo thấp nhất' ? a.kcal - b.kcal : catalogSort === 'Nhanh nhất' ? a.time - b.time : b.level - a.level)
+    .sort((a, b) => catalogSort === 'Calo thấp nhất' ? a.kcal - b.kcal : catalogSort === 'Nhanh nhất' ? a.time - b.time : (byRelevance(catalogQuery, b) - byRelevance(catalogQuery, a)) || b.level - a.level)
 
   // ---------- Món / nguyên liệu / ảnh của người dùng ----------
   const refreshUserData = async () => {
@@ -812,10 +816,12 @@ function App() {
   const quickScheduleMeal = (mealName: string) => {
     const reason = blockedReason(mealName)
     if (reason) { notify(`Không thể thêm ${mealName}: ${reason}`); return }
+    // Ưu tiên bữa chính người dùng đã để trống, rồi tới bữa phụ còn trống
+    const emptyMain = planMeals.findIndex((_, i) => scheduledDrops[`${dayKey}-main-${i}`] === '')
     const firstEmptySnack = ['snack-0', 'snack-1'].find((slot) => !scheduledDrops[`${dayKey}-${slot}`])
-    const slot = firstEmptySnack || 'snack-0'
+    const slot = emptyMain >= 0 ? `main-${emptyMain}` : firstEmptySnack || 'snack-0'
     setScheduledDrops((current) => ({ ...current, [`${dayKey}-${slot}`]: mealName }))
-    notify(`Đã thêm nhanh ${mealName} vào bữa phụ`)
+    notify(`Đã thêm nhanh ${mealName} vào ${emptyMain >= 0 ? planMeals[emptyMain].type.toLowerCase() : 'bữa phụ'}`)
   }
 
   const persistProfile = (data: ProfileData) => saveJson('nutrimate-profile', { ...data, conditions, allergies })
@@ -1057,9 +1063,9 @@ function App() {
           <span style={{ fontFamily: "'CC-StardewValley VN', sans-serif" }}>Nutri<span>Mate</span></span>
         </div>
         <nav className="main-nav" aria-label="Điều hướng chính">
-          {['Tổng quan', 'Thực đơn', 'Món ăn', 'Tiến độ', 'Hồ sơ'].map((label) => (
+          {([['Tổng quan', 'home'], ['Thực đơn', 'calendar'], ['Món ăn', 'bowl'], ['Tiến độ', 'chart'], ['Hồ sơ', 'user']] as const).map(([label, icon]) => (
             <button className={activeNav === label ? 'nav-link active' : 'nav-link'} aria-current={activeNav === label ? 'page' : undefined} onClick={() => setActiveNav(label)} key={label}>
-              {label}
+              <Icon name={icon} size={21} /><span>{label}</span>
             </button>
           ))}
         </nav>
@@ -1078,7 +1084,7 @@ function App() {
             </div>
             <button className="secondary-button" onClick={openGoal}><Icon name="target" size={16} /> Lộ trình</button>
             <button className="secondary-button" onClick={shareMenu}><Icon name="share" size={16} /> Chia sẻ</button>
-            <button className="secondary-button" onClick={exportShopping}><Icon name="download" size={16} /> Đi chợ (PDF)</button>
+            <button className="secondary-button" onClick={exportShopping} aria-label="Đi chợ: xuất danh sách nguyên liệu (PDF)"><Icon name="download" size={16} /> Đi chợ</button>
           </PageHero>
           <section className="menu-targets">
             <article className="goal-card">
@@ -1129,25 +1135,36 @@ function App() {
                 <div className="day-plan" style={{ paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 }}>
                   {planMeals.map((meal, index) => {
                     const dropped = scheduledDrops[`${dayKey}-main-${index}`]
-                    const food = (dropped && foodByName(dropped)) || foodFromBase(meal)
+                    const food = dropped === '' ? undefined : (dropped && foodByName(dropped)) || foodFromBase(meal)
                     const snackName = scheduledDrops[`${dayKey}-snack-${index}`]
                     const snack = snackName ? foodByName(snackName) : undefined
+                    const dropProps = {
+                      onDragOver: (event: DragEvent) => event.preventDefault(),
+                      onDragEnter: () => setDropTarget(`main-${index}`),
+                      onDragLeave: () => setDropTarget(''),
+                      onDrop: (event: DragEvent) => handleMealDrop(event, `main-${index}`, meal.type),
+                    }
+                    const pickFor = () => { closeHover(); setLibraryTarget(`main-${index}`); setShowLibrary(true) }
                     return (
                       <div className="meal-slot-group" key={meal.type}>
-                        <article
-                          className={`plan-meal ${food.safe ? '' : 'warn'} ${dropTarget === `main-${index}` ? 'drag-over' : ''}`}
-                          onDragOver={(event) => event.preventDefault()}
-                          onDragEnter={() => setDropTarget(`main-${index}`)}
-                          onDragLeave={() => setDropTarget('')}
-                          onDrop={(event) => handleMealDrop(event, `main-${index}`, meal.type)}
-                          {...foodHover(food)}
-                        >
-                          <div className="plan-time"><strong>{meal.slotTime}</strong><span>{meal.type}</span></div>
-                          <img src={food.image} alt="" />
-                          <h3>{food.name}</h3>
-                          {!food.safe && <span className={badgeClass(food.level)}>{LEVEL_LABEL[food.level]}</span>}
-                          {dropTarget === `main-${index}` && <div className="drop-hint">Thả để thay món</div>}
-                        </article>
+                        {food ? (
+                          <article className={`plan-meal ${food.safe ? '' : 'warn'} ${dropTarget === `main-${index}` ? 'drag-over' : ''}`} {...dropProps} {...foodHover(food)}>
+                            <div className="plan-time"><strong>{meal.slotTime}</strong><span>{meal.type}</span></div>
+                            <img src={food.image} alt="" />
+                            <h3>{food.name}</h3>
+                            {!food.safe && <span className={badgeClass(food.level)}>{LEVEL_LABEL[food.level]}</span>}
+                            <div className="plan-meal-actions">
+                              <button aria-label={`Đổi món ${meal.type.toLowerCase()}`} title="Đổi món" onClick={(event) => { event.stopPropagation(); pickFor() }}><Icon name="edit" size={16} /></button>
+                              <button aria-label={`Bỏ ${food.name} khỏi ${meal.type.toLowerCase()}`} title="Bỏ món" onClick={(event) => { event.stopPropagation(); closeHover(); setScheduledDrops((current) => ({ ...current, [`${dayKey}-main-${index}`]: '' })); notify(`Đã bỏ ${food.name} khỏi ${meal.type.toLowerCase()}`) }}><Icon name="close" size={16} /></button>
+                            </div>
+                            {dropTarget === `main-${index}` && <div className="drop-hint">Thả để thay món</div>}
+                          </article>
+                        ) : (
+                          <button className={`plan-meal empty ${dropTarget === `main-${index}` ? 'drag-over' : ''}`} {...dropProps} onClick={pickFor}>
+                            <div className="plan-time"><strong>{meal.slotTime}</strong><span>{meal.type}</span></div>
+                            <span className="plan-empty"><Icon name="plus" size={18} /> Thêm món {meal.type.toLowerCase()}</span>
+                          </button>
+                        )}
                         {index < planMeals.length - 1 && (
                           <div
                             className={`snack-dropzone ${snack ? 'filled' : ''} ${dropTarget === `snack-${index}` ? 'drag-over' : ''}`}
@@ -1216,7 +1233,7 @@ function App() {
 
       {activeNav === 'Món ăn' && (
         <div className="catalog-page">
-          <PageHero eyebrow="THƯ VIỆN DINH DƯỠNG" title="Danh sách món ăn" subtitle="Rê chuột vào món để xem calo, dinh dưỡng và nguyên liệu. Món bạn tạo chỉ lưu trên thiết bị này.">
+          <PageHero eyebrow="THƯ VIỆN DINH DƯỠNG" title="Danh sách món ăn">
             <button className="primary-button" onClick={() => setDishEditor({})}><Icon name="plus" size={16} /> Tạo món</button>
           </PageHero>
 
@@ -1265,6 +1282,7 @@ function App() {
             })}
             {catalogMeals.length === 0 && <div className="catalog-empty"><h3>Không tìm thấy món phù hợp</h3><button onClick={() => { setCatalogQuery(''); setCatalogCategory('Tất cả') }}>Xem tất cả</button>{catalogQuery.trim() && <button onClick={() => setDishEditor({ aiRequest: catalogQuery.trim() })}>Tạo món "{catalogQuery.trim()}"</button>}</div>}
           </div>
+          <p className="image-credits">Ảnh món lấy từ Wikimedia Commons theo giấy phép Creative Commons. <a href="https://github.com/Phuong126/CreateUser-FriendlyWebApp/blob/main/docs/nguon-anh.md" target="_blank" rel="noreferrer">Xem tác giả và giấy phép từng ảnh</a></p>
         </div>
       )}
 
@@ -1573,7 +1591,7 @@ function App() {
         <div className="library-backdrop" onMouseDown={() => setShowLibrary(false)}>
           <section className="food-library" onMouseDown={(e) => e.stopPropagation()}>
             <header className="library-head">
-              <h2>{libraryTarget ? 'Chọn bữa phụ' : 'Thêm món'} · {days[activeDay].label}, {dm(days[activeDay])}</h2>
+              <h2>{libraryTarget ? `Chọn ${libraryTarget.startsWith('main') ? (planMeals[Number(libraryTarget.split('-')[1])]?.type ?? 'món').toLowerCase() : 'bữa phụ'}` : 'Thêm món'} · {days[activeDay].label}, {dm(days[activeDay])}</h2>
               <button className="modal-close" onClick={() => setShowLibrary(false)} aria-label="Đóng"><Icon name="close" /></button>
             </header>
             <div className="library-tools">

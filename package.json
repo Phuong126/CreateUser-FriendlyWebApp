@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "anh:xuat": "node scripts/anh-mon.mjs xuat",
+    "anh:nhap": "node scripts/anh-mon.mjs nhap",
+    "anh:nguon": "node scripts/anh-mon.mjs nguon"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",
