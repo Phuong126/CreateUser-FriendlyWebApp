@@ -56,6 +56,15 @@ const CATEGORY_IMAGES: [string, string][] = [
   ['Rau củ', 'https://images.unsplash.com/photo-1604259597308-5321e8e4789c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600'],
   ['Ngũ cốc', 'https://images.unsplash.com/photo-1604259596863-57153177d40b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600'],
 ]
+/** Màu nền ảnh bìa hồ sơ (khi chưa tải ảnh riêng). */
+const COVER_COLORS = [
+  { key: 'xanh-la', label: 'Xanh lá', css: 'linear-gradient(120deg,#2f7d58 0%,#5fae84 55%,#b9dfc8 100%)' },
+  { key: 'xanh-bien', label: 'Xanh biển', css: 'linear-gradient(120deg,#1f5f8b 0%,#3d8fc4 55%,#bfe0f2 100%)' },
+  { key: 'cam-dao', label: 'Cam đào', css: 'linear-gradient(120deg,#d9693b 0%,#f0a26a 55%,#fbe0c4 100%)' },
+  { key: 'tim', label: 'Tím oải hương', css: 'linear-gradient(120deg,#5b4a9e 0%,#8f7fd0 55%,#ddd6f5 100%)' },
+  { key: 'hong', label: 'Hồng', css: 'linear-gradient(120deg,#b8456b 0%,#e27c9c 55%,#f8d6e2 100%)' },
+  { key: 'than', label: 'Xám than', css: 'linear-gradient(120deg,#26312b 0%,#4b5a52 55%,#a9b5ae 100%)' },
+]
 const imageFor = (dish: Dish) => dish.image || CATEGORY_IMAGES.find(([category]) => dish.categories.includes(category))?.[1] || bowlImage
 
 const COOKING_LABELS: Record<string, string> = { nuong: 'Nướng', chien_ran: 'Chiên rán', cay: 'Cay', song_tai: 'Sống/tái', len_men: 'Lên men', co_con: 'Có cồn' }
@@ -316,6 +325,8 @@ function App() {
   const [catalogRev, setCatalogRev] = useState(0)
   const [hiddenCodes, setHiddenCodes] = useState<string[]>([])
   const [coverUrl, setCoverUrl] = useState<string | null>(null)
+  const [coverColor, setCoverColor] = useState<string>(() => loadJson<string>('nutrimate-cover-color') ?? 'xanh-la')
+  const [coverPicker, setCoverPicker] = useState(false)
   const [dishEditor, setDishEditor] = useState<{ dish?: Dish; aiRequest?: string } | null>(null)
   const [cardMenu, setCardMenu] = useState<string | null>(null)
   const imagePicker = useRef<HTMLInputElement>(null)
@@ -1547,12 +1558,23 @@ function App() {
           </PageHero>
 
           <section className="profile-card">
-            <div className="profile-cover">
-              <img src={coverUrl ?? bowlImage} alt="" />
+            <div className="profile-cover" style={{ background: (COVER_COLORS.find((c) => c.key === coverColor) ?? COVER_COLORS[0]).css }}>
+              {coverUrl && <img src={coverUrl} alt="" />}
               <div className="cover-actions">
-                <button onClick={() => pickImageFor('cover')}><Icon name="image" size={15} /> Đổi ảnh bìa</button>
-                {coverUrl && <button onClick={() => void removeImage('cover')} aria-label="Dùng ảnh bìa mặc định"><Icon name="close" size={15} /></button>}
+                <button onClick={() => setCoverPicker((v) => !v)} aria-expanded={coverPicker}><Icon name="image" size={15} /> Đổi ảnh bìa</button>
               </div>
+              {coverPicker && (
+                <div className="cover-picker" role="dialog" aria-label="Chọn ảnh bìa">
+                  <span>Màu nền</span>
+                  <div className="cover-swatches">
+                    {COVER_COLORS.map((c) => (
+                      <button key={c.key} style={{ background: c.css }} aria-label={c.label} title={c.label} aria-pressed={!coverUrl && coverColor === c.key}
+                        onClick={() => { setCoverColor(c.key); saveJson('nutrimate-cover-color', c.key); if (coverUrl) void removeImage('cover'); setCoverPicker(false) }} />
+                    ))}
+                  </div>
+                  <button className="cover-upload" onClick={() => { setCoverPicker(false); pickImageFor('cover') }}><Icon name="upload" size={15} /> Tải ảnh từ máy</button>
+                </div>
+              )}
             </div>
             <div className="profile-card-body">
               <div className="large-avatar" aria-hidden="true">{initialsOf(displayName) || <Icon name="user" size={30} />}</div>
