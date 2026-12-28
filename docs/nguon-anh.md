@@ -26,6 +26,7 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M028 | Vịt luộc chấm mắm gừng | [Boiled duck 04.jpg](https://commons.wikimedia.org/wiki/File:Boiled_duck_04.jpg) |
 | M029 | Bún măng vịt | [Bún vịt Vân Đình (Hà Nội tháng 7 năm 2018).jpg](https://commons.wikimedia.org/wiki/File:B%C3%BAn_v%E1%BB%8Bt_V%C3%A2n_%C4%90%C3%ACnh_(H%C3%A0_N%E1%BB%99i_th%C3%A1ng_7_n%C4%83m_2018).jpg) |
 | M030 | Chim cút chiên bơ | [CHUENH NOK- fried black pepper quail, ginger, lemongrass.jpg](https://commons.wikimedia.org/wiki/File:CHUENH_NOK-_fried_black_pepper_quail,_ginger,_lemongrass.jpg) |
+| M031 | Chim bồ câu hầm nấm | [Chinese Food - Pigeon 1.JPG](https://commons.wikimedia.org/wiki/File:Chinese_Food_-_Pigeon_1.JPG) |
 | M032 | Trứng cút luộc (10 quả) | [Hard-boiled quail eggs.jpg](https://commons.wikimedia.org/wiki/File:Hard-boiled_quail_eggs.jpg) |
 | M033 | Ức gà áp chảo | [Grilled chicken breast, Santo Domingo, La Palma.jpg](https://commons.wikimedia.org/wiki/File:Grilled_chicken_breast,_Santo_Domingo,_La_Palma.jpg) |
 | M034 | Gà kho gừng | [Stewed Chicken in Clay Pot.jpg](https://commons.wikimedia.org/wiki/File:Stewed_Chicken_in_Clay_Pot.jpg) |
@@ -52,6 +53,7 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M055 | Bò kho | [Bò kho Phú Yên 3.jpg](https://commons.wikimedia.org/wiki/File:B%C3%B2_kho_Ph%C3%BA_Y%C3%AAn_3.jpg) |
 | M056 | Bún bò Nam Bộ | [Bun Bo Nam Bo.jpg](https://commons.wikimedia.org/wiki/File:Bun_Bo_Nam_Bo.jpg) |
 | M057 | Phở xào bò | [Phở xào bò.jpg](https://commons.wikimedia.org/wiki/File:Ph%E1%BB%9F_x%C3%A0o_b%C3%B2.jpg) |
+| M058 | Canh bí đỏ thịt bò | [Heaalthy Thai Pumpkin Soup.jpg](https://commons.wikimedia.org/wiki/File:Heaalthy_Thai_Pumpkin_Soup.jpg) |
 | M059 | Bò nướng lá lốt | [Banh Hoi Bo La Lot.jpg](https://commons.wikimedia.org/wiki/File:Banh_Hoi_Bo_La_Lot.jpg) |
 | M060 | Bánh mì kẹp bò phô mai | [Philly cheesesteak sandwich.jpg](https://commons.wikimedia.org/wiki/File:Philly_cheesesteak_sandwich.jpg) |
 | M061 | Cá thu sốt cà chua | [Mackerel steaks in tomato onion sauce (2254411745).jpg](https://commons.wikimedia.org/wiki/File:Mackerel_steaks_in_tomato_onion_sauce_(2254411745).jpg) |
@@ -78,7 +80,9 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M082 | Canh rau dền tỏi | [Dia rau den luoc.jpg](https://commons.wikimedia.org/wiki/File:Dia_rau_den_luoc.jpg) |
 | M083 | Đậu que xào tỏi | [Sauteed Garlic Green Beans 1 2017-02-22.jpg](https://commons.wikimedia.org/wiki/File:Sauteed_Garlic_Green_Beans_1_2017-02-22.jpg) |
 | M084 | Cà tím nướng mỡ hành | [Cà tím nướng.JPG](https://commons.wikimedia.org/wiki/File:C%C3%A0_t%C3%ADm_n%C6%B0%E1%BB%9Bng.JPG) |
+| M085 | Cải thìa xào nấm | [Mushroom stir fry (9766638141).jpg](https://commons.wikimedia.org/wiki/File:Mushroom_stir_fry_(9766638141).jpg) |
 | M086 | Đậu hũ chiên sả | [Tahu goreng.JPG](https://commons.wikimedia.org/wiki/File:Tahu_goreng.JPG) |
+| M087 | Canh chua chay | [Tom Yum (Hot & Sour Soup) with Tofu - Thai Pad Thai 2025-12-03.jpg](https://commons.wikimedia.org/wiki/File:Tom_Yum_(Hot_&_Sour_Soup)_with_Tofu_-_Thai_Pad_Thai_2025-12-03.jpg) |
 | M088 | Khoai lang luộc | [Khoai lang luộc.jpg](https://commons.wikimedia.org/wiki/File:Khoai_lang_lu%E1%BB%99c.jpg) |
 | M089 | Bắp luộc | [CookedCornOnTheCob.JPG](https://commons.wikimedia.org/wiki/File:CookedCornOnTheCob.JPG) |
 | M090 | Gỏi bắp cải | [2015-12-20 Spitzkohlsalat mit Möhren anagoria.JPG](https://commons.wikimedia.org/wiki/File:2015-12-20_Spitzkohlsalat_mit_M%C3%B6hren_anagoria.JPG) |
