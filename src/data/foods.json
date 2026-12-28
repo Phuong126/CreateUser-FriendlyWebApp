@@ -26,7 +26,7 @@
    "thit_do",
    "nhieu_natri"
   ],
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pho-Beef-Noodles-2008.jpg?width=800",
+  "image": "https://media-cdn-v2.laodong.vn/storage/newsportal/2024/11/20/1424066/Pho-Bo-Tai-Chin-1-01.jpeg",
   "recipe": [
    {
     "ingredient": "NL001",
@@ -79,7 +79,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bun-cha-hanoi.jpg?width=800",
+  "image": "https://motogo.tours/wp-content/uploads/2024/09/Bun-Cha-10.jpg",
   "recipe": [
    {
     "ingredient": "NL006",
@@ -136,7 +136,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/C%C6%A1m_T%E1%BA%A5m,_Da_Nang,_Vietnam.jpg?width=800",
+  "image": "https://img-global.cpcdn.com/recipes/49876fe80303b991/680x482cq70/c%C6%A1m-t%E1%BA%A5m-s%C6%B0%E1%BB%9Dn-recipe-main-photo.jpg",
   "recipe": [
    {
     "ingredient": "NL010",
@@ -181,7 +181,7 @@
   "cookMinutes": 45,
   "allergens": [],
   "tags": [],
-  "image": null,
+  "image": "https://cookbeo.com/media/2020/08/chao-ga/chao-ga-4x3.jpg",
   "recipe": [
    {
     "ingredient": "NL010",
@@ -270,7 +270,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canh_chua_c%C3%A1_di%C3%AAu_h%E1%BB%93ng.jpg?width=800",
+  "image": "https://afamilycdn.com/150157425591193600/2024/9/30/canh-chua-ca-loc-3-17277137396371908547180.jpg",
   "recipe": [
    {
     "ingredient": "NL018",
@@ -324,7 +324,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/C%C3%A1_kho_t%E1%BB%99,_c%C3%A1_h%C3%BA.jpg?width=800",
+  "image": "https://www.cindylamcuisine.com/wp-content/uploads/2024/08/vietnamese-caramelized-fish-ca-kho-scaled.jpg",
   "recipe": [
    {
     "ingredient": "NL023",
@@ -369,7 +369,7 @@
    "giau_vitamin_k",
    "nhieu_fodmap"
   ],
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rau_mu%E1%BB%91ng_x%C3%A0o_t%E1%BB%8Fi.jpg?width=800",
+  "image": "https://cdn2.fptshop.com.vn/unsafe/1240x0/filters:format(webp):quality(75)/2024_3_31_638475008853757323_rau-muong-xao-toi-1.jpg",
   "recipe": [
    {
     "ingredient": "NL025",
@@ -409,7 +409,7 @@
    "DAU_NANH"
   ],
   "tags": [],
-  "image": null,
+  "image": "https://cdn2.fptshop.com.vn/unsafe/dau_sot_ca_chua_01_06b386d09d.jpg",
   "recipe": [
    {
     "ingredient": "NL027",
@@ -446,7 +446,7 @@
   "cookMinutes": 40,
   "allergens": [],
   "tags": [],
-  "image": null,
+  "image": "https://afamilycdn.com/150157425591193600/2024/5/8/meo-luoc-ga-khong-can-nuoc-da-vang-gion-thit-ngot-lim4-16494186-1715143433246-17151434333601218526272.jpg",
   "recipe": [
    {
     "ingredient": "NL013",
@@ -486,7 +486,7 @@
    "thit_do",
    "nhieu_natri"
   ],
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Th%E1%BB%8Bt_kho_T%C3%A0u.jpg?width=800",
+  "image": "https://cdn.24h.com.vn/upload/2-2024/images/2024-06-07/Ky-thi-tot-nghiep-sap-den-gan-chi-em-nau-mon-nay-de-boi-bo-tri-nao-cho-con-minh-0-1717742740-520-widthheight.webp",
   "recipe": [
    {
     "ingredient": "NL007",
@@ -644,7 +644,7 @@
    "rau_ngot",
    "thit_do"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canh_rau_s%E1%BA%AFng_n%E1%BA%A5u_th%E1%BB%8Bt_n%E1%BA%A1c.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL036",
@@ -679,7 +679,7 @@
    "SUA"
   ],
   "tags": [],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Plain_Yogurt.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL037",
@@ -743,7 +743,7 @@
   "tags": [
    "ngu_coc_nguyen_hat"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bowl_of_Cooked_Brown_Rice.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL039",
@@ -889,7 +889,7 @@
    "nhieu_fodmap",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Street_Night_Market_-_Stir_Fried_Squid_(4128191958).jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL043",
@@ -984,7 +984,7 @@
    "giau_oxalat",
    "nhieu_fodmap"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Korean.cuisine-Sigeumchi_namul-01.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL050",
@@ -1089,7 +1089,7 @@
    "len_men",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Braised_duck_teochew.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL053",
@@ -1139,7 +1139,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_congee_at_Psar_Chaa_Market_in_Siem_Reap,_Cambodia.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL010",
@@ -1184,7 +1184,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Boiled_duck_04.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL053",
@@ -1278,7 +1278,7 @@
    "chien_ran",
    "nhieu_fodmap"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CHUENH_NOK-_fried_black_pepper_quail,_ginger,_lemongrass.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL054",
@@ -1320,7 +1320,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chinese_Food_-_Pigeon_1.JPG?width=800",
   "recipe": [
    {
     "ingredient": "NL055",
@@ -1395,7 +1395,7 @@
   "tags": [
    "giau_vitamin_k"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_chicken_breast,_Santo_Domingo,_La_Palma.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL056",
@@ -1437,7 +1437,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stewed_Chicken_in_Clay_Pot.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL057",
@@ -1483,7 +1483,7 @@
    "cay",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lemongrass_chicken_at_Quan_Nem_Ninh_Hoa,_Sacramento.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL057",
@@ -1529,7 +1529,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mien_luon_Hang_Dieu.JPG?width=800",
   "recipe": [
    {
     "ingredient": "NL073",
@@ -1579,7 +1579,7 @@
   "cookMinutes": 60,
   "allergens": [],
   "tags": [],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sticky_rice_in_lotus_leaf.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL075",
@@ -1668,7 +1668,7 @@
   "tags": [
    "giau_vitamin_k"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Fillet_Salad.JPG?width=800",
   "recipe": [
    {
     "ingredient": "NL056",
@@ -1721,7 +1721,7 @@
    "nhieu_fodmap",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%A0_n%C6%B0%E1%BB%9Bng_mu%E1%BB%91i_%E1%BB%9Bt.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL057",
@@ -1767,7 +1767,7 @@
    "len_men",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL007",
@@ -1810,7 +1810,7 @@
    "nhieu_duong",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/T%C3%A1ngc%C3%B9_p%C3%A1ig%C7%94.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL011",
@@ -1858,7 +1858,7 @@
   "tags": [
    "thit_do"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Winter_melon_soup_in_home.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL092",
@@ -2179,7 +2179,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Thit-kho-tieu-1.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL007",
@@ -2282,7 +2282,7 @@
    "nhieu_fodmap",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pig's_liver_with_sauteed_onion.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL059",
@@ -2329,7 +2329,7 @@
    "thit_do",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tom_mara_yat_sai_mu_sap_wunsen.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL097",
@@ -2431,7 +2431,7 @@
    "giau_vitamin_k",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Broccoli_beef_(5457397534).jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL002",
@@ -2643,7 +2643,7 @@
   "tags": [
    "thit_do"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Heaalthy_Thai_Pumpkin_Soup.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL091",
@@ -2734,7 +2734,7 @@
    "thit_do",
    "giau_vitamin_k"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Philly_cheesesteak_sandwich.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL014",
@@ -2785,7 +2785,7 @@
    "giau_histamin",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mackerel_steaks_in_tomato_onion_sauce_(2254411745).jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL062",
@@ -2832,7 +2832,7 @@
    "giau_histamin",
    "giau_vitamin_k"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Seared_Ahi_Tuna_Steak.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL063",
@@ -2873,7 +2873,7 @@
   "tags": [
    "chien_ran"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pla_nin_thot.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL064",
@@ -2911,7 +2911,7 @@
    "cay",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eel_with_lots_of_garlic.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL068",
@@ -3007,7 +3007,7 @@
   "tags": [
    "cay"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%B3n_%C4%83n_C%E1%BB%ADa_Vi%E1%BB%87t,_T%E1%BA%BFt_2022_(ngh%C3%AAu_h%E1%BA%A5p_s%E1%BA%A3,_d%C4%A9a_ngh%C3%AAu)_(1).jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL066",
@@ -3047,7 +3047,7 @@
    "cay",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_octopus_at_Other_Mama.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL067",
@@ -3091,7 +3091,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_shrimp.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL031",
@@ -3138,7 +3138,7 @@
    "giau_kali",
    "giau_oxalat"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canh_cua_khoai_s%E1%BB%8D_rau_r%C3%BAt.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL065",
@@ -3183,7 +3183,7 @@
    "giau_histamin",
    "giau_vitamin_k"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salad_of_greens,_carrots,_tuna,_and_hard-boiled_eggs,_with_dressing_of_olive_oil,_vinegar,_salt,_and_black_pepper_-_Massachusetts.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL063",
@@ -3243,7 +3243,7 @@
    "giau_vitamin_k",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chow_mein_with_seafood_by_yuen.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL074",
@@ -3299,7 +3299,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Steamed_Halibut_Filet_with_Green_Onion_and_Fresh_Ginger_2.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL064",
@@ -3339,7 +3339,7 @@
    "GIAP_XAC"
   ],
   "tags": [],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canto_white_boiled_shrimp.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL031",
@@ -3377,7 +3377,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomato_and_eggs.JPG?width=800",
   "recipe": [
    {
     "ingredient": "NL015",
@@ -3426,7 +3426,7 @@
    "thit_do",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Steamed_Minced_Pork_with_Salt_Duck_Egg.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL015",
@@ -3472,7 +3472,7 @@
   "tags": [
    "ngu_coc_nguyen_hat"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shuto_Cheese_Toast.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL077",
@@ -3578,7 +3578,7 @@
    "giau_lactose",
    "giau_kali"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana_Oatmeal_Breakfast_Bowl_(44302857265).jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL076",
@@ -3619,7 +3619,7 @@
   "tags": [
    "nhieu_fodmap"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yogurt_fruit_bowl.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL037",
@@ -3691,7 +3691,7 @@
    "nhieu_fodmap",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dia_rau_den_luoc.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL100",
@@ -3732,7 +3732,7 @@
    "nhieu_fodmap",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sauteed_Garlic_Green_Beans_1_2017-02-22.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL096",
@@ -3778,7 +3778,7 @@
    "nuong",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/C%C3%A0_t%C3%ADm_n%C6%B0%E1%BB%9Bng.JPG?width=800",
   "recipe": [
    {
     "ingredient": "NL098",
@@ -3826,7 +3826,7 @@
    "giau_vitamin_k",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mushroom_stir_fry_(9766638141).jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL089",
@@ -3873,7 +3873,7 @@
    "cay",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tahu_goreng.JPG?width=800",
   "recipe": [
    {
     "ingredient": "NL027",
@@ -3920,7 +3920,7 @@
    "giau_vitamin_k",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tom_Yum_(Hot_&_Sour_Soup)_with_Tofu_-_Thai_Pad_Thai_2025-12-03.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL019",
@@ -4040,7 +4040,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2015-12-20_Spitzkohlsalat_mit_M%C3%B6hren_anagoria.JPG?width=800",
   "recipe": [
    {
     "ingredient": "NL095",
@@ -4095,7 +4095,7 @@
    "nhieu_fodmap",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/X%C3%B4i_x%C3%A9o.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL075",
@@ -4185,7 +4185,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tom_jued_tahoo.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL086",
@@ -4236,7 +4236,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Goya_Champuru_at_Yumenoya.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL097",
