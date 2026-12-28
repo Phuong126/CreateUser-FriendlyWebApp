@@ -1089,7 +1089,7 @@
    "len_men",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Braised_duck_teochew.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL053",
@@ -1139,7 +1139,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_congee_at_Psar_Chaa_Market_in_Siem_Reap,_Cambodia.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL010",
@@ -1579,7 +1579,7 @@
   "cookMinutes": 60,
   "allergens": [],
   "tags": [],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sticky_rice_in_lotus_leaf.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL075",
@@ -2329,7 +2329,7 @@
    "thit_do",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tom_mara_yat_sai_mu_sap_wunsen.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL097",
@@ -2911,7 +2911,7 @@
    "cay",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eel_with_lots_of_garlic.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL068",
@@ -3091,7 +3091,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_shrimp.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL031",
@@ -3691,7 +3691,7 @@
    "nhieu_fodmap",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dia_rau_den_luoc.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL100",
@@ -4236,7 +4236,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Goya_Champuru_at_Yumenoya.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL097",

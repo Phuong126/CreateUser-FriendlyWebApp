@@ -21,6 +21,8 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M023 | Cải bó xôi xào tỏi | [Korean.cuisine-Sigeumchi namul-01.jpg](https://commons.wikimedia.org/wiki/File:Korean.cuisine-Sigeumchi_namul-01.jpg) |
 | M024 | Nước mía | [Sugar cane juice in Phnom Penh 4.jpg](https://commons.wikimedia.org/wiki/File:Sugar_cane_juice_in_Phnom_Penh_4.jpg) |
 | M025 | Bưởi | [Newone - bưởi Diễn 01.jpg](https://commons.wikimedia.org/wiki/File:Newone_-_b%C6%B0%E1%BB%9Fi_Di%E1%BB%85n_01.jpg) |
+| M026 | Vịt nấu chao | [Braised duck teochew.jpg](https://commons.wikimedia.org/wiki/File:Braised_duck_teochew.jpg) |
+| M027 | Cháo vịt | [Chicken congee at Psar Chaa Market in Siem Reap, Cambodia.jpg](https://commons.wikimedia.org/wiki/File:Chicken_congee_at_Psar_Chaa_Market_in_Siem_Reap,_Cambodia.jpg) |
 | M028 | Vịt luộc chấm mắm gừng | [Boiled duck 04.jpg](https://commons.wikimedia.org/wiki/File:Boiled_duck_04.jpg) |
 | M029 | Bún măng vịt | [Bún vịt Vân Đình (Hà Nội tháng 7 năm 2018).jpg](https://commons.wikimedia.org/wiki/File:B%C3%BAn_v%E1%BB%8Bt_V%C3%A2n_%C4%90%C3%ACnh_(H%C3%A0_N%E1%BB%99i_th%C3%A1ng_7_n%C4%83m_2018).jpg) |
 | M030 | Chim cút chiên bơ | [CHUENH NOK- fried black pepper quail, ginger, lemongrass.jpg](https://commons.wikimedia.org/wiki/File:CHUENH_NOK-_fried_black_pepper_quail,_ginger,_lemongrass.jpg) |
@@ -29,6 +31,7 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M034 | Gà kho gừng | [Stewed Chicken in Clay Pot.jpg](https://commons.wikimedia.org/wiki/File:Stewed_Chicken_in_Clay_Pot.jpg) |
 | M035 | Gà xào sả ớt | [Lemongrass chicken at Quan Nem Ninh Hoa, Sacramento.jpg](https://commons.wikimedia.org/wiki/File:Lemongrass_chicken_at_Quan_Nem_Ninh_Hoa,_Sacramento.jpg) |
 | M036 | Miến gà | [Mien luon Hang Dieu.JPG](https://commons.wikimedia.org/wiki/File:Mien_luon_Hang_Dieu.JPG) |
+| M037 | Xôi gà | [Sticky rice in lotus leaf.jpg](https://commons.wikimedia.org/wiki/File:Sticky_rice_in_lotus_leaf.jpg) |
 | M038 | Cơm gà Hội An | [Cơm gà Tam Kỳ, Quảng Nam.JPG](https://commons.wikimedia.org/wiki/File:C%C6%A1m_g%C3%A0_Tam_K%E1%BB%B3,_Qu%E1%BA%A3ng_Nam.JPG) |
 | M039 | Salad ức gà | [Chicken Fillet Salad.JPG](https://commons.wikimedia.org/wiki/File:Chicken_Fillet_Salad.JPG) |
 | M040 | Gà nướng mật ong | [Gà nướng muối ớt.jpg](https://commons.wikimedia.org/wiki/File:G%C3%A0_n%C6%B0%E1%BB%9Bng_mu%E1%BB%91i_%E1%BB%9Bt.jpg) |
@@ -43,6 +46,7 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M049 | Thịt rim mặn | [Thit-kho-tieu-1.jpg](https://commons.wikimedia.org/wiki/File:Thit-kho-tieu-1.jpg) |
 | M050 | Bún đậu mắm tôm | [Bún đậu mắm tôm, bún nem rán.JPG](https://commons.wikimedia.org/wiki/File:B%C3%BAn_%C4%91%E1%BA%ADu_m%E1%BA%AFm_t%C3%B4m,_b%C3%BAn_nem_r%C3%A1n.JPG) |
 | M051 | Gan heo xào hành | [Pig's liver with sauteed onion.jpg](https://commons.wikimedia.org/wiki/File:Pig's_liver_with_sauteed_onion.jpg) |
+| M052 | Canh khổ qua nhồi thịt | [Tom mara yat sai mu sap wunsen.jpg](https://commons.wikimedia.org/wiki/File:Tom_mara_yat_sai_mu_sap_wunsen.jpg) |
 | M053 | Bò lúc lắc | [Product Shots of Food-Bo Luc Lac.jpg](https://commons.wikimedia.org/wiki/File:Product_Shots_of_Food-Bo_Luc_Lac.jpg) |
 | M054 | Bò xào bông cải | [Broccoli beef (5457397534).jpg](https://commons.wikimedia.org/wiki/File:Broccoli_beef_(5457397534).jpg) |
 | M055 | Bò kho | [Bò kho Phú Yên 3.jpg](https://commons.wikimedia.org/wiki/File:B%C3%B2_kho_Ph%C3%BA_Y%C3%AAn_3.jpg) |
@@ -53,9 +57,11 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M061 | Cá thu sốt cà chua | [Mackerel steaks in tomato onion sauce (2254411745).jpg](https://commons.wikimedia.org/wiki/File:Mackerel_steaks_in_tomato_onion_sauce_(2254411745).jpg) |
 | M062 | Cá ngừ áp chảo | [Seared Ahi Tuna Steak.jpg](https://commons.wikimedia.org/wiki/File:Seared_Ahi_Tuna_Steak.jpg) |
 | M063 | Cá rô phi chiên | [Pla nin thot.jpg](https://commons.wikimedia.org/wiki/File:Pla_nin_thot.jpg) |
+| M064 | Lươn xào sả ớt | [Eel with lots of garlic.jpg](https://commons.wikimedia.org/wiki/File:Eel_with_lots_of_garlic.jpg) |
 | M065 | Bún chả cá | [Bún chả cá, tháng 8 năm 2018.JPG](https://commons.wikimedia.org/wiki/File:B%C3%BAn_ch%E1%BA%A3_c%C3%A1,_th%C3%A1ng_8_n%C4%83m_2018.JPG) |
 | M066 | Nghêu hấp sả | [Món ăn Cửa Việt, Tết 2022 (nghêu hấp sả, dĩa nghêu) (1).jpg](https://commons.wikimedia.org/wiki/File:M%C3%B3n_%C4%83n_C%E1%BB%ADa_Vi%E1%BB%87t,_T%E1%BA%BFt_2022_(ngh%C3%AAu_h%E1%BA%A5p_s%E1%BA%A3,_d%C4%A9a_ngh%C3%AAu)_(1).jpg) |
 | M067 | Bạch tuộc nướng sa tế | [Grilled octopus at Other Mama.jpg](https://commons.wikimedia.org/wiki/File:Grilled_octopus_at_Other_Mama.jpg) |
+| M068 | Tôm rang | [Grilled shrimp.jpg](https://commons.wikimedia.org/wiki/File:Grilled_shrimp.jpg) |
 | M069 | Canh cua mồng tơi mướp | [Canh cua khoai sọ rau rút.jpg](https://commons.wikimedia.org/wiki/File:Canh_cua_khoai_s%E1%BB%8D_rau_r%C3%BAt.jpg) |
 | M070 | Salad cá ngừ trứng | [Salad of greens, carrots, tuna, and hard-boiled eggs, with dressing of olive oil, vinegar, salt, and black pepper - Massachusetts.jpg](https://commons.wikimedia.org/wiki/File:Salad_of_greens,_carrots,_tuna,_and_hard-boiled_eggs,_with_dressing_of_olive_oil,_vinegar,_salt,_and_black_pepper_-_Massachusetts.jpg) |
 | M071 | Mì xào hải sản | [Chow mein with seafood by yuen.jpg](https://commons.wikimedia.org/wiki/File:Chow_mein_with_seafood_by_yuen.jpg) |
@@ -69,6 +75,7 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M079 | Yến mạch sữa chuối | [Banana Oatmeal Breakfast Bowl (44302857265).jpg](https://commons.wikimedia.org/wiki/File:Banana_Oatmeal_Breakfast_Bowl_(44302857265).jpg) |
 | M080 | Sữa chua xoài | [Yogurt fruit bowl.jpg](https://commons.wikimedia.org/wiki/File:Yogurt_fruit_bowl.jpg) |
 | M081 | Bông cải xanh luộc | [Broccoli in steamer.jpg](https://commons.wikimedia.org/wiki/File:Broccoli_in_steamer.jpg) |
+| M082 | Canh rau dền tỏi | [Dia rau den luoc.jpg](https://commons.wikimedia.org/wiki/File:Dia_rau_den_luoc.jpg) |
 | M083 | Đậu que xào tỏi | [Sauteed Garlic Green Beans 1 2017-02-22.jpg](https://commons.wikimedia.org/wiki/File:Sauteed_Garlic_Green_Beans_1_2017-02-22.jpg) |
 | M084 | Cà tím nướng mỡ hành | [Cà tím nướng.JPG](https://commons.wikimedia.org/wiki/File:C%C3%A0_t%C3%ADm_n%C6%B0%E1%BB%9Bng.JPG) |
 | M086 | Đậu hũ chiên sả | [Tahu goreng.JPG](https://commons.wikimedia.org/wiki/File:Tahu_goreng.JPG) |
@@ -78,6 +85,7 @@ Khi thêm hoặc đổi ảnh bằng `pnpm anh:nhap`, cập nhật lại danh s�
 | M091 | Xôi đậu xanh | [Xôi xéo.jpg](https://commons.wikimedia.org/wiki/File:X%C3%B4i_x%C3%A9o.jpg) |
 | M092 | Chè đậu đen | [Chè đậu đen nhà làm (tháng 1 năm 2018) (1).jpg](https://commons.wikimedia.org/wiki/File:Ch%C3%A8_%C4%91%E1%BA%ADu_%C4%91en_nh%C3%A0_l%C3%A0m_(th%C3%A1ng_1_n%C4%83m_2018)_(1).jpg) |
 | M093 | Canh nấm đậu hũ | [Tom jued tahoo.jpg](https://commons.wikimedia.org/wiki/File:Tom_jued_tahoo.jpg) |
+| M094 | Khổ qua xào trứng | [Goya Champuru at Yumenoya.jpg](https://commons.wikimedia.org/wiki/File:Goya_Champuru_at_Yumenoya.jpg) |
 | M095 | Dưa hấu | [Watermelon cross BNC.jpg](https://commons.wikimedia.org/wiki/File:Watermelon_cross_BNC.jpg) |
 | M096 | Xoài chín | [Hapus Mango.jpg](https://commons.wikimedia.org/wiki/File:Hapus_Mango.jpg) |
 | M097 | Đu đủ chín | [Papaya cross section BNC.jpg](https://commons.wikimedia.org/wiki/File:Papaya_cross_section_BNC.jpg) |
