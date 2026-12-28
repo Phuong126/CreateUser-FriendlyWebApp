@@ -644,7 +644,7 @@
    "rau_ngot",
    "thit_do"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canh_rau_s%E1%BA%AFng_n%E1%BA%A5u_th%E1%BB%8Bt_n%E1%BA%A1c.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL036",
@@ -1437,7 +1437,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stewed_Chicken_in_Clay_Pot.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL057",
@@ -1529,7 +1529,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mien_luon_Hang_Dieu.JPG?width=800",
   "recipe": [
    {
     "ingredient": "NL073",
@@ -1767,7 +1767,7 @@
    "len_men",
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL007",
@@ -2179,7 +2179,7 @@
    "nhieu_natri",
    "nhieu_duong"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Thit-kho-tieu-1.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL007",
@@ -2734,7 +2734,7 @@
    "thit_do",
    "giau_vitamin_k"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Philly_cheesesteak_sandwich.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL014",
@@ -3138,7 +3138,7 @@
    "giau_kali",
    "giau_oxalat"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canh_cua_khoai_s%E1%BB%8D_rau_r%C3%BAt.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL065",
@@ -3183,7 +3183,7 @@
    "giau_histamin",
    "giau_vitamin_k"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salad_of_greens,_carrots,_tuna,_and_hard-boiled_eggs,_with_dressing_of_olive_oil,_vinegar,_salt,_and_black_pepper_-_Massachusetts.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL063",
@@ -3339,7 +3339,7 @@
    "GIAP_XAC"
   ],
   "tags": [],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canto_white_boiled_shrimp.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL031",
@@ -3619,7 +3619,7 @@
   "tags": [
    "nhieu_fodmap"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yogurt_fruit_bowl.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL037",
@@ -4185,7 +4185,7 @@
   "tags": [
    "nhieu_natri"
   ],
-  "image": null,
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tom_jued_tahoo.jpg?width=800",
   "recipe": [
    {
     "ingredient": "NL086",
